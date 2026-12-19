@@ -3,24 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0f14">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Taakplanner">
 <title>Zweefvlieg taakplanner</title>
 <meta name="claude:search" content="Mobiele planning-app voor zweefvliegtaken in de stijl van proSoar. Tik vliegvelden en keerpunten op de kaart aan, versleep taakpunten, zie FAI-driehoek met sectoren en afstand, luchtruim van Nederland en Duitsland, en exporteer naar XCSoar of SeeYou. Kaart schermvullend met een uitschuifpaneel en een laadscherm met lucht en wolken.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--card:#10151c;--soft:#19202a;--ink:#eef3f8;--mute:#8b97a6;--line:#263040;--acc:#3d7bff;--grad:linear-gradient(135deg,#3d7bff 0%,#00c2ff 100%);--acc-ink:#8fb0ff;--fai:#39ff88;--warn:#ffd84a;--bad:#ff5c72;--sh:0 8px 28px rgba(0,0,0,.45);--top:env(safe-area-inset-top);--bot:env(safe-area-inset-bottom)}
+:root{color-scheme:light;--card:#ffffff;--soft:#f3f4f6;--ink:#0b0d10;--mute:#6b7280;--line:#dfe2e7;--hair:#0b0d1026;--acc:#0b0d10;--task:#2200bd;--fai:#0a8f3c;--warn:#b77900;--bad:#d0021b;--sh:0 10px 30px rgba(11,13,16,.16);--num:"Rajdhani","Barlow Condensed",sans-serif;--top:env(safe-area-inset-top);--bot:env(safe-area-inset-bottom);--spring:cubic-bezier(.2,1.2,.3,1);--out:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
-body{background:#0b0f14;color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+body{background:#e9ece6;color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
 button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:none;padding:0}
+button{cursor:pointer;border:0;background:none;padding:0;transition:transform .15s var(--out),background-color .2s,color .2s,box-shadow .2s}
+button:active{transform:scale(.96)}
 input,select{font-size:16px}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+:focus-visible{outline:2px solid var(--task);outline-offset:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes drop{0%{transform:translateY(-26px) scale(.7);opacity:0}60%{transform:translateY(3px) scale(1.06);opacity:1}100%{transform:none}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #2200bd66}100%{box-shadow:0 0 0 16px #2200bd00}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -67,51 +73,52 @@ input,select{font-size:16px}
 
 <!-- ============ kaart ============ -->
 <style>
-#map{position:fixed;inset:0;background:#0e1116}
+#map{position:fixed;inset:0;background:#e9ece6}
 .leaflet-container{font:14px Barlow,sans-serif}
 .leaflet-control-attribution{font-size:11px}
-.leaflet-container .leaflet-control-attribution{background:#0b0f14b3;color:#8b97a6}.leaflet-control-attribution a{color:#8fb0ff}
-.leaflet-control-scale-line{background:#0b0f14b3;color:#dfe6ee;border-color:#8b97a6}
-.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#10151cf2;color:#eef3f8;backdrop-filter:blur(10px)}
-.dk .wlbl{color:#eef3f8;text-shadow:0 0 3px #000,0 0 3px #000,0 0 4px #000}
+.leaflet-control-scale-line{border-color:#0b0d10;font-family:var(--num);font-weight:600}
 .wpi{background:none;border:0;display:grid!important;place-items:center}
 .wpi svg{display:block;filter:drop-shadow(0 1px 1.5px #0007)}
-.tpn{background:linear-gradient(135deg,#3d7bff,#2a3fe0);color:#fff;border:2.5px solid #fff;border-radius:50%;display:grid!important;place-items:center;font:700 15px "Barlow Condensed",sans-serif;box-shadow:0 0 0 5px #3d7bff40,0 3px 10px #000a}
-.legl{background:#0b0f14e0;color:#cfe0ff;border:1px solid #3d7bff;border-radius:8px;padding:1px 7px;font:700 12px Barlow,sans-serif;white-space:nowrap;width:auto!important;height:auto!important;box-shadow:0 2px 6px #0008}
-.fail{background:#0b0f14e6;color:#39ff88;border:1.5px solid #39ff88;border-radius:10px;padding:4px 11px;font:700 16px "Barlow Condensed",sans-serif;white-space:nowrap;width:auto!important;height:auto!important;box-shadow:0 0 18px #39ff8855}
-.fail.hint{color:#ffd84a;border-color:#ffd84a;box-shadow:0 0 14px #ffd84a44}
-.wlbl{color:#14181c;font:600 12px Barlow,sans-serif;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;width:auto!important;height:auto!important;margin-left:14px!important;margin-top:-8px!important}
+.tpn{background:none;border:0}
+.tpn>span{width:100%;height:100%;background:#2200bd;color:#fff;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;font:700 16px/1 var(--num);box-shadow:0 0 0 1.5px #2200bd,0 3px 8px #0006}
+.tpn.drop>span{animation:drop .55s var(--spring) both,pulse 1.1s .4s ease-out}
+.legl{background:#fff;color:#0b0d10;border:1px solid #0b0d10;border-radius:3px;padding:0 5px;font:700 13px var(--num);white-space:nowrap;width:auto!important;height:auto!important;box-shadow:0 2px 5px #0003}
+.fail{background:none;border:0;width:auto!important;height:auto!important}
+.fail>span{display:block;background:#fff;color:var(--fai);border:1.5px solid var(--fai);border-radius:4px;padding:2px 9px;font:700 16px var(--num);white-space:nowrap;box-shadow:0 3px 10px #0003;animation:popIn .45s var(--spring) both}
+.fail.hint>span{color:#8a5a00;border-color:#e0a800}
+.wlbl{color:#0b0d10;font:600 12px Barlow,sans-serif;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;width:auto!important;height:auto!important;margin-left:14px!important;margin-top:-8px!important}
+.dk .wlbl{color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
 .me{width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px #1a73e855}
-.leaflet-popup-content-wrapper{border-radius:14px;box-shadow:var(--sh)}
+.leaflet-popup-content-wrapper{border-radius:8px;box-shadow:var(--sh);border:1px solid #0b0d10;animation:popIn .3s var(--spring) both}
+.leaflet-popup-tip{border:1px solid #0b0d10}
 .leaflet-popup-content{margin:14px 16px;font:15px/1.4 Barlow,sans-serif;min-width:220px}
-.leaflet-container a.leaflet-popup-close-button{width:36px;height:36px;font-size:24px;line-height:34px;color:#8b97a6}
-.pop h3{margin:0 28px 4px 0;font:700 20px/1.1 "Barlow Condensed",sans-serif}
-.pop .ty{color:#8b97a6;font-size:14px}
-.pop table{border-collapse:collapse;margin:8px 0;width:100%}
-.pop td{padding:2px 10px 2px 0;vertical-align:top}.pop td:first-child{color:#8b97a6;white-space:nowrap}
+.leaflet-container a.leaflet-popup-close-button{width:36px;height:36px;font-size:24px;line-height:34px;color:#6b7280}
+.pop h3{margin:0 28px 2px 0;font:700 20px/1.1 "Barlow Condensed",sans-serif}
+.pop .ty{color:#6b7280;font-size:14px}
+.pop table{border-collapse:collapse;margin:8px 0;width:100%;border-top:1px solid var(--line)}
+.pop td{padding:4px 10px 4px 0;vertical-align:top;border-bottom:1px solid var(--line)}.pop td:first-child{color:#6b7280;white-space:nowrap;font-size:14px}
 .pop .acts{display:grid;gap:6px;margin-top:10px}
-.pop button{min-height:46px;border-radius:12px;background:#19202a;color:#eef3f8;font-weight:700;font-size:15px;padding:0 12px}
-.pop button.pri{background:var(--grad);color:#fff;box-shadow:0 4px 14px #3d7bff55}
-.pop button.ok{background:linear-gradient(135deg,#1fd16b,#39ff88);color:#06240f}
-.pop .as{border-left:4px solid;padding:3px 0 3px 9px;margin:5px 0}
+.pop button{min-height:46px;border-radius:5px;background:#fff;border:1px solid #0b0d10;color:#0b0d10;font-weight:700;font-size:15px;padding:0 12px}
+.pop button.pri{background:#0b0d10;color:#fff}
+.pop button.ok{background:var(--fai);border-color:var(--fai);color:#fff}
+.pop .as{border-left:4px solid;padding:3px 0 3px 9px;margin:6px 0}
 .pop .as b{display:block}
 </style>
 <div id="map" aria-label="Kaart"></div>
 
 <!-- ============ bovenbalk + kaartknoppen ============ -->
 <style>
-#top{position:fixed;z-index:1100;left:10px;right:10px;top:calc(var(--top) + 10px);display:flex;gap:8px;align-items:center;pointer-events:none}
+#top{position:fixed;z-index:1100;left:10px;right:10px;top:calc(var(--top) + 10px);display:flex;gap:6px;align-items:center;pointer-events:none;animation:fadeUp .5s .2s var(--out) both}
 #top>*{pointer-events:auto}
-.glass{background:rgba(11,15,20,.84);color:#fff;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 6px 24px rgba(0,0,0,.28);border-radius:16px}
-.rb{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none}
-.rb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#brand{width:48px;height:48px;border-radius:14px;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none;box-shadow:var(--sh)}
+.glass{background:rgba(11,13,16,.88);color:#fff;backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 6px 20px rgba(0,0,0,.25);border-radius:8px}
+.rb{width:46px;height:46px;border-radius:8px;display:grid;place-items:center;flex:none}
+.rb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#brand{width:46px;height:46px;border-radius:8px;background:#fff;color:#0b0d10;display:grid;place-items:center;flex:none;box-shadow:0 6px 20px rgba(0,0,0,.25);border:1.5px solid #0b0d10}
 #brand svg{width:30px;height:20px}
-#tname{flex:1;height:48px;border:0;padding:0 14px;font-weight:700;font-size:17px;border-radius:14px;color:#fff}
+#tname{flex:1;height:46px;border:0;padding:0 14px;font-weight:700;font-size:17px;border-radius:8px;color:#fff}
 #tname::placeholder{color:#9aa4ae}
-#fabs{position:fixed;z-index:1050;right:10px;top:calc(var(--top) + 70px);display:grid;gap:10px}
-#fabs .rb{background:rgba(11,15,20,.84);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 20px rgba(0,0,0,.28)}
-#fabs .rb:active,#top .rb:active{transform:scale(.94)}
+#fabs{position:fixed;z-index:1050;right:10px;top:calc(var(--top) + 64px);display:grid;gap:6px;animation:fadeUp .5s .3s var(--out) both}
+#fabs .rb{background:rgba(11,13,16,.88);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .dsk{display:none!important}
 @media(min-width:900px){#top{left:410px}.dsk{display:grid!important}}
 </style>
@@ -131,46 +138,48 @@ input,select{font-size:16px}
 
 <!-- ============ schuifpaneel ============ -->
 <style>
-#sheet{position:fixed;z-index:1200;left:0;right:0;bottom:0;height:calc(92dvh - var(--top));background:linear-gradient(180deg,#121924 0%,#0d1117 220px);border-radius:24px 24px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.5),inset 0 1px 0 #ffffff1a;display:flex;flex-direction:column;transform:translateY(calc(100% - 214px - var(--bot)));will-change:transform}
-#sheet.anim{transition:transform .32s cubic-bezier(.2,.8,.2,1)}
-#sh{flex:none;padding:8px 12px 10px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-#sh::before{content:"";display:block;width:46px;height:5px;border-radius:3px;background:#ffffff33;margin:0 auto 8px}
-.inst{position:relative;overflow:hidden;background:radial-gradient(140% 160% at 100% 0%,#1d2b45 0%,#0b0f14 55%);color:#fff;border-radius:20px;padding:12px 12px 12px 16px;box-shadow:inset 0 0 0 1px #ffffff17,0 10px 30px #0006}
-.inst::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 4px);pointer-events:none}
-.i1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
-.ileft{display:grid;gap:6px}
-.irow2{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-#gauge{width:128px;height:84px;display:block}
-#gauge text{font-family:"Barlow Condensed",sans-serif;font-weight:700;fill:#fff}
-#sDist{font:700 52px/.9 "Barlow Condensed",sans-serif;white-space:nowrap;letter-spacing:-.01em;text-shadow:0 0 22px #3d7bff55}
-#sDist small{font-size:20px;color:#8b97a6;margin-left:3px}
-#sType{font-size:13px;font-weight:700;color:#c9c4ff;background:#2e1fd655;padding:3px 10px;border-radius:999px;white-space:nowrap}
-#sTime{font:700 26px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
-#sTime small{font:500 13px Barlow,sans-serif;color:#8b97a6;margin-left:4px}
-.sum2{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap;min-height:28px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}
-.chip.ok{background:#16a30038;color:#6dff8a;box-shadow:inset 0 0 0 1px #6dff8a55}
-.chip.maybe{background:#f9e40030;color:#ffec6b}
-.chip.no{background:#ffffff14;color:#aab4bf}
-.chip.t{background:#ffffff14;color:#dfe6ee;font-weight:600}
-.chip.warn{background:#e2001a33;color:#ff9b9b}
-.qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
-.qa button{min-height:58px;border-radius:14px;background:var(--soft);display:grid;place-items:center;gap:2px;font-weight:700;font-size:12.5px;padding:6px 2px;color:var(--ink)}
-.qa svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.qa button[aria-pressed=true]{background:var(--grad);color:#fff;box-shadow:0 6px 18px #3d7bff55}
-.qa button:active{transform:scale(.96)}
-#sb{flex:1;overflow:auto;overscroll-behavior:contain;padding:4px 16px calc(24px + var(--bot))}
+#sheet{position:fixed;z-index:1200;left:0;right:0;bottom:0;height:calc(92dvh - var(--top));background:var(--card);border-radius:14px 14px 0 0;box-shadow:0 -8px 30px rgba(11,13,16,.22);border-top:1.5px solid #0b0d10;display:flex;flex-direction:column;transform:translateY(calc(100% - 218px - var(--bot)));will-change:transform}
+#sheet.anim{transition:transform .5s var(--spring)}
+#sh{flex:none;padding:7px 12px 10px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#sh::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:#0b0d10;opacity:.25;margin:0 auto 8px}
+.inst{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 136px;grid-template-areas:"dist dist fai" "time spd fai";border:1.5px solid #0b0d10;border-radius:6px;overflow:hidden;background:#fff}
+.fld{position:relative;padding:5px 9px 6px;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);min-height:0}
+.fl{display:block;font-size:12px;font-weight:600;color:var(--mute);line-height:1.1}
+.fld b{display:block;text-align:right;font:700 30px/1 var(--num);white-space:nowrap;letter-spacing:.01em;margin-top:2px}
+.fld b small{font:600 14px Barlow,sans-serif;color:var(--mute);margin-left:3px}
+.f-dist{grid-area:dist}.f-dist b{font-size:50px;line-height:.92}
+.f-time{grid-area:time;border-bottom:0}.f-spd{grid-area:spd;border-bottom:0}
+.f-fai{grid-area:fai;border-right:0;border-bottom:0;display:grid;grid-template-rows:auto 1fr;padding:5px 4px 2px}
+.f-fai .fl{padding-left:5px}
+#sType{position:absolute;right:8px;top:5px;font-size:12px;font-weight:700;background:#0b0d10;color:#fff;padding:2px 7px;border-radius:3px}
+#gauge{width:100%;height:auto;display:block;align-self:end}
+#gauge text{font-family:var(--num);font-weight:700}
+.g-arc{transition:stroke-dasharray .8s var(--out),stroke .4s}
+.g-ndl{transition:transform .9s cubic-bezier(.3,1.5,.45,1);transform-box:view-box;transform-origin:64px 66px}
+.sum2{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap;min-height:26px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:4px;font-weight:700;font-size:13.5px;white-space:nowrap;animation:fadeUp .3s var(--out) both}
+.chip.t{background:var(--soft);color:var(--ink);font-weight:600}
+.chip.warn{background:#d0021b12;color:var(--bad);box-shadow:inset 0 0 0 1px #d0021b55}
+.qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.qa button{min-height:56px;border-radius:6px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;gap:2px;font-weight:700;font-size:12.5px;padding:6px 2px;color:var(--ink)}
+.qa svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--spring)}
+.qa button:hover svg{transform:translateY(-2px)}
+.qa button[aria-pressed=true]{background:#0b0d10;border-color:#0b0d10;color:#fff}
+#sb{flex:1;overflow:auto;overscroll-behavior:contain;padding:2px 12px calc(24px + var(--bot))}
 @media(min-width:900px){
-  #sheet{left:10px;top:10px;bottom:10px;right:auto;width:390px;height:auto;border-radius:20px;transform:none!important}
+  #sheet{left:10px;top:10px;bottom:10px;right:auto;width:390px;height:auto;border-radius:10px;border:1.5px solid #0b0d10;transform:none!important;animation:fadeUp .5s .1s var(--out) both}
   #sh{cursor:default}#sh::before{display:none}
 }
 </style>
 <section id="sheet" aria-label="Taak">
   <div id="sh">
     <div class="inst">
-      <div class="i1"><div class="ileft"><div id="sDist">0<small>km</small></div><div class="irow2"><span id="sTime">0:00</span><span id="sType">Racing task</span></div></div><svg id="gauge" viewBox="0 0 128 84" role="img" aria-label="FAI-meter"></svg></div>
-      <div class="sum2"><span id="sFai" hidden></span><span class="chip warn" id="sAir" hidden></span><span class="chip t" id="sInfo">Tik een vliegveld aan</span></div>
+      <div class="fld f-dist"><span class="fl">Taakafstand</span><b id="sDist">0<small>km</small></b><span id="sType">Racing task</span></div>
+      <div class="fld f-time"><span class="fl" id="sTimeL">Taaktijd</span><b id="sTime">0:00</b></div>
+      <div class="fld f-spd"><span class="fl" id="sSpdL">Snelheid</span><b id="sSpd">90<small>km/u</small></b></div>
+      <div class="fld f-fai"><span class="fl">FAI-meter</span><svg id="gauge" viewBox="0 0 128 80" role="img" aria-label="FAI-meter"></svg></div>
     </div>
+    <div class="sum2"><span id="sFai" hidden></span><span class="chip warn" id="sAir" hidden></span><span class="chip t" id="sInfo">Tik een vliegveld aan</span></div>
     <div class="qa">
       <button id="qAdd" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="10"/></svg>Snel toevoegen</button>
       <button id="qGen"><svg viewBox="0 0 24 24"><path d="M4 20 12 4l8 16Z"/><path d="M12 10v4M12 17h.01"/></svg>Generator</button>
@@ -182,64 +191,72 @@ input,select{font-size:16px}
 
 <style>
 .sec{margin-top:18px}
-.sec>h2{font:700 20px "Barlow Condensed",sans-serif;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline}
-.sec>h2 span{font:500 14px Barlow,sans-serif;color:var(--mute)}
+.sec>h2{font:700 19px "Barlow Condensed",sans-serif;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline;padding-bottom:5px;border-bottom:1.5px solid #0b0d10}
+.sec>h2 span{font:600 14px Barlow,sans-serif;color:var(--mute)}
 .srch{position:relative}
-.srch input{width:100%;height:50px;border:0;border-radius:14px;background:var(--soft);padding:0 16px 0 44px;color:var(--ink)}
-.srch>svg{position:absolute;left:14px;top:15px;width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2.2;stroke-linecap:round}
-#res{list-style:none;margin:6px 0 0;padding:0}
+.srch input{width:100%;height:48px;border:1px solid var(--line);border-radius:6px;background:var(--soft);padding:0 16px 0 42px;color:var(--ink);transition:border-color .2s,background .2s}
+.srch input:focus{border-color:#0b0d10;background:#fff;outline:none}
+.srch>svg{position:absolute;left:13px;top:14px;width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2.2;stroke-linecap:round}
+#res{list-style:none;margin:4px 0 0;padding:0}
+#res li{animation:fadeUp .25s var(--out) both}
 #res button{width:100%;min-height:52px;display:flex;align-items:center;gap:12px;padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
 #res .ri{width:30px;height:30px;flex:none;display:grid;place-items:center}
 #res b{display:block;line-height:1.15}#res small{color:var(--mute)}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--soft);border-radius:14px;padding:4px;gap:4px}
-.seg button{min-height:42px;border-radius:10px;font-weight:700;font-size:15px;line-height:1.1;padding:0 4px}
-.seg button[aria-pressed=true]{background:#2a3444;color:#fff;box-shadow:inset 0 -3px 0 #3d7bff}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid #0b0d10;border-radius:6px;overflow:hidden}
+.seg button{min-height:42px;font-weight:700;font-size:15px;line-height:1.1;padding:0 4px;border-right:1px solid var(--hair);border-radius:0}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:#0b0d10;color:#fff}
 .irow{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px}
-.irow input[type=number]{width:96px;height:44px;border:0;border-radius:10px;background:var(--soft);text-align:center;font-weight:700}
-#plist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.pt{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--soft);border-radius:16px;padding:10px}
-.no{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3d7bff,#2a3fe0);box-shadow:0 0 0 3px #3d7bff33;color:#fff;display:grid;place-items:center;font:700 17px "Barlow Condensed",sans-serif}
+.irow input[type=number]{width:96px;height:42px;border:1px solid var(--line);border-radius:5px;background:#fff;text-align:center;font:700 20px var(--num)}
+#plist{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.pt{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.pt.new{animation:slideIn .4s var(--spring) both}
+.no{width:32px;height:32px;border-radius:5px;background:#2200bd;color:#fff;display:grid;place-items:center;font:700 18px var(--num)}
 .pm{cursor:pointer}
 .pm b{display:block;line-height:1.15;overflow-wrap:anywhere;font-size:17px}
-.pm small{color:var(--mute);font-size:14px}
+.pm small{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
 .zr{display:flex;gap:6px;align-items:center;margin-top:6px}
 .zr select{flex:1;min-width:0}
-.zr select,.zr input{height:36px;border:0;border-radius:9px;background:var(--card);padding:0 8px;font-size:15px;font-weight:600;color:var(--ink)}
-.zr input{width:70px;text-align:center}
+.zr select,.zr input{height:34px;border:1px solid var(--line);border-radius:5px;background:#fff;padding:0 8px;font-size:15px;font-weight:600;color:var(--ink)}
+.zr input{width:66px;text-align:center;font:700 17px var(--num)}
 .zr .u{font-size:14px;color:var(--mute)}
-.pb{display:grid;gap:4px}
-.pb button{width:40px;height:34px;border-radius:9px;background:var(--card);display:grid;place-items:center}
-.pb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pb{display:grid;gap:3px}
+.pb button{width:38px;height:32px;border-radius:5px;border:1px solid var(--line);display:grid;place-items:center}
+.pb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .pb .x{color:var(--bad)}
-.empty{color:var(--mute);border:2px dashed var(--line);border-radius:16px;padding:18px;text-align:center}
-.acts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-.btn{min-height:48px;border-radius:14px;background:var(--soft);font-weight:700;font-size:15px;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--ink)}
+.empty{color:var(--mute);border:1px dashed #0b0d1055;border-radius:6px;padding:18px;text-align:center;margin-top:8px}
+.acts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.btn{min-height:46px;border-radius:6px;background:#fff;border:1px solid #0b0d10;font-weight:700;font-size:15px;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--ink)}
 .btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
-.btn.pri{background:var(--grad);color:#fff;box-shadow:0 6px 18px #3d7bff44}
-.btn.ok{background:linear-gradient(135deg,#1fd16b,#39ff88);color:#06240f}
-.btn:active{transform:scale(.97)}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.btn.pri{background:#0b0d10;color:#fff}
+.btn.ok{background:var(--fai);border-color:var(--fai);color:#fff}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1.5px solid #0b0d10;border-radius:6px;overflow:hidden}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid #0b0d10;border-radius:6px;overflow:hidden}
+.stat{padding:6px 10px 8px;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);display:block}
+.grid2 .stat:nth-child(2n),.grid3 .stat:nth-child(3n){border-right:0}
+.grid2 .stat:nth-last-child(-n+2),.grid3 .stat{border-bottom:0}
+.stat span{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.stat b{display:block;text-align:right;font:700 26px/1.1 var(--num)}
+.stat input{width:100%;border:0;background:transparent;font:700 26px/1.1 var(--num);padding:0;color:var(--ink);text-align:right}
+.stat input:focus{outline:none;color:#2200bd}
+.stat:focus-within{background:#2200bd0d}
 .legs{width:100%;border-collapse:collapse;font-size:15px}
-.legs th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:4px 6px;border-bottom:1px solid var(--line)}
-.legs td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.legs th{text-align:left;font-size:12px;color:var(--mute);font-weight:600;padding:4px 6px}
+.legs th:nth-child(n+2),.legs td:nth-child(n+2){text-align:right}
+.legs td{padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
 .legs td:first-child b{display:block;line-height:1.15}.legs td:first-child small{color:var(--mute)}
-.legs td:nth-child(n+2){white-space:nowrap;font-variant-numeric:tabular-nums}
-.legs .hw{color:var(--bad);font-size:12px;display:block}.legs .tw{color:var(--fai);font-size:12px;display:block}
-.asl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.asl button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:var(--soft);border-radius:12px;padding:8px 10px;min-height:52px}
-.asl .cls{min-width:44px;text-align:center;border-radius:8px;color:#fff;font:700 14px "Barlow Condensed",sans-serif;padding:3px 6px}
+.legs td:nth-child(n+2){white-space:nowrap;font:700 18px var(--num)}
+.legs .hw{color:var(--bad);font:600 12px Barlow,sans-serif;display:block}.legs .tw{color:var(--fai);font:600 12px Barlow,sans-serif;display:block}
+.asl{list-style:none;margin:0;padding:0;display:grid}
+.asl button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;border-bottom:1px solid var(--line);padding:8px 2px;min-height:52px;border-radius:0}
+.asl .cls{min-width:44px;text-align:center;border-radius:3px;color:#fff;font:700 15px var(--num);padding:2px 6px}
 .asl b{display:block;line-height:1.15}.asl small{color:var(--mute)}
-.stat{background:var(--soft);border-radius:14px;padding:10px 12px}
-.stat span{display:block;font-size:13px;color:var(--mute);font-weight:500}
-.stat b{font:700 24px "Barlow Condensed",sans-serif}
-.stat input{width:100%;border:0;background:transparent;font:700 24px "Barlow Condensed",sans-serif;padding:0;color:var(--ink)}
-.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border-bottom:1px solid var(--line);cursor:pointer}
-.tg input{appearance:none;-webkit-appearance:none;width:52px;height:32px;border-radius:999px;background:var(--line);position:relative;flex:none;transition:background .2s;cursor:pointer;margin:0}
-.tg input::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .2s}
-.tg input:checked{background:var(--grad)}.tg input:checked::after{transform:translateX(20px)}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;border-bottom:1px solid var(--line);cursor:pointer}
+.tg input{appearance:none;-webkit-appearance:none;width:48px;height:28px;border-radius:999px;background:#d1d5db;position:relative;flex:none;transition:background .25s;cursor:pointer;margin:0}
+.tg input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005;transition:transform .35s var(--spring)}
+.tg input:checked{background:#0b0d10}.tg input:checked::after{transform:translateX(20px)}
 .note{font-size:14px;color:var(--mute);margin:14px 0 0}
-.foot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.foot{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:18px}
 </style>
     <div class="sec srch">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
@@ -308,56 +325,67 @@ input,select{font-size:16px}
 
 <!-- ============ modale panelen ============ -->
 <style>
-#ov{position:fixed;inset:0;z-index:3000;background:rgba(4,6,10,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .2s}
+#ov{position:fixed;inset:0;z-index:3000;background:rgba(11,13,16,.42);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s}
 #ov.on{opacity:1}
-#md{background:#10151c;border-top:1px solid #ffffff14;color:var(--ink);width:100%;max-width:560px;max-height:88dvh;border-radius:22px 22px 0 0;display:flex;flex-direction:column;transform:translateY(30px);transition:transform .25s cubic-bezier(.2,.8,.2,1);box-shadow:var(--sh)}
+#md{background:#fff;color:var(--ink);width:100%;max-width:560px;max-height:88dvh;border-radius:14px 14px 0 0;border-top:1.5px solid #0b0d10;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .45s var(--spring);box-shadow:var(--sh)}
 #ov.on #md{transform:none}
-@media(min-width:900px){#ov{align-items:center}#md{border-radius:20px}}
-.mh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 12px 8px 20px;flex:none}
-.mh h2{margin:0;font:700 26px "Barlow Condensed",sans-serif}
-.mx{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}
-.mx svg{width:22px;height:22px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;fill:none}
-.mb{overflow:auto;padding:4px 20px calc(22px + var(--bot))}
-.mb h3{font:700 19px "Barlow Condensed",sans-serif;margin:18px 0 6px}
+@media(min-width:900px){#ov{align-items:center}#md{border-radius:10px;border:1.5px solid #0b0d10;transform:translateY(24px) scale(.97);opacity:0;transition:transform .4s var(--spring),opacity .25s}#ov.on #md{opacity:1}}
+.mh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 12px 10px 18px;flex:none;border-bottom:1px solid var(--line)}
+.mh h2{margin:0;font:700 24px "Barlow Condensed",sans-serif}
+.mx{width:42px;height:42px;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.mx svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;fill:none;transition:transform .3s var(--spring)}
+.mx:hover svg{transform:rotate(90deg)}
+.mb{overflow:auto;padding:8px 18px calc(22px + var(--bot))}
+#ov.on .mb>*{animation:fadeUp .35s var(--out) both}
+#ov.on .mb>*:nth-child(2){animation-delay:.04s}#ov.on .mb>*:nth-child(3){animation-delay:.08s}#ov.on .mb>*:nth-child(4){animation-delay:.12s}#ov.on .mb>*:nth-child(5){animation-delay:.16s}#ov.on .mb>*:nth-child(n+6){animation-delay:.2s}
+.mb h3{font:700 18px "Barlow Condensed",sans-serif;margin:18px 0 6px;padding-bottom:4px;border-bottom:1.5px solid #0b0d10}
 .mb p{margin:6px 0}
-.ml{list-style:none;margin:0;padding:0}
-.ml button{width:100%;min-height:58px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);text-align:left;font-weight:600;font-size:17px}
-.ml .ic{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none;color:var(--acc-ink)}
-.ml .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.ml small{display:block;color:var(--mute);font-weight:500;font-size:14px}
-.bases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.bases button{border-radius:14px;padding:8px;background:var(--soft);font-weight:700;font-size:14px;border:2.5px solid transparent;display:grid;gap:6px}
-.bases button[aria-pressed=true]{border-color:var(--acc);color:var(--acc-ink)}
-.bases i{display:block;height:52px;border-radius:9px}
-.comp{display:grid;grid-template-columns:repeat(3,58px);gap:6px;justify-content:center}
-.comp button{height:48px;border-radius:12px;background:var(--soft);font-weight:800}
-.comp button[aria-pressed=true]{background:var(--grad);color:#fff}
-.rng{display:flex;align-items:center;gap:12px}.rng input{flex:1;accent-color:var(--acc);height:32px}
-.rng b{font:700 30px "Barlow Condensed",sans-serif;min-width:96px;text-align:right}
-.mb select{width:100%;height:48px;border:0;border-radius:12px;background:var(--soft);padding:0 10px;color:var(--ink)}
-.gres{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
-.gres button{width:100%;text-align:left;background:var(--soft);border-radius:14px;padding:10px 12px;display:grid;gap:2px}
-.gres b{font:700 22px "Barlow Condensed",sans-serif}.gres small{color:var(--mute)}
-.seg2{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:12px;padding:4px;gap:4px}
-.seg2 button{min-height:40px;border-radius:9px;font-weight:700}
-.seg2 button[aria-pressed=true]{background:#2a3444;color:#fff;box-shadow:inset 0 -3px 0 #3d7bff}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.tabs button{min-height:40px;border-radius:999px;background:var(--soft);padding:0 14px;font-weight:700;font-size:14px}
-.tabs button[aria-pressed=true]{background:var(--grad);color:#fff}
-.mb textarea{width:100%;height:200px;font:13px/1.4 ui-monospace,monospace;border:0;border-radius:12px;padding:10px;background:var(--soft);color:var(--ink)}
-.mb input[type=text]{width:100%;height:48px;border:0;border-radius:12px;background:var(--soft);padding:0 12px;color:var(--ink)}
-.drop{border:2px dashed var(--line);border-radius:16px;padding:16px;text-align:center}
-.drop.on{border-color:var(--acc)}
+.ml{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#ov.on .ml li{animation:popIn .4s var(--spring) both;animation-delay:calc(var(--i)*40ms + 60ms)}
+.ml button{width:100%;height:100%;min-height:96px;display:grid;align-content:space-between;gap:8px;border:1px solid var(--line);border-radius:8px;text-align:left;font-weight:700;font-size:16px;padding:12px;line-height:1.15}
+.ml button:hover{border-color:#0b0d10}
+.ml .ic{width:38px;height:38px;border-radius:6px;background:#0b0d10;color:#fff;display:grid;place-items:center}
+.ml .ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ml small{display:block;color:var(--mute);font-weight:500;font-size:13px;margin-top:2px}
+.bases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.bases button{border-radius:6px;padding:6px;border:1.5px solid var(--line);font-weight:700;font-size:14px;display:grid;gap:6px}
+.bases button[aria-pressed=true]{border-color:#0b0d10;box-shadow:inset 0 0 0 1px #0b0d10}
+.bases i{display:block;height:48px;border-radius:4px}
+.tabs{display:flex;gap:0;flex-wrap:wrap;margin-bottom:10px;border:1.5px solid #0b0d10;border-radius:6px;overflow:hidden}
+.tabs button{flex:1;min-height:40px;padding:0 10px;font-weight:700;font-size:14px;border-right:1px solid var(--hair);border-radius:0}
+.tabs button:last-child{border-right:0}
+.tabs button[aria-pressed=true]{background:#0b0d10;color:#fff}
+.comp{display:grid;grid-template-columns:repeat(3,58px);gap:4px;justify-content:center}
+.comp button{height:46px;border-radius:5px;border:1px solid var(--line);font:700 17px var(--num)}
+.comp button[aria-pressed=true]{background:#0b0d10;color:#fff;border-color:#0b0d10}
+.rng{display:flex;align-items:center;gap:12px}.rng input{flex:1;accent-color:#0b0d10;height:32px}
+.rng b{font:700 32px var(--num);min-width:100px;text-align:right}
+.mb select{width:100%;height:46px;border:1px solid var(--line);border-radius:6px;background:#fff;padding:0 10px;color:var(--ink)}
+.gres{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.gres li{animation:fadeUp .35s var(--out) both}
+.gres li:nth-child(2){animation-delay:.05s}.gres li:nth-child(3){animation-delay:.1s}.gres li:nth-child(n+4){animation-delay:.15s}
+.gres button{width:100%;text-align:left;border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:grid;gap:2px}
+.gres button:hover{border-color:#0b0d10}
+.gres b{font:700 24px var(--num)}.gres small{color:var(--mute)}
+.seg2{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid #0b0d10;border-radius:6px;overflow:hidden}
+.seg2 button{min-height:42px;font-weight:700;border-radius:0}
+.seg2 button+button{border-left:1px solid var(--hair)}
+.seg2 button[aria-pressed=true]{background:#0b0d10;color:#fff}
+.mb textarea{width:100%;height:200px;font:13px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:6px;padding:10px;background:var(--soft);color:var(--ink)}
+.mb input[type=text]{width:100%;height:46px;border:1px solid var(--line);border-radius:6px;background:#fff;padding:0 12px;color:var(--ink)}
+.drop{border:1.5px dashed #0b0d1066;border-radius:8px;padding:16px;text-align:center;transition:background .2s,border-color .2s}
+.drop.on{border-color:#2200bd;background:#2200bd0d}
 .drop input{max-width:100%}
 .tl{list-style:none;padding:0;margin:0}
 .tl li{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0}
 .tl li small{color:var(--mute);display:block}
-.tl .btn{min-height:42px}
+.tl .btn{min-height:40px}
 .lab{font-size:14px;color:var(--mute)}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .row .btn{flex:1}
-#toast{position:fixed;z-index:4000;left:50%;bottom:calc(232px + var(--bot));transform:translateX(-50%);background:#0b0f14;color:#fff;padding:10px 12px 10px 16px;border-radius:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:92vw;display:flex;align-items:center;gap:12px;white-space:nowrap}
-#toast button{color:#b9b3ff;font-weight:800;padding:6px 8px;border-radius:8px;background:#ffffff14}
+#toast{position:fixed;z-index:4000;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(236px + var(--bot));background:#0b0d10;color:#fff;padding:9px 10px 9px 14px;border-radius:6px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:92vw;display:flex;align-items:center;gap:12px;white-space:nowrap;animation:fadeUp .3s var(--spring) both}
+#toast span{overflow:hidden;text-overflow:ellipsis}
+#toast button{color:#fff;font-weight:800;padding:6px 10px;border-radius:4px;border:1px solid #ffffff55}
 @media(min-width:900px){#toast{bottom:24px}}
 </style>
 <div id="ov" hidden><div id="md" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mh"><h2 id="mt"></h2><button class="mx" id="mxb" aria-label="Sluiten"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="mb" id="mb"></div></div></div>
@@ -411,7 +439,7 @@ const STYLE={1:'Keerpunt',2:'Vliegveld (gras)',3:'Buitenlandingsveld',4:'Zweefvl
 const ZT={line:'Startlijn',fline:'Finishlijn',cyl:'Cilinder',fai:'FAI-sector',keyhole:'DAeC keyhole',bgafixed:'BGA fixed course',faistart:'FAI-startsector',faifinish:'FAI-finishsector'};
 const TT={RT:'Racing task',AAT:'AAT',FAI:'FAI badge/records'};
 const newTask=()=>({id:'t'+Date.now().toString(36),name:'Nieuwe taak',type:'RT',aat:180,pts:[]});
-let task=newTask(),hist=[];
+let task=newTask(),hist=[],justAdded=-1,lastN=0;
 const roleOf=(i,n)=>i===0?'start':(i===n-1&&n>1?'finish':'tp');
 function allowed(r){
   if(task.type==='FAI')return r==='start'?['line','faistart']:r==='finish'?['fline','faifinish']:['fai','cyl'];
@@ -429,7 +457,7 @@ const isClosed=()=>task.pts.length>=3&&same(task.pts[0],task.pts[task.pts.length
 function addPoint(w,at){
   const P=task.pts;
   if(at==null&&P.length&&same(P[P.length-1],w))return toast('Dit punt staat al als laatste in de taak');
-  snap();const p=toPt(w);if(at==null)P.push(p);else P.splice(at,0,p);update();
+  snap();const p=toPt(w);if(at==null)P.push(p);else P.splice(at,0,p);justAdded=at==null?P.length-1:at;update();
   const U=['Ongedaan',undo];
   if(at==null&&P.length>=3&&same(P[0],p))toast('Taak gesloten · '+km1(nominal())+' km',U);
   else toast((P.length===1?'Start: ':'Toegevoegd: ')+p.name,U);
@@ -504,8 +532,8 @@ const BASES={
   sat:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Tiles © Esri'}]
 };
 const BASEN={dark:['Nacht','linear-gradient(135deg,#0e1116,#1b2230 55%,#2b3548)'],topo:['Topo','linear-gradient(135deg,#dfe8c9,#b9cf9a 50%,#e9dcc0)'],osm:['Straten','linear-gradient(135deg,#f2efe9,#fff 40%,#aad3df)'],sat:['Luchtfoto','linear-gradient(135deg,#3d5a2a,#6b7f45 50%,#2d4a5a)']};
-let base,baseK=LS.get('ts.base2','dark');
-function setBase(k){if(!BASES[k])k='dark';if(base)map.removeLayer(base);base=L.tileLayer(...BASES[k]).addTo(map);baseK=k;LS.set('ts.base2',k);map.getContainer().classList.toggle('dk',k==='dark'||k==='sat')}
+let base,baseK=LS.get('ts.base3','topo');
+function setBase(k){if(!BASES[k])k='topo';if(base)map.removeLayer(base);base=L.tileLayer(...BASES[k]).addTo(map);baseK=k;LS.set('ts.base3',k);map.getContainer().classList.toggle('dk',k==='dark'||k==='sat')}
 setBase(baseK);
 
 const airLayer=L.layerGroup(),wpLayer=L.layerGroup().addTo(map),lblLayer=L.layerGroup().addTo(map);
@@ -587,10 +615,9 @@ function drawTask(opt){
       else L.polygon(sectorPoly(p,mid,45,z.t==='bgafixed'?20:10,.5),SEC).addTo(zoneLayer)}
   });
   if(n>=2){
-    L.polyline(P.map(LL),{color:'#3d7bff',weight:14,opacity:.22,interactive:false}).addTo(taskLayer);
-    L.polyline(P.map(LL),{color:'#ffffff',weight:6,opacity:.9,interactive:false}).addTo(taskLayer);
-    L.polyline(P.map(LL),{color:'#2a5bff',weight:3.5,opacity:1}).addTo(taskLayer).on('click',e=>{L.DomEvent.stopPropagation(e);insertOnLeg(e.latlng)});
-    if($('optL').checked&&opt)L.polyline(opt.pos.map(LL),{color:'#00d4ff',weight:2,dashArray:'6 6',opacity:.9,interactive:false}).addTo(taskLayer);
+    L.polyline(P.map(LL),{color:'#ffffff',weight:8,opacity:.85,interactive:false}).addTo(taskLayer);
+    L.polyline(P.map(LL),{color:'#2200bd',weight:4,opacity:1}).addTo(taskLayer).on('click',e=>{L.DomEvent.stopPropagation(e);insertOnLeg(e.latlng)});
+    if($('optL').checked&&opt)L.polyline(opt.pos.map(LL),{color:'#2200bd',weight:2,dashArray:'6 6',opacity:.85,interactive:false}).addTo(taskLayer);
     for(let i=1;i<n;i++){const a=P[i-1],b=P[i],d=dist(a,b);if(d<.2)continue;
       L.marker([(a.lat+b.lat)/2,(a.lon+b.lon)/2],{interactive:false,keyboard:false,icon:L.divIcon({className:'legl',html:km(d)+' km',iconSize:null})}).addTo(taskLayer)}
   }
@@ -604,13 +631,14 @@ function drawTask(opt){
   P.forEach((p,i)=>{
     if(closed&&i===n-1)return;
     const lbl=i===0?(closed?'S/F':'S'):p.role==='finish'?'F':i,sz=closed&&i===0?40:34;
-    const m=L.marker(LL(p),{draggable:true,autoPan:true,icon:L.divIcon({className:'tpn',html:lbl,iconSize:[sz,sz]}),zIndexOffset:1000}).addTo(taskLayer);
+    const m=L.marker(LL(p),{draggable:true,autoPan:true,icon:L.divIcon({className:'tpn'+(i===justAdded||(closed&&i===0&&justAdded===n-1)?' drop':''),html:`<span>${lbl}</span>`,iconSize:[sz,sz]}),zIndexOffset:1000}).addTo(taskLayer);
     m.on('click',e=>{L.DomEvent.stopPropagation(e);if(quick&&i===0&&n>=2&&!closed)return closeTask();tpPopup(i)});
     m.on('contextmenu',e=>{L.DomEvent.stop(e);tpPopup(i)});
     m.on('dragend',e=>{const ll=e.target.getLatLng(),w=snapWp(ll);snap();
       const np=w?toPt(w):{name:'Punt '+(i+1),code:'P'+(i+1),lat:ll.lat,lon:ll.lng,elev:0,style:1,rw:null,free:true};
       Object.assign(p,np);if(closed&&i===0)Object.assign(P[n-1],np);update()});
   });
+  justAdded=-1;
   return hint;
 }
 function tpPopup(i){
@@ -629,7 +657,7 @@ function drawFAI(v,hint,T,ok){
   if(!hint||ok)[[A,B,C],[B,C,A],[C,A,B]].forEach(([p,q,r],i)=>{for(const g of faiAreas(p,q,sideOf(p,q,r)))L.polygon(g,{color:FAICOL[i],weight:2,opacity:.7,fillColor:FAICOL[i],fillOpacity:.15,interactive:false,pane:'faiPane'}).addTo(faiLayer)});
   L.polyline([LL(A),LL(B),LL(C),LL(A)],{color:'#3cff00',weight:hint?5:9,opacity:.7,dashArray:hint?'10 8':null,interactive:false,pane:'faiPane'}).addTo(faiLayer);
   const cen=[(A.lat+B.lat+C.lat)/3,(A.lon+B.lon+C.lon)/3];
-  L.marker(cen,{interactive:false,keyboard:false,icon:L.divIcon({className:'fail'+(hint?' hint':''),html:hint?(ok?`FAI mogelijk · ${km1(T)} km`:`Geen FAI · ${km1(T)} km`):`FAI-driehoek · ${km1(T)} km`,iconSize:null})}).addTo(faiLayer);
+  L.marker(cen,{interactive:false,keyboard:false,icon:L.divIcon({className:'fail'+(hint?' hint':''),html:'<span>'+(hint?(ok?`FAI mogelijk · ${km1(T)} km`:`Geen FAI · ${km1(T)} km`):`FAI-driehoek · ${km1(T)} km`)+'</span>',iconSize:null})}).addTo(faiLayer);
 }
 function snapWp(ll){
   const p=map.latLngToContainerPoint(ll);let best=null,bd=mobile()?30:22;
@@ -736,21 +764,36 @@ async function loadData(){
 }
 
 /* ================= FAI-meter ================= */
-function gaugeSVG(v,state,T){
-  /* v = kortste been als fractie van de totale afstand (0..1/3); grens 28% */
-  const cx=64,cy=70,r=52,a0=Math.PI,span=Math.PI,max=1/3;
-  const pt=(f,rr=r)=>{const a=a0+span*Math.min(1,Math.max(0,f));return[cx+rr*Math.cos(a),cy+rr*Math.sin(a)]};
-  const arc=(f0,f1,rr=r)=>{const [x0,y0]=pt(f0,rr),[x1,y1]=pt(f1,rr);return`M${x0.toFixed(1)} ${y0.toFixed(1)}A${rr} ${rr} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`};
-  const th=.28/max,col=state==='ok'?'#39ff88':state==='maybe'?'#ffd84a':'#ff5c72';
-  let ticks='';for(let i=0;i<=10;i++){const f=i/10,[x0,y0]=pt(f,r-12),[x1,y1]=pt(f,r-(i%5?16:19));ticks+=`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="#ffffff55" stroke-width="1.4"/>`}
-  const [tx0,ty0]=pt(th,r-8),[tx1,ty1]=pt(th,r+8);
-  let body=`<path d="${arc(0,1)}" stroke="#ffffff1f" stroke-width="8" fill="none" stroke-linecap="round"/><path d="${arc(th,1)}" stroke="#39ff8833" stroke-width="8" fill="none"/>${ticks}<path d="M${tx0.toFixed(1)} ${ty0.toFixed(1)}L${tx1.toFixed(1)} ${ty1.toFixed(1)}" stroke="#39ff88" stroke-width="2.5"/>`;
-  if(v==null)return body+`<text x="${cx}" y="${cy-8}" text-anchor="middle" font-size="22" fill="#8b97a6">FAI</text><text x="${cx}" y="${cy+9}" text-anchor="middle" font-size="12" style="fill:#8b97a6;font-family:Barlow,sans-serif;font-weight:500">3 punten nodig</text>`;
-  const f=v/max,[nx,ny]=pt(f,r-4);
-  body+=`<path d="${arc(0,Math.max(.001,f))}" stroke="${col}" stroke-width="8" fill="none" stroke-linecap="round" style="filter:drop-shadow(0 0 6px ${col})"/>`;
-  body+=`<path d="M${cx} ${cy}L${nx.toFixed(1)} ${ny.toFixed(1)}" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="4.5" fill="#fff"/>`;
-  body+=`<text x="${cx}" y="${cy-18}" text-anchor="middle" font-size="22" style="fill:${col}">${(v*100).toFixed(1).replace('.',',')}%</text><text x="${cx}" y="${cy+12}" text-anchor="middle" font-size="11.5" style="fill:#aab4bf;font-family:Barlow,sans-serif;font-weight:500">${state==='ok'?'FAI · '+km1(T)+' km':state==='maybe'?'FAI mogelijk':'kortste been'}</text>`;
-  return body;
+const G={cx:64,cy:66,r:50};
+const gPt=(f,rr=G.r)=>{const a=Math.PI+Math.PI*Math.min(1,Math.max(0,f));return[G.cx+rr*Math.cos(a),G.cy+rr*Math.sin(a)]};
+const gArc=(f0,f1,rr=G.r)=>{const [x0,y0]=gPt(f0,rr),[x1,y1]=gPt(f1,rr);return`M${x0.toFixed(1)} ${y0.toFixed(1)}A${rr} ${rr} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`};
+function gaugeInit(){
+  const th=.28*3;let ticks='';
+  for(let i=0;i<=12;i++){const f=i/12,big=i%3===0,[x0,y0]=gPt(f,G.r-9),[x1,y1]=gPt(f,G.r-(big?17:13));ticks+=`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="#0b0d10" stroke-opacity="${big?.8:.4}" stroke-width="${big?1.6:1}"/>`}
+  const [a0,b0]=gPt(th,G.r-7),[a1,b1]=gPt(th,G.r+7);
+  $('gauge').innerHTML=`<path d="${gArc(0,1)}" stroke="#e5e7eb" stroke-width="7" fill="none"/>
+   <path d="${gArc(th,1)}" stroke="#0a8f3c" stroke-opacity=".22" stroke-width="7" fill="none"/>${ticks}
+   <path d="M${a0.toFixed(1)} ${b0.toFixed(1)}L${a1.toFixed(1)} ${b1.toFixed(1)}" stroke="#0a8f3c" stroke-width="2.4"/>
+   <path id="gVal" class="g-arc" d="${gArc(0,1)}" pathLength="100" stroke="#0a8f3c" stroke-width="7" fill="none" stroke-dasharray="0 100"/>
+   <g id="gN" class="g-ndl" style="transform:rotate(-90deg)"><path d="M64 66L64 22" stroke="#0b0d10" stroke-width="2.6" stroke-linecap="round"/><path d="M64 66L64 76" stroke="#0b0d10" stroke-width="2.6" stroke-linecap="round" stroke-opacity=".5"/></g>
+   <circle cx="64" cy="66" r="5" fill="#0b0d10"/><circle cx="64" cy="66" r="1.8" fill="#fff"/>
+   <text id="gaT" x="64" y="48" text-anchor="middle" font-size="19" fill="#0b0d10">–</text>
+   <text id="gaS" x="64" y="79" text-anchor="middle" font-size="10.5" fill="#6b7280" style="font-family:Barlow,sans-serif;font-weight:600">3 punten nodig</text>`;
+}
+function gaugeSet(v,state,T){
+  if(!$('gVal'))gaugeInit();
+  const col=state==='ok'?'#0a8f3c':state==='maybe'?'#c98a00':'#d0021b';
+  const f=v==null?0:Math.min(1,v*3);
+  $('gVal').style.strokeDasharray=`${(f*100).toFixed(1)} 100`;$('gVal').setAttribute('stroke',col);
+  $('gN').style.transform=`rotate(${(-90+180*f).toFixed(1)}deg)`;
+  $('gaT').textContent=v==null?'FAI':(v*100).toFixed(1).replace('.',',')+'%';$('gaT').setAttribute('fill',v==null?'#9ca3af':col);
+  $('gaS').textContent=v==null?'3 punten nodig':state==='ok'?'FAI · '+km1(T)+' km':state==='maybe'?'FAI mogelijk':'kortste been te kort';
+}
+/* cijfers laten oplopen */
+function countTo(el,to,fmt,suf){
+  const from=el._v??0;el._v=to;if(matchMedia('(prefers-reduced-motion:reduce)').matches||Math.abs(to-from)<.05){el.innerHTML=fmt(to)+suf;return}
+  const t0=performance.now(),D=550;cancelAnimationFrame(el._raf);
+  const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.innerHTML=fmt(from+(to-from)*e)+suf;if(k<1)el._raf=requestAnimationFrame(step)};el._raf=requestAnimationFrame(step);
 }
 
 /* ================= wind, zon, route ================= */
@@ -787,11 +830,11 @@ function renderPanel(opt,mx,hint){
     const lbl=p.role==='start'?'S':p.role==='finish'?'F':i;
     const opts=allowed(p.role).map(t=>`<option value="${t}"${t===p.z.t?' selected':''}>${ZT[t]}</option>`).join('');
     const fixed={keyhole:'10 km + 0,5 km',bgafixed:'20 km + 0,5 km'}[p.z.t];
-    return `<li class="pt"><span class="no">${lbl}</span><div><div class="pm" data-go="${i}"><b>${esc(p.name)}</b><small>${roleTxt[p.role]}${leg}</small></div>
+    return `<li class="pt${n>lastN&&i===n-1&&lastN>0?' new':''}"><span class="no">${lbl}</span><div><div class="pm" data-go="${i}"><b>${esc(p.name)}</b><small>${roleTxt[p.role]}${leg}</small></div>
       <div class="zr"><select data-i="${i}" data-k="t" aria-label="Zone van ${esc(p.name)}">${opts}</select>${fixed?`<span class="u">${fixed}</span>`:`<input type="number" min="0.1" step="0.1" inputmode="decimal" data-i="${i}" data-k="r" value="${p.z.r}" aria-label="${(p.z.t==='line'||p.z.t==='fline')?'Halve lijnlengte':'Straal'} in km"><span class="u">km</span>`}</div></div>
       <div class="pb"><button data-i="${i}" data-a="up" aria-label="Omhoog">${ico('up')}</button><button data-i="${i}" data-a="dn" aria-label="Omlaag">${ico('down')}</button><button class="x" data-i="${i}" data-a="del" aria-label="Verwijder">${ico('x')}</button></div></li>`}).join('')
     :'<li class="empty">Tik op de kaart een vliegveld aan en kies <b>Als start kiezen</b>. Daarna voeg je keerpunten toe; tik op de start om de taak te sluiten.</li>';
-  const nom=nominal(),spd=+$('spd').value||90;
+  lastN=n;const nom=nominal(),spd=+$('spd').value||90;
   $('dOpt').textContent=km(opt.d)+' km';$('dNom').textContent=km(nom)+' km';
   $('sType').textContent=TT[task.type];
   /* benen met wind */
@@ -804,15 +847,17 @@ function renderPanel(opt,mx,hint){
   const st=n?sunTimes(P[0].lat,P[0].lon,new Date()):null;
   $('dSun').textContent=st?st.set:'–';
   if(task.type==='AAT'){
-    $('sDist').innerHTML=`${km(opt.d)}–${km(mx.d)}<small>km</small>`;
+    $('sDist')._v=null;$('sDist').innerHTML=`${km(opt.d)}–${km(mx.d)}<small>km</small>`;
     const h=task.aat/60;$('tLab').textContent='Nodige km/u';
     $('dTime').textContent=n>1?`${Math.round(opt.d/h)}–${Math.round(mx.d/h)}`:'0';
-    $('sTime').innerHTML=`${hm(h)}<small>min. tijd</small>`;
+    $('sTimeL').textContent='Min. tijd';$('sTime').textContent=hm(h);
+    $('sSpdL').textContent='Nodig';$('sSpd').innerHTML=n>1?`${Math.round(opt.d/h)}–${Math.round(mx.d/h)}<small>km/u</small>`:'–';
     $('sInfo').textContent=n>1?`${n-1} benen · ${Math.round(opt.d/h)}–${Math.round(mx.d/h)} km/u nodig`:n?'Voeg een gebied toe':'Tik een vliegveld aan';
   }else{
-    $('sDist').innerHTML=`${km1(nom)}<small>km</small>`;
+    countTo($('sDist'),nom,km1,'<small>km</small>');
     $('tLab').textContent='Taaktijd';$('dTime').textContent=hm(tot);
-    $('sTime').innerHTML=n>1?`${hm(tot)}<small>${spd} km/u${wind.s?' + wind':''}</small>`:'0:00';
+    $('sTimeL').textContent=wind.s?'Taaktijd + wind':'Taaktijd';$('sTime').textContent=n>1?hm(tot):'0:00';
+    $('sSpdL').textContent='Snelheid';$('sSpd').innerHTML=`${spd}<small>km/u</small>`;
     $('sInfo').textContent=n>1?`${n-1} ${n-1===1?'been':'benen'}${closed?' · gesloten':''}${st?' · zon onder '+st.set:''}`:n?'Tik het volgende punt aan':'Tik een vliegveld aan als start';
   }
   /* luchtruim op de route */
@@ -826,7 +871,7 @@ function renderPanel(opt,mx,hint){
   let gv=null,gs='no',gT=0;
   if(f){const [A,B,C]=f.v,a=dist(A,B),b=dist(B,C),c=dist(C,A);gv=Math.min(a,b,c)/f.T;gs='ok';gT=f.T}
   else if(n>=3){const a=dist(P[0],P[1]),b=dist(P[1],P[2]),c=dist(P[2],P[0]),T=a+b+c;if(T>1){gv=Math.min(a,b,c)/T;gs=isFAI(a,b,c)?'maybe':'no';gT=T}}
-  $('gauge').innerHTML=gaugeSVG(gv,gs,gT);
+  gaugeSet(gv,gs,gT);
   $('sFai').className='chip '+(f?'ok':hint?(hint.ok?'maybe':'no'):'');
   $('sFai').hidden=true;
   $('sFai').textContent=f?`FAI-driehoek ${km1(f.T)} km`:hint?(hint.ok?`FAI mogelijk ${km1(hint.T)} km`:'Geen FAI-driehoek'):'';
@@ -986,7 +1031,7 @@ const fileText=async f=>decode(await f.arrayBuffer());
 function menu(){
   const items=[['new','plus','Nieuwe taak','Begin met een lege kaart'],['tasks','list','Opgeslagen taken',`${LS.get('ts.tasks',[]).length} taken in deze browser`],['save','save','Taak opslaan',''],['exp','out','Exporteren','XCSoar .tsk, SeeYou .cup, deelcode'],
     ['lay','layers','Kaartlagen','Kaart, luchtruim, vliegvelden'],['air','air','Luchtruim','OpenAir-bestand of openAIP'],['files','file','Keerpunten en data','Nederland, Duitsland of eigen .cup'],['about','info','Over deze app','']];
-  openModal('Menu',`<ul class="ml">${items.map(i=>`<li><button data-m="${i[0]}"><span class="ic">${ico(i[1])}</span><span>${i[2]}${i[3]?`<small>${i[3]}</small>`:''}</span></button></li>`).join('')}</ul>`,()=>{
+  openModal('Menu',`<ul class="ml">${items.map((i,k)=>`<li style="--i:${k}"><button data-m="${i[0]}"><span class="ic">${ico(i[1])}</span><span>${i[2]}${i[3]?`<small>${i[3]}</small>`:''}</span></button></li>`).join('')}</ul>`,()=>{
     mb.querySelector('.ml').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;
       if(m==='new'){snap();task=newTask();update();closeModal();toast('Nieuwe taak · Ongedaan zet de vorige terug')}
       else if(m==='save'){closeModal();saveTask()}
