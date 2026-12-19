@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zweefvlieg taakplanner</title>
+<meta name="claude:search" content="Webbased taakplanner voor zweefvliegen, vergelijkbaar met proSoar. Je klikt keerpunten op een kaart aan, kiest start-, keerpunt- en finishzones, ziet afstanden, geoptimaliseerde afstand en FAI-driehoekcontrole, en exporteert de taak naar XCSoar (.tsk) of SeeYou (.cup). Kaart links-rechts met paneel, magenta taaklijn.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101316);--panel:light-dark(#f2f3f1,#171b1f);--ink:light-dark(#14181c,#e8ebee);--mute:light-dark(#5b646d,#9aa4ae);--line:light-dark(#d8dbd6,#2a3037);--acc:#c3176f;--acc2:light-dark(#fbe3ef,#3a1428);--zone:#1f6fd1;--ok:#168a4b;--bad:#c23a1e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:40px;padding:0 12px;font-weight:600}
+button:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+input,select{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:40px;padding:0 10px;font-size:16px}
+h1,h2,.cond{font-family:"Barlow Condensed",Barlow,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;background:var(--ink);color:var(--bg)}
+header h1{margin:0 8px 0 0;font-size:24px;line-height:1;display:flex;align-items:center;gap:8px;letter-spacing:.01em}
+header h1 svg{width:34px;height:20px}
+header input{flex:1 1 180px;max-width:340px;background:transparent;color:var(--bg);border-color:#ffffff40;font-weight:600}
+header .tb{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+header button{background:transparent;color:var(--bg);border-color:#ffffff40}
+header button:hover{border-color:var(--bg)}
+header button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+</style>
+<header>
+  <h1><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M1 9h32M15 9l2-6 2 6M15 9l1 8h2l1-8M12 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Taakplanner</h1>
+  <input id="tname" aria-label="Taaknaam" value="Nieuwe taak">
+  <div class="tb">
+    <button id="bUndo" title="Ongedaan maken (Ctrl+Z)">Ongedaan</button>
+    <button id="bNew">Nieuw</button>
+    <button id="bTasks">Taken</button>
+    <button id="bImp">Keerpunten</button>
+    <button id="bSave">Opslaan</button>
+    <button id="bExp" class="pri">Exporteren</button>
+  </div>
+</header>
+
+<style>
+main{display:grid;grid-template-columns:400px minmax(0,1fr);height:calc(100% - 56px)}
+#side{overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:14px 14px 30px}
+#mapwrap{position:relative}
+#map{position:absolute;inset:0;background:light-dark(#e9ece6,#1b2024) repeating-linear-gradient(0deg,transparent 0 59px,var(--line) 59px 60px),repeating-linear-gradient(90deg,transparent 0 59px,var(--line) 59px 60px)}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);height:auto}#mapwrap{height:56vh;order:-1}#side{border-right:0}}
+</style>
+<main>
+<aside id="side">
+
+<style>
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.big{font-family:"Barlow Condensed",sans-serif;font-size:52px;line-height:1;font-weight:700}
+.big small{font-size:22px;color:var(--mute);margin-left:4px}
+.lab{font-size:14px;color:var(--mute);font-weight:500}
+.srow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.srow b{display:block;font-size:20px;font-family:"Barlow Condensed",sans-serif}
+.srow input{width:100%;min-height:34px;padding:0 6px}
+.fai{margin-top:10px;padding:8px 10px;border-radius:8px;font-weight:600;font-size:15px}
+.fai.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.fai.no{background:color-mix(in srgb,var(--bad) 13%,transparent);color:var(--bad)}
+</style>
+<section class="stat">
+  <div class="lab" id="dLab">Taakafstand (geoptimaliseerd)</div>
+  <div class="big" id="dBig">0<small>km</small></div>
+  <div class="lab" id="dSub">Klik keerpunten op de kaart om te beginnen</div>
+  <div class="srow">
+    <div><span class="lab">Nominaal</span><b id="dNom">0 km</b></div>
+    <div><label class="lab" for="spd">Snelheid km/u</label><input id="spd" type="number" min="20" max="250" value="90"></div>
+    <div><span class="lab" id="tLab">Taaktijd</span><b id="dTime">0:00</b></div>
+  </div>
+  <div id="faiBox"></div>
+</section>
+
+<style>
+.blk{margin-top:16px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.seg button{flex:1;border:0;border-radius:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chk{display:flex;gap:8px;align-items:center;min-height:40px;font-weight:500}
+.chk input{width:20px;height:20px;min-height:0}
+#aatRow{margin-top:8px}
+#aatRow input{width:90px}
+#q{width:100%}
+#res{list-style:none;margin:6px 0 0;padding:0;max-height:220px;overflow:auto}
+#res li button{width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;display:flex;justify-content:space-between;gap:8px;font-weight:500}
+#res li small{color:var(--mute)}
+</style>
+<div class="blk">
+  <div class="seg" role="group" aria-label="Taaktype">
+    <button id="tRT" aria-pressed="true">Racing task</button>
+    <button id="tAAT" aria-pressed="false">AAT</button>
+  </div>
+  <div id="aatRow" class="row" hidden><label for="aatMin">Minimale taaktijd</label><input id="aatMin" type="number" min="30" step="15" value="180"> min</div>
+</div>
+
+<div class="blk">
+  <input id="q" type="search" placeholder="Zoek keerpunt op naam of code…" aria-label="Zoek keerpunt">
+  <ul id="res"></ul>
+</div>
+
+<style>
+h2{font-size:22px;margin:20px 0 8px;display:flex;justify-content:space-between;align-items:baseline}
+h2 span{font:500 14px Barlow,sans-serif;color:var(--mute)}
+#plist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pt{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}
+.no{width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:700 16px "Barlow Condensed",sans-serif}
+.pm b{display:block;line-height:1.2;overflow-wrap:anywhere}
+.pm small{color:var(--mute);font-size:14px}
+.zr{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap;font-size:14px}
+.zr select{min-height:34px;font-size:15px}
+.zr label{white-space:nowrap}.zr input{width:64px;min-height:34px;font-size:15px}
+.pb{display:flex;flex-direction:column;gap:4px}
+.pb button{min-height:30px;width:34px;padding:0;font-size:16px}
+.empty{color:var(--mute);border:1px dashed var(--line);border-radius:12px;padding:16px;text-align:center}
+.tools{display:grid;gap:4px;margin-top:12px}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+</style>
+<h2>Taakpunten <span id="pcount">0 punten</span></h2>
+<ol id="plist"></ol>
+<div class="tools">
+  <button id="bClose">Taak sluiten (finish = start)</button>
+  <label class="chk"><input type="checkbox" id="free"> Vrije punten: klik op de kaart om een punt te plaatsen</label>
+  <label class="chk"><input type="checkbox" id="faiZ" checked> FAI-driehoekgebied tonen (vanaf start en 1e keerpunt)</label>
+  <label class="chk"><input type="checkbox" id="optL" checked> Geoptimaliseerde lijn tonen</label>
+</div>
+<p class="note" id="srcNote"></p>
+</aside>
+
+<style>
+#basesel{position:absolute;z-index:500;top:10px;right:10px;min-height:36px;background:var(--bg);box-shadow:0 1px 4px #0003}
+#tilenote{position:absolute;z-index:500;left:50%;transform:translateX(-50%);bottom:28px;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:8px;font-size:14px;max-width:90%;text-align:center}
+#modehint{position:absolute;z-index:500;top:10px;left:56px;background:var(--acc);color:#fff;padding:6px 10px;border-radius:8px;font-size:14px;font-weight:600}
+.leaflet-container{font:14px Barlow,sans-serif}
+.tpn{background:var(--acc);color:#fff;border:2px solid #fff;border-radius:50%;display:grid!important;place-items:center;font:700 14px "Barlow Condensed",sans-serif;box-shadow:0 1px 3px #0006}
+.legl{background:#fff;color:#14181c;border:1px solid var(--acc);border-radius:6px;padding:1px 6px;font:600 13px Barlow,sans-serif;white-space:nowrap;width:auto!important;height:auto!important;transform-origin:center}
+.wlbl{color:#14181c;font:600 12px Barlow,sans-serif;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;width:auto!important;height:auto!important;margin-left:8px!important;margin-top:-8px!important}
+</style>
+<div id="mapwrap">
+  <div id="map" aria-label="Kaart"></div>
+  <select id="basesel" aria-label="Kaartlaag">
+    <option value="topo">Topografisch</option>
+    <option value="osm">OpenStreetMap</option>
+    <option value="sat">Luchtfoto</option>
+  </select>
+  <div id="modehint" hidden>Klik op de kaart voor een vrij punt</div>
+  <div id="tilenote" hidden>Kaarttegels laden niet in deze preview. Keerpunten en taak werken wel; na deployen (bijv. GitHub Pages) verschijnt de kaart.</div>
+</div>
+</main>
+
+<style>
+#dlg{position:fixed;inset:0;z-index:2000;background:#0008;display:grid;place-items:center;padding:16px}
+#dlg[hidden]{display:none}
+.box{background:var(--bg);color:var(--ink);border-radius:14px;max-width:720px;width:100%;max-height:90vh;overflow:auto;padding:18px}
+.box h2{margin-top:0}
+.box textarea{width:100%;height:240px;font:13px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--panel);color:var(--ink)}
+.box .row{margin-top:10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:24px;text-align:center}
+.drop.on{border-color:var(--acc);background:var(--acc2)}
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0}
+.tl li small{color:var(--mute);display:block}
+#toast{position:fixed;z-index:3000;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;font-weight:600}
+</style>
+<div id="dlg" hidden><div class="box" id="box" role="dialog" aria-modal="true"></div></div>
+<div id="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+/* ---------- geodesie ---------- */
+const R=6371.0088,rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI;
+const dist=(a,b)=>{const dLa=rad(b.lat-a.lat),dLo=rad(b.lon-a.lon);const h=Math.sin(dLa/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(h)))};
+const brg=(a,b)=>{const y=Math.sin(rad(b.lon-a.lon))*Math.cos(rad(b.lat));const x=Math.cos(rad(a.lat))*Math.sin(rad(b.lat))-Math.sin(rad(a.lat))*Math.cos(rad(b.lat))*Math.cos(rad(b.lon-a.lon));return (deg(Math.atan2(y,x))+360)%360};
+const dest=(p,b,d)=>{const dl=d/R,th=rad(b),f1=rad(p.lat),l1=rad(p.lon);const f2=Math.asin(Math.sin(f1)*Math.cos(dl)+Math.cos(f1)*Math.sin(dl)*Math.cos(th));const l2=l1+Math.atan2(Math.sin(th)*Math.sin(dl)*Math.cos(f1),Math.cos(dl)-Math.sin(f1)*Math.sin(f2));return{lat:deg(f2),lon:((deg(l2)+540)%360)-180}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const km=v=>v>=100?v.toFixed(0):v.toFixed(1);
+const hm=h=>{if(!isFinite(h)||h<=0)return'0:00';const m=Math.round(h*60);return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')};
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toast=t=>{const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2200)};
+
+/* ---------- voorbeeld-keerpunten (posities bij benadering) ---------- */
+const SAMPLE=[
+['Terlet','TERLET',52.0567,5.9244,85,2],['Teuge','TEUGE',52.2447,6.0467,5,5],['Hilversum','HILVERS',52.1919,5.1469,1,2],
+['Lelystad','LELYSTD',52.4603,5.5272,-4,5],['Seppe','SEPPE',51.5547,4.5525,9,5],['Hoogeveen','HOOGVN',52.7308,6.5161,12,5],
+['Drachten','DRACHTN',53.1192,6.1297,1,5],['Budel','BUDEL',51.2553,5.6014,30,5],['Midden-Zeeland','MIDZEEL',51.5122,3.7311,1,5],
+['Eelde','EELDE',53.1197,6.5794,5,5],['Venlo','VENLO',51.3647,6.2181,20,2],['Soesterberg','SOESTBG',52.1273,5.2762,20,2],
+['Zwolle','ZWOLLE',52.5168,6.0830,2,1],['Apeldoorn','APELDRN',52.2112,5.9699,15,1],['Deventer','DEVENTR',52.2550,6.1639,5,1],
+['Zutphen','ZUTPHEN',52.1385,6.2010,8,1],['Arnhem','ARNHEM',51.9851,5.8987,15,1],['Nijmegen','NIJMEGN',51.8426,5.8546,15,1],
+['Tiel','TIEL',51.8867,5.4290,5,1],["'s-Hertogenbosch",'DENBOSC',51.6978,5.3037,5,1],['Utrecht','UTRECHT',52.0907,5.1214,3,1],
+['Amersfoort','AMERSFT',52.1561,5.3878,5,1],['Ede','EDE',52.0402,5.6649,20,1],['Harderwijk','HARDERW',52.3426,5.6205,2,1],
+['Meppel','MEPPEL',52.6957,6.1944,1,1],['Assen','ASSEN',52.9925,6.5649,10,1],['Emmen','EMMEN',52.7858,6.8975,20,1],
+['Hardenberg','HARDBG',52.5755,6.6194,10,1],['Almelo','ALMELO',52.3570,6.6625,12,1],['Enschede','ENSCHED',52.2215,6.8937,40,1],
+['Winterswijk','WINTSWK',51.9725,6.7186,35,1],['Doetinchem','DOETCHM',51.9650,6.2886,15,1],['Gorinchem','GORINCH',51.8341,4.9746,1,1],
+['Dordrecht','DORDRCH',51.8133,4.6901,1,1],['Breda','BREDA',51.5719,4.7683,3,1],['Eindhoven','EINDHVN',51.4416,5.4697,20,1],
+['Roermond','ROERMND',51.1942,5.9874,20,1],['Kampen','KAMPEN',52.5550,5.9114,1,1],['Emmeloord','EMMELRD',52.7097,5.7486,-3,1],
+['Steenwijk','STEENWK',52.7869,6.1197,2,1],['Raalte','RAALTE',52.3860,6.2753,6,1],['Lochem','LOCHEM',52.1597,6.4153,12,1]
+].map(([name,code,lat,lon,elev,style],i)=>({id:'s'+i,name,code,country:'NL',lat,lon,elev,style}));
+
+let wps=LS.get('ts.wps',null)||SAMPLE;
+let wpSrc=LS.get('ts.wpsrc','Voorbeeld-keerpunten NL (posities bij benadering)');
+
+/* ---------- taakmodel ---------- */
+const ZT={line:'Lijn',cyl:'Cilinder',fai:'FAI-sector',keyhole:'Keyhole (DAeC)'};
+const newTask=()=>({id:'t'+Date.now().toString(36),name:'Nieuwe taak',type:'RT',aat:180,pts:[]});
+let task=newTask(),hist=[];
+const roleOf=(i,n)=>i===0?'start':(i===n-1&&n>1?'finish':'tp');
+const allowed=r=>r==='tp'?(task.type==='AAT'?['cyl']:['cyl','fai','keyhole']):['line','cyl'];
+const defR=(t,r)=>t==='line'?(r==='start'?5:.5):t==='cyl'?(r==='start'?5:r==='finish'?3:(task.type==='AAT'?20:.5)):10;
+const defZone=r=>{const t=r==='start'?'line':r==='finish'?'cyl':'cyl';return{t,r:defR(t,r)}};
+function normalize(){const n=task.pts.length;task.pts.forEach((p,i)=>{const r=roleOf(i,n);if(p.role!==r||!p.z||!allowed(r).includes(p.z.t)){p.z=defZone(r);p.role=r}})}
+const snap=()=>{hist.push(JSON.stringify(task));if(hist.length>60)hist.shift()};
+function undo(){if(!hist.length)return toast('Niets om ongedaan te maken');task=JSON.parse(hist.pop());update()}
+
+function addPoint(w){snap();task.pts.push({name:w.name,code:w.code||'',country:w.country||'',lat:w.lat,lon:w.lon,elev:w.elev||0,style:w.style||1,free:!!w.free});update()}
+
+/* ---------- afstand-optimalisatie ---------- */
+function optimize(mode){
+  const P=task.pts,n=P.length,pos=P.map(p=>({lat:p.lat,lon:p.lon}));
+  if(n<2)return{d:0,pos};
+  const rOf=p=>p.z.t==='cyl'?p.z.r:p.z.t==='keyhole'?.5:0;
+  const idx=P.map((p,i)=>i).filter(i=>rOf(P[i])>0&&(mode==='min'||(task.type==='AAT'&&P[i].role==='tp')));
+  const better=mode==='min'?(a,b)=>a<b:(a,b)=>a>b;
+  for(let pass=0;pass<6;pass++)for(const i of idx){
+    const c=P[i],r=rOf(c);
+    const cost=q=>(i>0?dist(pos[i-1],q):0)+(i<n-1?dist(q,pos[i+1]):0);
+    let best=pos[i],bv=mode==='min'?Infinity:-Infinity,ba=0;
+    for(let a=0;a<360;a+=5){const q=dest(c,a,r),v=cost(q);if(better(v,bv)){bv=v;best=q;ba=a}}
+    for(let a=ba-5;a<=ba+5;a+=.25){const q=dest(c,a,r),v=cost(q);if(better(v,bv)){bv=v;best=q}}
+    pos[i]=best;
+  }
+  let d=0;for(let i=1;i<n;i++)d+=dist(pos[i-1],pos[i]);
+  return{d,pos};
+}
+const nominal=()=>{let d=0;for(let i=1;i<task.pts.length;i++)d+=dist(task.pts[i-1],task.pts[i]);return d};
+
+function faiCheck(){
+  const P=task.pts;if(P.length!==4||dist(P[0],P[3])>1)return null;
+  const a=dist(P[0],P[1]),b=dist(P[1],P[2]),c=dist(P[2],P[0]),T=a+b+c,mn=Math.min(a,b,c)/T,mx=Math.max(a,b,c)/T;
+  return{ok:T<750?mn>=.28:(mn>=.25&&mx<=.45),mn,mx,T};
+}
+function faiRegion(A,B){
+  const k=Math.cos(rad(A.lat)),px=p=>[(p.lon-A.lon)*k*111.32,(p.lat-A.lat)*110.574],un=([x,y])=>[A.lat+y/110.574,A.lon+x/(k*111.32)];
+  const [bx,by]=px(B),a=Math.hypot(bx,by);if(a<1)return[];
+  const ang=Math.atan2(by,bx),Tmin=a/.44,Tmax=a/.28,N=40,bc=[];
+  for(let i=0;i<=N;i++){const T=Tmin+(Tmax-Tmin)*i/N;bc.push([.28*T,.72*T-a])}
+  for(let i=1;i<=N;i++){const b=a+(Tmax-2*a-a)*i/N;bc.push([b,Tmax-a-b])}
+  for(let i=1;i<N;i++){const T=Tmax-(Tmax-Tmin)*i/N;bc.push([.72*T-a,.28*T])}
+  return[1,-1].map(s=>bc.map(([b,c])=>{const x=(c*c-b*b+a*a)/(2*a),y=s*Math.sqrt(Math.max(0,c*c-x*x));return un([x*Math.cos(ang)-y*Math.sin(ang),x*Math.sin(ang)+y*Math.cos(ang)])}));
+}
+
+/* ---------- kaart ---------- */
+const map=L.map('map',{zoomControl:true,preferCanvas:true}).setView([52.15,5.6],8);
+L.control.scale({imperial:false}).addTo(map);
+const cv=L.canvas({padding:.3});
+const BASES={
+  topo:['https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,subdomains:'abc',attribution:'© OpenStreetMap, SRTM | © OpenTopoMap (CC-BY-SA)'}],
+  osm:['https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap-bijdragers'}],
+  sat:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Tiles © Esri'}]
+};
+let base,tileErr=0,tileOk=false;
+function setBase(k){if(base)map.removeLayer(base);base=L.tileLayer(...BASES[k]).addTo(map);
+  base.on('tileerror',()=>{if(++tileErr>3&&!tileOk)$('tilenote').hidden=false});
+  base.on('tileload',()=>{tileOk=true;$('tilenote').hidden=true});LS.set('ts.base',k)}
+const b0=LS.get('ts.base','topo');$('basesel').value=b0;setBase(b0);
+$('basesel').addEventListener('change',e=>{tileErr=0;tileOk=false;setBase(e.target.value)});
+
+const wpLayer=L.layerGroup().addTo(map),lblLayer=L.layerGroup().addTo(map),zoneLayer=L.layerGroup().addTo(map),taskLayer=L.layerGroup().addTo(map);
+const isAF=s=>s>=2&&s<=5;
+function drawWps(){
+  wpLayer.clearLayers();
+  for(const w of wps){
+    L.circleMarker([w.lat,w.lon],{renderer:cv,radius:isAF(w.style)?6:4,weight:isAF(w.style)?2:1.5,color:isAF(w.style)?'#1f6fd1':'#2b3138',fillColor:isAF(w.style)?'#fff':'#f5c400',fillOpacity:1})
+      .bindTooltip(`<b>${esc(w.name)}</b>${w.code?' · '+esc(w.code):''}<br>${Math.round(w.elev||0)} m${isAF(w.style)?' · vliegveld':''}`,{direction:'top',offset:[0,-4]})
+      .on('click',ev=>{L.DomEvent.stopPropagation(ev);addPoint(w)}).addTo(wpLayer);
+  }
+  drawLabels();
+}
+function drawLabels(){
+  lblLayer.clearLayers();if(map.getZoom()<10)return;
+  const b=map.getBounds().pad(.1);let k=0;
+  for(const w of wps){if(!b.contains([w.lat,w.lon]))continue;if(++k>250)break;
+    L.marker([w.lat,w.lon],{interactive:false,keyboard:false,icon:L.divIcon({className:'wlbl',html:esc(w.name),iconSize:null})}).addTo(lblLayer)}
+}
+map.on('moveend zoomend',drawLabels);
+
+const freeOn=()=>$('free').checked;
+map.on('click',e=>{if(!freeOn())return;const k=task.pts.filter(p=>p.free).length+1;addPoint({name:'Punt '+k,code:'P'+k,lat:e.latlng.lat,lon:e.latlng.lng,elev:0,style:1,free:true})});
+
+function sectorPoly(c,mid,half,r){const out=[[c.lat,c.lon]];for(let a=mid-half;a<=mid+half+.01;a+=3){const q=dest(c,a,r);out.push([q.lat,q.lon])}out.push([c.lat,c.lon]);return out}
+const ZS={color:'#1f6fd1',weight:2,fillColor:'#1f6fd1',fillOpacity:.12};
+function drawTask(opt){
+  zoneLayer.clearLayers();taskLayer.clearLayers();
+  const P=task.pts,n=P.length;
+  if($('faiZ').checked&&n>=2&&task.type==='RT'){for(const poly of faiRegion(P[0],P[1]))L.polygon(poly,{color:'#168a4b',weight:1,dashArray:'4 4',fillColor:'#168a4b',fillOpacity:.1,interactive:false}).addTo(zoneLayer)}
+  P.forEach((p,i)=>{
+    const prev=P[i-1],next=P[i+1],z=p.z;
+    if(z.t==='cyl')L.circle([p.lat,p.lon],{...ZS,radius:z.r*1000,interactive:false}).addTo(zoneLayer);
+    else if(z.t==='line'){const ref=p.role==='start'?(next&&brg(p,next)):(prev&&brg(prev,p));if(ref==null)return;
+      const a=dest(p,ref+90,z.r),b=dest(p,ref-90,z.r);L.polyline([[a.lat,a.lon],[b.lat,b.lon]],{color:'#1f6fd1',weight:5,interactive:false}).addTo(zoneLayer)}
+    else if(prev&&next){const b1=rad(brg(p,prev)),b2=rad(brg(p,next));const mid=deg(Math.atan2(Math.sin(b1)+Math.sin(b2),Math.cos(b1)+Math.cos(b2)))+180;
+      L.polygon(sectorPoly(p,mid,45,z.t==='keyhole'?10:z.r),{...ZS,interactive:false}).addTo(zoneLayer);
+      if(z.t==='keyhole')L.circle([p.lat,p.lon],{...ZS,radius:500,interactive:false}).addTo(zoneLayer)}
+  });
+  if(n>=2){
+    L.polyline(P.map(p=>[p.lat,p.lon]),{color:'#c3176f',weight:3,interactive:false}).addTo(taskLayer);
+    if($('optL').checked&&opt)L.polyline(opt.pos.map(p=>[p.lat,p.lon]),{color:'#c3176f',weight:2,dashArray:'6 6',opacity:.8,interactive:false}).addTo(taskLayer);
+    for(let i=1;i<n;i++){const a=P[i-1],b=P[i];const d=dist(a,b);if(d<.2)continue;
+      L.marker([(a.lat+b.lat)/2,(a.lon+b.lon)/2],{interactive:false,keyboard:false,icon:L.divIcon({className:'legl',html:km(d)+' km',iconSize:null})}).addTo(taskLayer)}
+  }
+  P.forEach((p,i)=>{
+    const lbl=p.role==='start'?'S':p.role==='finish'?'F':i;
+    const m=L.marker([p.lat,p.lon],{draggable:!!p.free,icon:L.divIcon({className:'tpn',html:lbl,iconSize:[26,26]}),zIndexOffset:1000}).bindTooltip(esc(p.name)).addTo(taskLayer);
+    if(p.free)m.on('dragend',e=>{snap();const ll=e.target.getLatLng();p.lat=ll.lat;p.lon=ll.lng;update()});
+  });
+}
+
+/* ---------- paneel ---------- */
+const roleTxt={start:'Start',tp:'Keerpunt',finish:'Finish'};
+function renderPanel(opt,mx){
+  const P=task.pts,n=P.length;
+  $('tname').value=task.name;
+  $('tRT').setAttribute('aria-pressed',task.type==='RT');$('tAAT').setAttribute('aria-pressed',task.type==='AAT');
+  $('aatRow').hidden=task.type!=='AAT';$('aatMin').value=task.aat;
+  $('pcount').textContent=n+(n===1?' punt':' punten');
+  $('plist').innerHTML=n?P.map((p,i)=>{
+    const leg=i>0?` · ${km(dist(P[i-1],p))} km · ${String(Math.round(brg(P[i-1],p))).padStart(3,'0')}°`:'';
+    const lbl=p.role==='start'?'S':p.role==='finish'?'F':i;
+    const opts=allowed(p.role).map(t=>`<option value="${t}"${t===p.z.t?' selected':''}>${ZT[t]}</option>`).join('');
+    const rl=p.z.t==='line'?'½ lengte':p.z.t==='keyhole'?'':'straal';
+    return `<li class="pt"><span class="no">${lbl}</span><div class="pm"><b>${esc(p.name)}</b><small>${roleTxt[p.role]}${leg}</small>
+      <div class="zr"><select data-i="${i}" data-k="t" aria-label="Zone">${opts}</select>${p.z.t==='keyhole'?'<span class="lab">0,5 km + 10 km sector</span>':`<label>${rl} <input type="number" min="0.1" step="0.1" data-i="${i}" data-k="r" value="${p.z.r}"></label> km`}</div></div>
+      <div class="pb"><button data-i="${i}" data-a="up" aria-label="Omhoog">↑</button><button data-i="${i}" data-a="dn" aria-label="Omlaag">↓</button><button data-i="${i}" data-a="del" aria-label="Verwijder">×</button></div></li>`}).join('')
+    :'<li class="empty">Klik op een keerpunt op de kaart of zoek hierboven. Het eerste punt wordt de start, het laatste de finish.</li>';
+  const nom=nominal(),spd=+$('spd').value||90;
+  $('dNom').textContent=km(nom)+' km';
+  if(task.type==='AAT'){
+    $('dLab').textContent='AAT-afstand min – max';
+    $('dBig').innerHTML=`${km(opt.d)}–${km(mx.d)}<small>km</small>`;
+    const h=task.aat/60;$('tLab').textContent='Nodige snelheid';
+    $('dTime').textContent=n>1?`${Math.round(opt.d/h)}–${Math.round(mx.d/h)}`:'0';
+    $('dSub').textContent=n>1?`Minimale tijd ${hm(h)} · bij ${spd} km/u haal je ${km(spd*h)} km`:'Klik keerpunten op de kaart om te beginnen';
+  }else{
+    $('dLab').textContent='Taakafstand (geoptimaliseerd)';
+    $('dBig').innerHTML=`${km(opt.d)}<small>km</small>`;
+    $('tLab').textContent='Taaktijd';$('dTime').textContent=hm(opt.d/spd);
+    $('dSub').textContent=n>1?`${n-1} ${n-1===1?'been':'benen'} · kortste vliegbare route via de zones`:'Klik keerpunten op de kaart om te beginnen';
+  }
+  const f=faiCheck();
+  $('faiBox').innerHTML=f?`<div class="fai ${f.ok?'ok':'no'}">${f.ok?'FAI-driehoek':'Geen FAI-driehoek'} · kortste been ${(f.mn*100).toFixed(1)}%${f.T>=750?` · langste ${(f.mx*100).toFixed(1)}%`:''} (eis ${f.T<750?'≥ 28%':'≥ 25% en ≤ 45%'})</div>`:'';
+  $('srcNote').textContent='Keerpunten: '+wpSrc+' ('+wps.length+')';
+}
+$('plist').addEventListener('change',e=>{const t=e.target,i=+t.dataset.i,k=t.dataset.k;if(!k)return;const p=task.pts[i];snap();
+  if(k==='t'){p.z={t:t.value,r:defR(t.value,p.role)}}else{const v=parseFloat(t.value);if(v>0)p.z.r=v}update()});
+$('plist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,P=task.pts,a=b.dataset.a;
+  if(a==='up'&&i>0){snap();[P[i-1],P[i]]=[P[i],P[i-1]]}
+  else if(a==='dn'&&i<P.length-1){snap();[P[i+1],P[i]]=[P[i],P[i+1]]}
+  else if(a==='del'){snap();P.splice(i,1)}else return;update()});
+
+function update(){
+  normalize();
+  const opt=optimize('min'),mx=task.type==='AAT'?optimize('max'):opt;
+  drawTask(opt);renderPanel(opt,mx);LS.set('ts.cur',task);
+}
+
+/* ---------- zoeken ---------- */
+$('q').addEventListener('input',()=>{const q=$('q').value.trim().toLowerCase();
+  if(!q){$('res').innerHTML='';return}
+  const hits=wps.filter(w=>w.name.toLowerCase().includes(q)||(w.code||'').toLowerCase().includes(q)).slice(0,30);
+  $('res').innerHTML=hits.length?hits.map(w=>`<li><button data-id="${esc(w.id)}">${esc(w.name)}<small>${esc(w.code)} · ${Math.round(w.elev||0)} m</small></button></li>`).join(''):'<li class="lab" style="padding:8px">Geen keerpunt gevonden</li>'});
+$('res').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=wps.find(x=>x.id===b.dataset.id);if(!w)return;addPoint(w);map.panTo([w.lat,w.lon]);$('q').value='';$('res').innerHTML=''});
+
+/* ---------- bediening ---------- */
+$('tRT').onclick=()=>{if(task.type==='RT')return;snap();task.type='RT';task.pts.forEach(p=>p.role=null);update()};
+$('tAAT').onclick=()=>{if(task.type==='AAT')return;snap();task.type='AAT';task.pts.forEach(p=>p.role=null);update()};
+$('aatMin').addEventListener('change',e=>{const v=+e.target.value;if(v>0){snap();task.aat=v;update()}});
+$('spd').addEventListener('input',()=>{LS.set('ts.spd',$('spd').value);update()});
+$('spd').value=LS.get('ts.spd',90);
+$('tname').addEventListener('change',e=>{snap();task.name=e.target.value.trim()||'Taak';update()});
+$('bClose').onclick=()=>{const P=task.pts;if(P.length<2)return toast('Voeg eerst start en een keerpunt toe');if(dist(P[0],P[P.length-1])<.05)return toast('Taak is al gesloten');addPoint(P[0])};
+$('free').addEventListener('change',()=>{$('modehint').hidden=!freeOn();$('map').style.cursor=freeOn()?'crosshair':''});
+$('faiZ').addEventListener('change',update);$('optL').addEventListener('change',update);
+$('bUndo').onclick=undo;
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();undo()}if(e.key==='Escape')closeDlg()});
+$('bNew').onclick=()=>{snap();task=newTask();update();toast('Nieuwe taak — Ongedaan zet de vorige terug')};
+$('bSave').onclick=()=>{if(task.pts.length<2)return toast('Taak heeft minstens 2 punten nodig');const all=LS.get('ts.tasks',[]);const i=all.findIndex(t=>t.id===task.id);const rec={id:task.id,name:task.name,saved:Date.now(),task};if(i>=0)all[i]=rec;else all.unshift(rec);LS.set('ts.tasks',all);toast('Opgeslagen in deze browser')};
+
+/* ---------- dialogen ---------- */
+const dlg=$('dlg'),box=$('box');
+function openDlg(html){box.innerHTML=html;dlg.hidden=false;box.querySelector('button,input,textarea')?.focus()}
+function closeDlg(){dlg.hidden=true}
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.dataset.close!=null)closeDlg()});
+async function copyText(t,ta){try{await navigator.clipboard.writeText(t);toast('Gekopieerd')}catch(e){if(ta){ta.select();try{document.execCommand('copy');toast('Gekopieerd')}catch(_){toast('Selecteer en kopieer handmatig')}}}}
+function download(name,text){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Download gestart')}catch(e){toast('Download niet toegestaan hier — gebruik Kopiëren')}}
+
+/* export */
+const cupC=(v,w,h)=>{const s=v<0?h[1]:h[0];v=Math.abs(v);let d=Math.floor(v),m=+((v-d)*60).toFixed(3);if(m>=60){d++;m=0}return String(d).padStart(w,'0')+m.toFixed(3).padStart(6,'0')+s};
+const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+const fname=ext=>(task.name||'taak').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'_')+ext;
+function toCUP(){
+  const P=task.pts,seen=new Map();P.forEach(p=>{if(!seen.has(p.name))seen.set(p.name,p)});
+  let s='name,code,country,lat,lon,elev,style,rwdir,rwlen,freq,desc\r\n';
+  for(const p of seen.values())s+=[q(p.name),q(p.code||p.name.slice(0,8).toUpperCase()),p.country||'',cupC(p.lat,2,'NS'),cupC(p.lon,3,'EW'),(p.elev||0).toFixed(1)+'m',p.style||1,'','','',q('')].join(',')+'\r\n';
+  s+='-----Related Tasks-----\r\n';
+  s+=[q(task.name),q(P[0].name),...P.map(p=>q(p.name)),q(P[P.length-1].name)].join(',')+'\r\n';
+  s+=task.type==='AAT'?`Options,NoStart=00:00:00,TaskTime=${hm(task.aat/60).padStart(5,'0')}:00,WpDis=True\r\n`:'Options,WpDis=True\r\n';
+  P.forEach((p,i)=>{const z=p.z,st=p.role==='start'?2:p.role==='finish'?3:1;let l;
+    if(z.t==='line')l=`Style=${st},R1=${Math.round(z.r*1000)}m,A1=90,Line=1`;
+    else if(z.t==='cyl')l=`Style=${st},R1=${Math.round(z.r*1000)}m,A1=180`;
+    else if(z.t==='fai')l=`Style=1,R1=${Math.round(z.r*1000)}m,A1=45`;
+    else l='Style=1,R1=10000m,A1=45,R2=500m,A2=180';
+    s+=`ObsZone=${i},${l}${task.type==='AAT'&&p.role==='tp'?',AAT=1':''}\r\n`});
+  return s;
+}
+const x=s=>esc(s);
+function toTSK(){
+  const P=task.pts;
+  const oz=p=>{const z=p.z;if(z.t==='line')return`<ObservationZone type="Line" length="${Math.round(z.r*2000)}"/>`;
+    if(z.t==='cyl')return`<ObservationZone type="Cylinder" radius="${Math.round(z.r*1000)}"/>`;
+    if(z.t==='fai')return'<ObservationZone type="FAISector"/>';return'<ObservationZone type="Keyhole"/>'};
+  const ty=p=>p.role==='start'?'Start':p.role==='finish'?'Finish':(task.type==='AAT'?'Area':'Turn');
+  let s=`<?xml version="1.0" encoding="UTF-8"?>\n<Task type="${task.type==='AAT'?'AAT':'RT'}" task_scored="1" aat_min_time="${task.aat*60}" start_max_speed="0" start_max_height="0" start_max_height_ref="AGL" finish_min_height="0" finish_min_height_ref="AGL" fai_finish="0" min_points="2" max_points="13" homogeneous_tps="0" is_closed="0">\n`;
+  P.forEach((p,i)=>{s+=`  <Point type="${ty(p)}">\n    <Waypoint name="${x(p.name)}" id="${i}" comment="${x(p.code)}" altitude="${Math.round(p.elev||0)}"><Location longitude="${p.lon.toFixed(6)}" latitude="${p.lat.toFixed(6)}"/></Waypoint>\n    ${oz(p)}\n  </Point>\n`});
+  return s+'</Task>\n';
+}
+function toWPT(){/* alleen waypoints (CUP) */const s=toCUP();return s.split('-----Related Tasks-----')[0]}
+$('bExp').onclick=()=>{
+  if(task.pts.length<2)return toast('Taak heeft minstens 2 punten nodig');
+  const F=[['tsk','XCSoar .tsk',toTSK,'.tsk'],['cup','SeeYou .cup (taak)',toCUP,'.cup'],['wpt','Alleen keerpunten .cup',toWPT,'_wpt.cup'],['code','Deelcode',()=>btoa(unescape(encodeURIComponent(JSON.stringify(task)))),'.txt']];
+  openDlg(`<h2>Exporteren <button data-close>Sluiten</button></h2><div class="tabs">${F.map((f,i)=>`<button data-f="${i}" aria-pressed="${i===0}">${f[1]}</button>`).join('')}</div>
+    <textarea id="exTxt" readonly></textarea><div class="row"><button id="exCopy" class="pri" style="background:var(--acc);color:#fff;border-color:var(--acc)">Kopiëren</button><button id="exDl">Downloaden</button><span class="lab" id="exInfo"></span></div>`);
+  let cur=0;const show=i=>{cur=i;$('exTxt').value=F[i][2]();box.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f===i));
+    $('exInfo').textContent=i===3?'Plak deze code bij Taken → Code importeren':'Bestand: '+fname(F[i][3])};
+  box.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-f]');if(b)show(+b.dataset.f)};
+  $('exCopy').onclick=()=>copyText($('exTxt').value,$('exTxt'));$('exDl').onclick=()=>download(fname(F[cur][3]),$('exTxt').value);show(0);
+};
+
+/* taken */
+$('bTasks').onclick=()=>{
+  const all=LS.get('ts.tasks',[]);
+  openDlg(`<h2>Opgeslagen taken <button data-close>Sluiten</button></h2>
+   <ul class="tl">${all.length?all.map(t=>`<li><div><b>${esc(t.name)}</b><small>${t.task.pts.length} punten · ${t.task.type} · ${new Date(t.saved).toLocaleString('nl-NL')}</small></div><div class="row" style="margin:0"><button data-load="${esc(t.id)}">Laden</button><button data-del="${esc(t.id)}" aria-label="Verwijder">×</button></div></li>`).join(''):'<li class="lab">Nog geen taken opgeslagen in deze browser.</li>'}</ul>
+   <h2 style="margin-top:18px">Code importeren</h2><textarea id="codeIn" style="height:90px" placeholder="Plak hier een deelcode"></textarea><div class="row"><button id="codeGo">Taak laden</button></div>`);
+  box.querySelector('.tl').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.load){const r=all.find(t=>t.id===b.dataset.load);snap();task=JSON.parse(JSON.stringify(r.task));update();fit();closeDlg()}
+    if(b.dataset.del){LS.set('ts.tasks',all.filter(t=>t.id!==b.dataset.del));$('bTasks').onclick()}};
+  $('codeGo').onclick=()=>{try{const t=JSON.parse(decodeURIComponent(escape(atob($('codeIn').value.trim()))));if(!Array.isArray(t.pts))throw 0;snap();task={...newTask(),...t};update();fit();closeDlg();toast('Taak geladen')}catch(e){toast('Ongeldige code')}};
+};
+
+/* keerpunten importeren */
+function csvLine(l){const o=[];let c='',qq=false;for(let i=0;i<l.length;i++){const ch=l[i];if(qq){if(ch==='"'){if(l[i+1]==='"'){c+='"';i++}else qq=false}else c+=ch}else if(ch==='"')qq=true;else if(ch===','){o.push(c);c=''}else c+=ch}o.push(c);return o}
+const pC=s=>{const m=/^(\d+)(\d\d\.\d+)([NSEW])$/i.exec((s||'').trim());if(!m)return NaN;let v=+m[1]+ +m[2]/60;return /[SW]/i.test(m[3])?-v:v};
+function parseCUP(txt){
+  const lines=txt.replace(/^\uFEFF/,'').split(/\r?\n/);let col={name:0,code:1,country:2,lat:3,lon:4,elev:5,style:6};const out=[];
+  for(let i=0;i<lines.length;i++){const l=lines[i].trim();if(!l)continue;if(l.startsWith('-----Related'))break;
+    const f=csvLine(l);
+    if(i===0&&f.some(v=>/^lat/i.test(v.trim()))){col={};f.forEach((h,j)=>col[h.trim().toLowerCase()]=j);continue}
+    const lat=pC(f[col.lat]),lon=pC(f[col.lon]);if(!isFinite(lat)||!isFinite(lon))continue;
+    let e=parseFloat(f[col.elev]);if(/ft/i.test(f[col.elev]||''))e*=.3048;
+    out.push({id:'w'+out.length,name:(f[col.name]||'').trim()||'WP'+out.length,code:(f[col.code]||'').trim(),country:(f[col.country]||'').trim(),lat,lon,elev:isFinite(e)?e:0,style:parseInt(f[col.style])||1});
+  }
+  return out;
+}
+async function readFile(file){const buf=await file.arrayBuffer();let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){t=new TextDecoder('windows-1252').decode(buf)}
+  const res=parseCUP(t);if(!res.length)return toast('Geen keerpunten gevonden in '+file.name);
+  wps=res;wpSrc=file.name;LS.set('ts.wps',wps);LS.set('ts.wpsrc',wpSrc);drawWps();update();
+  map.fitBounds(L.latLngBounds(wps.map(w=>[w.lat,w.lon])),{padding:[30,30]});closeDlg();toast(res.length+' keerpunten geladen')}
+$('bImp').onclick=()=>{
+  openDlg(`<h2>Keerpunten <button data-close>Sluiten</button></h2>
+   <p>Laad je eigen keerpuntbestand in SeeYou <b>.cup</b>-formaat (bijv. van <a href="https://soaringweb.org/TP/" target="_blank" rel="noopener">soaringweb.org</a>). Het bestand blijft in je browser.</p>
+   <div class="drop" id="drop"><p>Sleep een .cup-bestand hierheen of</p><input type="file" id="fin" accept=".cup,.CUP,.txt,text/plain"></div>
+   <p class="lab">Nu geladen: ${esc(wpSrc)} (${wps.length})</p><div class="row"><button id="rst">Voorbeeld-keerpunten herstellen</button></div>`);
+  const d=$('drop');$('fin').onchange=e=>e.target.files[0]&&readFile(e.target.files[0]);
+  d.ondragover=e=>{e.preventDefault();d.classList.add('on')};d.ondragleave=()=>d.classList.remove('on');
+  d.ondrop=e=>{e.preventDefault();d.classList.remove('on');const f=e.dataTransfer.files[0];if(f)readFile(f)};
+  $('rst').onclick=()=>{wps=SAMPLE;wpSrc='Voorbeeld-keerpunten NL (posities bij benadering)';LS.set('ts.wps',null);LS.set('ts.wpsrc',wpSrc);drawWps();update();closeDlg()};
+};
+document.addEventListener('dragover',e=>e.preventDefault());
+document.addEventListener('drop',e=>{if(dlg.hidden){e.preventDefault();const f=e.dataTransfer?.files?.[0];if(f&&/\.cup$/i.test(f.name))readFile(f)}});
+
+function fit(){if(task.pts.length)map.fitBounds(L.latLngBounds(task.pts.map(p=>[p.lat,p.lon])).pad(.25))}
+
+/* ---------- start ---------- */
+function start(d){
+  const saved=d?.task||LS.get('ts.cur',null);
+  if(saved&&Array.isArray(saved.pts))task={...newTask(),...saved};
+  else{const f=n=>SAMPLE.find(w=>w.name===n);[f('Terlet'),f('Zwolle'),f('Enschede'),f('Terlet')].forEach(w=>task.pts.push({...w}));task.name='Voorbeeld: Terlet driehoek'}
+  drawWps();update();fit();
+}
+window.claude?.hot?.snapshot?.(()=>({task}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
