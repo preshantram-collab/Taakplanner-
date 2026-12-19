@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zweefvlieg taakplanner</title>
-<meta name="claude:search" content="Webbased taakplanner voor zweefvliegen, vergelijkbaar met proSoar. Je klikt keerpunten op een kaart aan, kiest start-, keerpunt- en finishzones, ziet afstanden, geoptimaliseerde afstand en FAI-driehoekcontrole, en exporteert de taak naar XCSoar (.tsk) of SeeYou (.cup). Kaart links-rechts met paneel, magenta taaklijn.">
+<meta name="claude:search" content="Webbased taakplanner voor zweefvliegen in de stijl van proSoar. Klik vliegvelden en keerpunten op de kaart aan, versleep taakpunten, kies start-, keerpunt- en finishzones, zie de FAI-driehoek met de drie FAI-sectoren en de afstand, zet luchtruim aan of uit en exporteer naar XCSoar (.tsk) of SeeYou (.cup).">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101316);--panel:light-dark(#f2f3f1,#171b1f);--ink:light-dark(#14181c,#e8ebee);--mute:light-dark(#5b646d,#9aa4ae);--line:light-dark(#d8dbd6,#2a3037);--acc:#c3176f;--acc2:light-dark(#fbe3ef,#3a1428);--zone:#1f6fd1;--ok:#168a4b;--bad:#c23a1e}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101316);--panel:light-dark(#f2f3f1,#171b1f);--ink:light-dark(#14181c,#e8ebee);--mute:light-dark(#5b646d,#9aa4ae);--line:light-dark(#d8dbd6,#2a3037);--task:#2200bd;--sec:#f9e400;--fai:#16a300;--apt:#e2001a;--tp:#1a73e8;--bad:#c23a1e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -17,23 +17,24 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:40px;padding:0 12px;font-weight:600}
 button:hover{border-color:var(--ink)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--task);outline-offset:1px}
 input,select{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:40px;padding:0 10px;font-size:16px}
-h1,h2,.cond{font-family:"Barlow Condensed",Barlow,sans-serif}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;background:var(--ink);color:var(--bg)}
-header h1{margin:0 8px 0 0;font-size:24px;line-height:1;display:flex;align-items:center;gap:8px;letter-spacing:.01em}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;background:#14181c;color:#fff}
+header h1{margin:0 8px 0 0;font-size:24px;line-height:1;display:flex;align-items:center;gap:8px}
 header h1 svg{width:34px;height:20px}
-header input{flex:1 1 180px;max-width:340px;background:transparent;color:var(--bg);border-color:#ffffff40;font-weight:600}
+header input{flex:1 1 180px;max-width:340px;background:transparent;color:#fff;border-color:#ffffff40;font-weight:600}
 header .tb{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
-header button{background:transparent;color:var(--bg);border-color:#ffffff40}
-header button:hover{border-color:var(--bg)}
-header button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+header button{background:transparent;color:#fff;border-color:#ffffff40}
+header button:hover{border-color:#fff}
+header button.pri{background:var(--task);border-color:var(--task)}
+@media(max-width:600px){header .tb button{padding:0 9px;min-height:36px;font-size:15px}}
 </style>
 <header>
   <h1><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M1 9h32M15 9l2-6 2 6M15 9l1 8h2l1-8M12 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Taakplanner</h1>
@@ -42,7 +43,7 @@ header button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
     <button id="bUndo" title="Ongedaan maken (Ctrl+Z)">Ongedaan</button>
     <button id="bNew">Nieuw</button>
     <button id="bTasks">Taken</button>
-    <button id="bImp">Keerpunten</button>
+    <button id="bImp">Bestanden</button>
     <button id="bSave">Opslaan</button>
     <button id="bExp" class="pri">Exporteren</button>
   </div>
@@ -52,8 +53,8 @@ header button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
 main{display:grid;grid-template-columns:400px minmax(0,1fr);height:calc(100% - 56px)}
 #side{overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:14px 14px 30px}
 #mapwrap{position:relative}
-#map{position:absolute;inset:0;background:light-dark(#e9ece6,#1b2024) repeating-linear-gradient(0deg,transparent 0 59px,var(--line) 59px 60px),repeating-linear-gradient(90deg,transparent 0 59px,var(--line) 59px 60px)}
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);height:auto}#mapwrap{height:56vh;order:-1}#side{border-right:0}}
+#map{position:absolute;inset:0;background:light-dark(#e9ece6,#1b2024)}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);height:auto}#mapwrap{height:60vh;order:-1}#side{border-right:0}}
 </style>
 <main>
 <aside id="side">
@@ -66,27 +67,29 @@ main{display:grid;grid-template-columns:400px minmax(0,1fr);height:calc(100% - 5
 .srow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .srow b{display:block;font-size:20px;font-family:"Barlow Condensed",sans-serif}
 .srow input{width:100%;min-height:34px;padding:0 6px}
-.fai{margin-top:10px;padding:8px 10px;border-radius:8px;font-weight:600;font-size:15px}
-.fai.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
-.fai.no{background:color-mix(in srgb,var(--bad) 13%,transparent);color:var(--bad)}
+.fai{margin-top:10px;padding:8px 10px;border-radius:8px;font-weight:700;font-size:17px;display:flex;gap:8px;align-items:center}
+.fai.ok{background:color-mix(in srgb,var(--fai) 16%,transparent);color:var(--fai)}
+.fai.maybe{background:color-mix(in srgb,var(--sec) 30%,transparent)}
+.fai.no{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad)}
+.fai small{font-weight:500;font-size:14px;color:inherit;opacity:.85}
 </style>
 <section class="stat">
-  <div class="lab" id="dLab">Taakafstand (geoptimaliseerd)</div>
+  <div class="lab" id="dLab">Taakafstand</div>
   <div class="big" id="dBig">0<small>km</small></div>
-  <div class="lab" id="dSub">Klik keerpunten op de kaart om te beginnen</div>
+  <div id="faiBox"></div>
+  <div class="lab" id="dSub" style="margin-top:6px">Klik een vliegveld of keerpunt op de kaart om te beginnen</div>
   <div class="srow">
-    <div><span class="lab">Nominaal</span><b id="dNom">0 km</b></div>
+    <div><span class="lab">Geoptimaliseerd</span><b id="dOpt">0 km</b></div>
     <div><label class="lab" for="spd">Snelheid km/u</label><input id="spd" type="number" min="20" max="250" value="90"></div>
     <div><span class="lab" id="tLab">Taaktijd</span><b id="dTime">0:00</b></div>
   </div>
-  <div id="faiBox"></div>
 </section>
 
 <style>
 .blk{margin-top:16px}
 .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
-.seg button{flex:1;border:0;border-radius:0}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button{flex:1;border:0;border-radius:0;padding:0 6px}
+.seg button[aria-pressed=true]{background:var(--task);color:#fff}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .chk{display:flex;gap:8px;align-items:center;min-height:40px;font-weight:500}
 .chk input{width:20px;height:20px;min-height:0}
@@ -101,12 +104,13 @@ main{display:grid;grid-template-columns:400px minmax(0,1fr);height:calc(100% - 5
   <div class="seg" role="group" aria-label="Taaktype">
     <button id="tRT" aria-pressed="true">Racing task</button>
     <button id="tAAT" aria-pressed="false">AAT</button>
+    <button id="tFAI" aria-pressed="false">FAI badge/records</button>
   </div>
   <div id="aatRow" class="row" hidden><label for="aatMin">Minimale taaktijd</label><input id="aatMin" type="number" min="30" step="15" value="180"> min</div>
 </div>
 
 <div class="blk">
-  <input id="q" type="search" placeholder="Zoek keerpunt op naam of code…" aria-label="Zoek keerpunt">
+  <input id="q" type="search" placeholder="Zoek vliegveld of keerpunt…" aria-label="Zoek keerpunt">
   <ul id="res"></ul>
 </div>
 
@@ -115,7 +119,7 @@ h2{font-size:22px;margin:20px 0 8px;display:flex;justify-content:space-between;a
 h2 span{font:500 14px Barlow,sans-serif;color:var(--mute)}
 #plist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .pt{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}
-.no{width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:700 16px "Barlow Condensed",sans-serif}
+.no{width:32px;height:32px;border-radius:50%;background:var(--task);color:#fff;display:grid;place-items:center;font:700 16px "Barlow Condensed",sans-serif}
 .pm b{display:block;line-height:1.2;overflow-wrap:anywhere}
 .pm small{color:var(--mute);font-size:14px}
 .zr{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap;font-size:14px}
@@ -131,31 +135,59 @@ h2 span{font:500 14px Barlow,sans-serif;color:var(--mute)}
 <ol id="plist"></ol>
 <div class="tools">
   <button id="bClose">Taak sluiten (finish = start)</button>
-  <label class="chk"><input type="checkbox" id="free"> Vrije punten: klik op de kaart om een punt te plaatsen</label>
-  <label class="chk"><input type="checkbox" id="faiZ" checked> FAI-driehoekgebied tonen (vanaf start en 1e keerpunt)</label>
-  <label class="chk"><input type="checkbox" id="optL" checked> Geoptimaliseerde lijn tonen</label>
+  <label class="chk"><input type="checkbox" id="faiZ" checked> FAI-hulp tijdens het plannen (sectoren bij 2–3 punten)</label>
+  <label class="chk"><input type="checkbox" id="optL"> Geoptimaliseerde lijn tonen</label>
 </div>
+<p class="note">Tip: klik op de kaart voor luchtruiminfo of een vrij punt. Versleep een taakpunt; het springt naar een vliegveld of keerpunt als je dichtbij loslaat.</p>
 <p class="note" id="srcNote"></p>
 </aside>
 
 <style>
-#basesel{position:absolute;z-index:500;top:10px;right:10px;min-height:36px;background:var(--bg);box-shadow:0 1px 4px #0003}
-#tilenote{position:absolute;z-index:500;left:50%;transform:translateX(-50%);bottom:28px;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:8px;font-size:14px;max-width:90%;text-align:center}
-#modehint{position:absolute;z-index:500;top:10px;left:56px;background:var(--acc);color:#fff;padding:6px 10px;border-radius:8px;font-size:14px;font-weight:600}
+#layers{position:absolute;z-index:600;top:10px;right:10px;background:var(--bg);border-radius:10px;box-shadow:0 1px 5px #0004;font-size:15px}
+#layers summary{cursor:pointer;padding:8px 12px;font-weight:700;list-style:none}
+#layers summary::-webkit-details-marker{display:none}
+#layers[open] summary{border-bottom:1px solid var(--line)}
+#layers .in{padding:8px 12px 10px;display:grid;gap:2px;min-width:210px}
+#layers .chk{min-height:36px}
+#layers select{min-height:36px;width:100%;margin-bottom:4px}
+#layers .mini{min-height:30px;padding:0 8px;font-size:14px}
+#tilenote{position:absolute;z-index:500;left:50%;transform:translateX(-50%);bottom:28px;background:#14181c;color:#fff;padding:8px 12px;border-radius:8px;font-size:14px;max-width:90%;text-align:center}
 .leaflet-container{font:14px Barlow,sans-serif}
-.tpn{background:var(--acc);color:#fff;border:2px solid #fff;border-radius:50%;display:grid!important;place-items:center;font:700 14px "Barlow Condensed",sans-serif;box-shadow:0 1px 3px #0006}
-.legl{background:#fff;color:#14181c;border:1px solid var(--acc);border-radius:6px;padding:1px 6px;font:600 13px Barlow,sans-serif;white-space:nowrap;width:auto!important;height:auto!important;transform-origin:center}
-.wlbl{color:#14181c;font:600 12px Barlow,sans-serif;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;width:auto!important;height:auto!important;margin-left:8px!important;margin-top:-8px!important}
+.wpi{background:none;border:0}
+.wpi svg{display:block;filter:drop-shadow(0 1px 1.5px #0007)}
+.tpn{background:rgba(34,0,189,.85);color:#fff;border:2px solid #fff;border-radius:50%;display:grid!important;place-items:center;font:700 14px "Barlow Condensed",sans-serif;box-shadow:0 1px 3px #0006;cursor:grab}
+.legl{background:#fff;color:#2200bd;border:1px solid #2200bd;border-radius:6px;padding:0 5px;font:600 12px Barlow,sans-serif;white-space:nowrap;width:auto!important;height:auto!important}
+.fail{background:#16a300;color:#fff;border-radius:8px;padding:3px 9px;font:700 15px "Barlow Condensed",sans-serif;white-space:nowrap;width:auto!important;height:auto!important;box-shadow:0 1px 4px #0005}
+.fail.hint{background:#fff;color:#14181c;border:2px solid #16a300}
+.wlbl{color:#14181c;font:600 12px Barlow,sans-serif;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;width:auto!important;height:auto!important;margin-left:11px!important;margin-top:-8px!important}
+.leaflet-popup-content{margin:12px 14px;font:14px/1.4 Barlow,sans-serif;min-width:200px}
+.pop h3{margin:0 0 2px;font:700 18px "Barlow Condensed",sans-serif;display:flex;gap:6px;align-items:center}
+.pop table{border-collapse:collapse;margin:6px 0;width:100%}
+.pop td{padding:1px 8px 1px 0;vertical-align:top}.pop td:first-child{color:#5b646d}
+.pop .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pop button{min-height:34px;font-size:14px;padding:0 10px}
+.pop button.pri{background:#2200bd;color:#fff;border-color:#2200bd}
+.pop .as{border-left:4px solid;padding:2px 0 2px 8px;margin:4px 0}
+.pop .as b{display:block}
 </style>
 <div id="mapwrap">
   <div id="map" aria-label="Kaart"></div>
-  <select id="basesel" aria-label="Kaartlaag">
-    <option value="topo">Topografisch</option>
-    <option value="osm">OpenStreetMap</option>
-    <option value="sat">Luchtfoto</option>
-  </select>
-  <div id="modehint" hidden>Klik op de kaart voor een vrij punt</div>
-  <div id="tilenote" hidden>Kaarttegels laden niet in deze preview. Keerpunten en taak werken wel; na deployen (bijv. GitHub Pages) verschijnt de kaart.</div>
+  <details id="layers" open>
+    <summary>Lagen</summary>
+    <div class="in">
+      <select id="basesel" aria-label="Kaartlaag">
+        <option value="topo">Topografisch</option>
+        <option value="osm">OpenStreetMap</option>
+        <option value="sat">Luchtfoto</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="lAir"> Luchtruim</label>
+      <label class="chk"><input type="checkbox" id="lAF" checked> Vliegvelden</label>
+      <label class="chk"><input type="checkbox" id="lTP" checked> Keerpunten</label>
+      <label class="chk"><input type="checkbox" id="lTask" checked> Taak</label>
+      <button class="mini" id="airCfg">Luchtruim instellen…</button>
+    </div>
+  </details>
+  <div id="tilenote" hidden>Kaarttegels laden niet in deze preview. Na deployen (GitHub Pages) verschijnt de kaart.</div>
 </div>
 </main>
 
@@ -164,16 +196,18 @@ h2 span{font:500 14px Barlow,sans-serif;color:var(--mute)}
 #dlg[hidden]{display:none}
 .box{background:var(--bg);color:var(--ink);border-radius:14px;max-width:720px;width:100%;max-height:90vh;overflow:auto;padding:18px}
 .box h2{margin-top:0}
+.box h3{font:700 19px "Barlow Condensed",sans-serif;margin:18px 0 6px}
 .box textarea{width:100%;height:240px;font:13px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--panel);color:var(--ink)}
 .box .row{margin-top:10px}
+.box input[type=text]{width:100%}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.drop{border:2px dashed var(--line);border-radius:12px;padding:24px;text-align:center}
-.drop.on{border-color:var(--acc);background:var(--acc2)}
+.tabs button[aria-pressed=true]{background:var(--task);color:#fff}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
+.drop.on{border-color:var(--task)}
 .tl{list-style:none;padding:0;margin:0}
 .tl li{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0}
 .tl li small{color:var(--mute);display:block}
-#toast{position:fixed;z-index:3000;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;font-weight:600}
+#toast{position:fixed;z-index:3000;bottom:20px;left:50%;transform:translateX(-50%);background:#14181c;color:#fff;padding:10px 14px;border-radius:8px;font-weight:600}
 </style>
 <div id="dlg" hidden><div class="box" id="box" role="dialog" aria-modal="true"></div></div>
 <div id="toast" hidden></div>
@@ -181,24 +215,28 @@ h2 span{font:500 14px Barlow,sans-serif;color:var(--mute)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
-/* ---------- geodesie ---------- */
+/* ================= geodesie ================= */
 const R=6371.0088,rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI;
 const dist=(a,b)=>{const dLa=rad(b.lat-a.lat),dLo=rad(b.lon-a.lon);const h=Math.sin(dLa/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(h)))};
 const brg=(a,b)=>{const y=Math.sin(rad(b.lon-a.lon))*Math.cos(rad(b.lat));const x=Math.cos(rad(a.lat))*Math.sin(rad(b.lat))-Math.sin(rad(a.lat))*Math.cos(rad(b.lat))*Math.cos(rad(b.lon-a.lon));return (deg(Math.atan2(y,x))+360)%360};
 const dest=(p,b,d)=>{const dl=d/R,th=rad(b),f1=rad(p.lat),l1=rad(p.lon);const f2=Math.asin(Math.sin(f1)*Math.cos(dl)+Math.cos(f1)*Math.sin(dl)*Math.cos(th));const l2=l1+Math.atan2(Math.sin(th)*Math.sin(dl)*Math.cos(f1),Math.cos(dl)-Math.sin(f1)*Math.sin(f2));return{lat:deg(f2),lon:((deg(l2)+540)%360)-180}};
+const LL=p=>[p.lat,p.lon];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const km=v=>v>=100?v.toFixed(0):v.toFixed(1);
+const km1=v=>v.toFixed(1).replace('.',',');
 const hm=h=>{if(!isFinite(h)||h<=0)return'0:00';const m=Math.round(h*60);return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')};
-const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const toast=t=>{const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2200)};
+const dms=(v,pos,neg,w)=>{const s=v<0?neg:pos;v=Math.abs(v);const d=Math.floor(v),m=(v-d)*60;return String(d).padStart(w,'0')+'°'+m.toFixed(3).padStart(6,'0')+"' "+s};
+const fmtLL=p=>dms(p.lat,'N','S',2)+'  '+dms(p.lon,'E','W',3);
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const toast=t=>{const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2400)};
 
-/* ---------- voorbeeld-keerpunten (posities bij benadering) ---------- */
+/* ================= voorbeeld-keerpunten (bij benadering) ================= */
 const SAMPLE=[
-['Terlet','TERLET',52.0567,5.9244,85,2],['Teuge','TEUGE',52.2447,6.0467,5,5],['Hilversum','HILVERS',52.1919,5.1469,1,2],
-['Lelystad','LELYSTD',52.4603,5.5272,-4,5],['Seppe','SEPPE',51.5547,4.5525,9,5],['Hoogeveen','HOOGVN',52.7308,6.5161,12,5],
-['Drachten','DRACHTN',53.1192,6.1297,1,5],['Budel','BUDEL',51.2553,5.6014,30,5],['Midden-Zeeland','MIDZEEL',51.5122,3.7311,1,5],
-['Eelde','EELDE',53.1197,6.5794,5,5],['Venlo','VENLO',51.3647,6.2181,20,2],['Soesterberg','SOESTBG',52.1273,5.2762,20,2],
+['Terlet','TERLET',52.0567,5.9244,85,4,90],['Teuge','TEUGE',52.2447,6.0467,5,5,80],['Hilversum','HILVERS',52.1919,5.1469,1,2,70],
+['Lelystad','LELYSTD',52.4603,5.5272,-4,5,50],['Seppe','SEPPE',51.5547,4.5525,9,5,70],['Hoogeveen','HOOGVN',52.7308,6.5161,12,5,90],
+['Drachten','DRACHTN',53.1192,6.1297,1,5,40],['Budel','BUDEL',51.2553,5.6014,30,5,30],['Midden-Zeeland','MIDZEEL',51.5122,3.7311,1,5,90],
+['Eelde','EELDE',53.1197,6.5794,5,5,50],['Venlo','VENLO',51.3647,6.2181,20,4,70],['Soesterberg','SOESTBG',52.1273,5.2762,20,4,90],
 ['Zwolle','ZWOLLE',52.5168,6.0830,2,1],['Apeldoorn','APELDRN',52.2112,5.9699,15,1],['Deventer','DEVENTR',52.2550,6.1639,5,1],
 ['Zutphen','ZUTPHEN',52.1385,6.2010,8,1],['Arnhem','ARNHEM',51.9851,5.8987,15,1],['Nijmegen','NIJMEGN',51.8426,5.8546,15,1],
 ['Tiel','TIEL',51.8867,5.4290,5,1],["'s-Hertogenbosch",'DENBOSC',51.6978,5.3037,5,1],['Utrecht','UTRECHT',52.0907,5.1214,3,1],
@@ -209,35 +247,41 @@ const SAMPLE=[
 ['Dordrecht','DORDRCH',51.8133,4.6901,1,1],['Breda','BREDA',51.5719,4.7683,3,1],['Eindhoven','EINDHVN',51.4416,5.4697,20,1],
 ['Roermond','ROERMND',51.1942,5.9874,20,1],['Kampen','KAMPEN',52.5550,5.9114,1,1],['Emmeloord','EMMELRD',52.7097,5.7486,-3,1],
 ['Steenwijk','STEENWK',52.7869,6.1197,2,1],['Raalte','RAALTE',52.3860,6.2753,6,1],['Lochem','LOCHEM',52.1597,6.4153,12,1]
-].map(([name,code,lat,lon,elev,style],i)=>({id:'s'+i,name,code,country:'NL',lat,lon,elev,style}));
-
+].map(([name,code,lat,lon,elev,style,rw],i)=>({id:'s'+i,name,code,country:'NL',lat,lon,elev,style,rw:rw??null,desc:'Voorbeeldpunt, positie bij benadering'}));
+const SAMPLE_SRC='Voorbeeld-keerpunten NL (posities bij benadering)';
 let wps=LS.get('ts.wps',null)||SAMPLE;
-let wpSrc=LS.get('ts.wpsrc','Voorbeeld-keerpunten NL (posities bij benadering)');
+let wpSrc=LS.get('ts.wpsrc',SAMPLE_SRC);
+const isAF=s=>s===2||s===4||s===5,isOut=s=>s===3;
+const STYLE={1:'Keerpunt',2:'Vliegveld (gras)',3:'Buitenlandingsveld',4:'Zweefvliegveld',5:'Vliegveld (verhard)',6:'Bergpas',7:'Bergtop',8:'Zendmast',9:'VOR',10:'NDB',11:'Koeltoren',12:'Dam',13:'Tunnel',14:'Brug',15:'Centrale',16:'Kasteel',17:'Kruising'};
 
-/* ---------- taakmodel ---------- */
-const ZT={line:'Lijn',cyl:'Cilinder',fai:'FAI-sector',keyhole:'Keyhole (DAeC)'};
+/* ================= taakmodel ================= */
+const ZT={line:'Startlijn',fline:'Finishlijn',cyl:'Cilinder',fai:'FAI-sector',keyhole:'DAeC keyhole',bgafixed:'BGA fixed course',faistart:'FAI-startsector',faifinish:'FAI-finishsector'};
+const TT={RT:'Racing task',AAT:'AAT',FAI:'FAI badge/records'};
 const newTask=()=>({id:'t'+Date.now().toString(36),name:'Nieuwe taak',type:'RT',aat:180,pts:[]});
 let task=newTask(),hist=[];
 const roleOf=(i,n)=>i===0?'start':(i===n-1&&n>1?'finish':'tp');
-const allowed=r=>r==='tp'?(task.type==='AAT'?['cyl']:['cyl','fai','keyhole']):['line','cyl'];
-const defR=(t,r)=>t==='line'?(r==='start'?5:.5):t==='cyl'?(r==='start'?5:r==='finish'?3:(task.type==='AAT'?20:.5)):10;
-const defZone=r=>{const t=r==='start'?'line':r==='finish'?'cyl':'cyl';return{t,r:defR(t,r)}};
+function allowed(r){
+  if(task.type==='FAI')return r==='start'?['line','faistart']:r==='finish'?['fline','faifinish']:['fai','cyl'];
+  if(task.type==='AAT')return r==='start'?['line','cyl']:r==='finish'?['fline','cyl']:['cyl'];
+  return r==='start'?['line','cyl','faistart']:r==='finish'?['fline','cyl','faifinish']:['cyl','fai','keyhole','bgafixed'];
+}
+const defR=(t,r)=>({line:task.type==='FAI'?.5:5,fline:.5,cyl:r==='start'?5:r==='finish'?3:(task.type==='AAT'?20:.5),fai:10,keyhole:10,bgafixed:20,faistart:1,faifinish:1})[t];
+const defZone=r=>{const t=task.type==='FAI'?(r==='start'?'line':r==='finish'?'fline':'fai'):(r==='start'?'line':r==='finish'?'cyl':'cyl');return{t,r:defR(t,r)}};
 function normalize(){const n=task.pts.length;task.pts.forEach((p,i)=>{const r=roleOf(i,n);if(p.role!==r||!p.z||!allowed(r).includes(p.z.t)){p.z=defZone(r);p.role=r}})}
 const snap=()=>{hist.push(JSON.stringify(task));if(hist.length>60)hist.shift()};
 function undo(){if(!hist.length)return toast('Niets om ongedaan te maken');task=JSON.parse(hist.pop());update()}
+const toPt=w=>({name:w.name,code:w.code||'',country:w.country||'',lat:w.lat,lon:w.lon,elev:w.elev||0,style:w.style||1,rw:w.rw??null,free:!!w.free});
+function addPoint(w,at){snap();const p=toPt(w);if(at==null)task.pts.push(p);else task.pts.splice(at,0,p);update()}
 
-function addPoint(w){snap();task.pts.push({name:w.name,code:w.code||'',country:w.country||'',lat:w.lat,lon:w.lon,elev:w.elev||0,style:w.style||1,free:!!w.free});update()}
-
-/* ---------- afstand-optimalisatie ---------- */
+/* ================= afstand ================= */
+const rOpt=p=>p.z.t==='cyl'?p.z.r:(p.z.t==='keyhole'||p.z.t==='bgafixed')?.5:0;
 function optimize(mode){
   const P=task.pts,n=P.length,pos=P.map(p=>({lat:p.lat,lon:p.lon}));
   if(n<2)return{d:0,pos};
-  const rOf=p=>p.z.t==='cyl'?p.z.r:p.z.t==='keyhole'?.5:0;
-  const idx=P.map((p,i)=>i).filter(i=>rOf(P[i])>0&&(mode==='min'||(task.type==='AAT'&&P[i].role==='tp')));
+  const idx=P.map((p,i)=>i).filter(i=>rOpt(P[i])>0&&(mode==='min'||(task.type==='AAT'&&P[i].role==='tp')));
   const better=mode==='min'?(a,b)=>a<b:(a,b)=>a>b;
   for(let pass=0;pass<6;pass++)for(const i of idx){
-    const c=P[i],r=rOf(c);
-    const cost=q=>(i>0?dist(pos[i-1],q):0)+(i<n-1?dist(q,pos[i+1]):0);
+    const c=P[i],r=rOpt(c),cost=q=>(i>0?dist(pos[i-1],q):0)+(i<n-1?dist(q,pos[i+1]):0);
     let best=pos[i],bv=mode==='min'?Infinity:-Infinity,ba=0;
     for(let a=0;a<360;a+=5){const q=dest(c,a,r),v=cost(q);if(better(v,bv)){bv=v;best=q;ba=a}}
     for(let a=ba-5;a<=ba+5;a+=.25){const q=dest(c,a,r),v=cost(q);if(better(v,bv)){bv=v;best=q}}
@@ -248,25 +292,50 @@ function optimize(mode){
 }
 const nominal=()=>{let d=0;for(let i=1;i<task.pts.length;i++)d+=dist(task.pts[i-1],task.pts[i]);return d};
 
-function faiCheck(){
-  const P=task.pts;if(P.length!==4||dist(P[0],P[3])>1)return null;
-  const a=dist(P[0],P[1]),b=dist(P[1],P[2]),c=dist(P[2],P[0]),T=a+b+c,mn=Math.min(a,b,c)/T,mx=Math.max(a,b,c)/T;
-  return{ok:T<750?mn>=.28:(mn>=.25&&mx<=.45),mn,mx,T};
+/* ================= FAI-driehoek ================= */
+function isFAI(a,b,c){const T=a+b+c;if(T<=0)return false;
+  if(T<750)return Math.min(a,b,c)>=.28*T;
+  return Math.min(a,b,c)>.25*T&&Math.max(a,b,c)<=.45*T}
+/* zoekt de grootste FAI-driehoek in de taak (ook met start op een been bij een gesloten taak) */
+function findFAI(){
+  const P=task.pts,n=P.length;let best=null;
+  const consider=(i,j,k)=>{const a=dist(P[i],P[j]),b=dist(P[j],P[k]),c=dist(P[k],P[i]);if(Math.min(a,b,c)<.5)return;const T=a+b+c;if(isFAI(a,b,c)&&(!best||T>best.T))best={v:[P[i],P[j],P[k]],T}};
+  for(let i=0;i<n;i++)for(let l=i+3;l<n;l++)if(dist(P[i],P[l])<1)for(let j=i+1;j<l;j++)for(let k=j+1;k<l;k++)consider(i,j,k);
+  if(n>=4&&dist(P[0],P[n-1])<1)for(let i=0;i<n-1;i++)for(let j=i+1;j<n-1;j++)for(let k=j+1;k<n-1;k++)consider(i,j,k);
+  return best;
 }
-function faiRegion(A,B){
-  const k=Math.cos(rad(A.lat)),px=p=>[(p.lon-A.lon)*k*111.32,(p.lat-A.lat)*110.574],un=([x,y])=>[A.lat+y/110.574,A.lon+x/(k*111.32)];
-  const [bx,by]=px(B),a=Math.hypot(bx,by);if(a<1)return[];
-  const ang=Math.atan2(by,bx),Tmin=a/.44,Tmax=a/.28,N=40,bc=[];
-  for(let i=0;i<=N;i++){const T=Tmin+(Tmax-Tmin)*i/N;bc.push([.28*T,.72*T-a])}
-  for(let i=1;i<=N;i++){const b=a+(Tmax-2*a-a)*i/N;bc.push([b,Tmax-a-b])}
-  for(let i=1;i<N;i++){const T=Tmax-(Tmax-Tmin)*i/N;bc.push([.72*T-a,.28*T])}
-  return[1,-1].map(s=>bc.map(([b,c])=>{const x=(c*c-b*b+a*a)/(2*a),y=s*Math.sqrt(Math.max(0,c*c-x*x));return un([x*Math.cos(ang)-y*Math.sin(ang),x*Math.sin(ang)+y*Math.cos(ang)])}));
+/* gebied waar het derde punt moet liggen voor een FAI-driehoek met zijde P-Q (eigen implementatie: half-vlakken in (b,c)-ruimte) */
+function clip(poly,A,B,C){const out=[];const f=p=>A*p[0]+B*p[1]-C;
+  for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%poly.length],fp=f(p),fq=f(q);
+    if(fp<=0)out.push(p);if((fp<0&&fq>0)||(fp>0&&fq<0)){const t=fp/(fp-fq);out.push([p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])])}}
+  return out}
+function faiAreas(P,Q,side){
+  const a=dist(P,Q);if(a<1)return[];
+  const box=[[0,0],[4*a,0],[4*a,4*a],[0,4*a]];
+  const small=[[-.72,.28,-.28*a],[.28,-.72,-.28*a],[1,1,a/.28-a],[1,1,750-a]];
+  const large=[[-.75,.25,-.25*a],[.25,-.75,-.25*a],[1,1,3*a],[.55,-.45,.45*a],[-.45,.55,.45*a],[-1,-1,-(a/.45-a)],[-1,-1,-(750-a)]];
+  const b0=brg(P,Q),res=[];
+  for(const hp of[small,large]){
+    let poly=box;for(const h of hp){poly=clip(poly,...h);if(poly.length<3)break}
+    if(poly.length<3)continue;
+    const geo=[];
+    for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%poly.length];
+      for(let s=0;s<24;s++){const t=s/24,b=p[0]+t*(q[0]-p[0]),c=p[1]+t*(q[1]-p[1]);
+        const ca=Math.max(-1,Math.min(1,(a*a+c*c-b*b)/(2*a*c)));geo.push(LL(dest(P,b0+side*deg(Math.acos(ca)),c)))}}
+    res.push(geo);
+  }
+  return res;
 }
+const sideOf=(P,Q,V)=>(((brg(P,V)-brg(P,Q))+540)%360-180)>=0?1:-1;
+const FAICOL=['#22ff00','#ff4600','#0064ff'];
 
-/* ---------- kaart ---------- */
-const map=L.map('map',{zoomControl:true,preferCanvas:true}).setView([52.15,5.6],8);
+/* ================= kaart ================= */
+const map=L.map('map',{zoomControl:true,preferCanvas:false}).setView([52.15,5.6],8);
 L.control.scale({imperial:false}).addTo(map);
 const cv=L.canvas({padding:.3});
+map.createPane('airPane').style.zIndex=350;
+map.createPane('faiPane').style.zIndex=380;
+map.createPane('secPane').style.zIndex=390;
 const BASES={
   topo:['https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,subdomains:'abc',attribution:'© OpenStreetMap, SRTM | © OpenTopoMap (CC-BY-SA)'}],
   osm:['https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap-bijdragers'}],
@@ -278,91 +347,221 @@ function setBase(k){if(base)map.removeLayer(base);base=L.tileLayer(...BASES[k]).
   base.on('tileload',()=>{tileOk=true;$('tilenote').hidden=true});LS.set('ts.base',k)}
 const b0=LS.get('ts.base','topo');$('basesel').value=b0;setBase(b0);
 $('basesel').addEventListener('change',e=>{tileErr=0;tileOk=false;setBase(e.target.value)});
+if(innerWidth<700)$('layers').open=false;
 
-const wpLayer=L.layerGroup().addTo(map),lblLayer=L.layerGroup().addTo(map),zoneLayer=L.layerGroup().addTo(map),taskLayer=L.layerGroup().addTo(map);
-const isAF=s=>s>=2&&s<=5;
+const airLayer=L.layerGroup(),wpLayer=L.layerGroup().addTo(map),lblLayer=L.layerGroup().addTo(map);
+const faiLayer=L.layerGroup().addTo(map),zoneLayer=L.layerGroup().addTo(map),taskLayer=L.layerGroup().addTo(map);
+
+/* ---------- waypoint-iconen (rood vliegveld met baanrichting, blauw keerpunt) ---------- */
+const icache={};
+function wpIcon(w){
+  const af=isAF(w.style),out=isOut(w.style),rw=(w.rw!=null&&isFinite(w.rw))?Math.round(w.rw)%180:null;
+  const k=(af?'a'+w.style:out?'o':'t')+'_'+rw;if(icache[k])return icache[k];
+  let svg,s;
+  if(af||out){s=24;const col=out?'#16a300':'#e2001a',paved=w.style===5;
+    const bar=rw!=null?`<rect x="10.6" y="2.2" width="2.8" height="19.6" rx=".8" ${paved?'fill="#fff"':'fill="none" stroke="#fff" stroke-width="1.5"'} transform="rotate(${rw} 12 12)"/>`:`<circle cx="12" cy="12" r="3.2" fill="#fff"/>`;
+    const glider=w.style===4?`<path d="M5 12.5h14M11 12.5l1-2.5 1 2.5" stroke="#fff" stroke-width="1.4" fill="none" transform="rotate(${rw??0} 12 12)"/>`:'';
+    svg=`<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="${col}" stroke="#fff" stroke-width="1.5"/>${bar}${glider}</svg>`}
+  else{s=18;svg=`<svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.8" fill="#1a73e8" stroke="#fff" stroke-width="1.4"/><path d="M5.4 5.6h7.2M9 5.6v7.4" stroke="#fff" stroke-width="2.1" fill="none" stroke-linecap="round"/></svg>`}
+  return icache[k]=L.divIcon({className:'wpi',html:svg,iconSize:[s,s],iconAnchor:[s/2,s/2],popupAnchor:[0,-s/2],tooltipAnchor:[s/2,0]});
+}
+function wpPopup(w){
+  const inTask=task.pts.length;
+  const rows=[['Type',STYLE[w.style]||'Punt'],['Code',w.code],['Hoogte',Math.round(w.elev||0)+' m'],
+    ['Baan',w.rw!=null?String(Math.round(w.rw/10)%36||36).padStart(2,'0')+'/'+String((Math.round(w.rw/10)+18)%36||36).padStart(2,'0')+(w.rwlen?` · ${Math.round(w.rwlen)} m`:''):''],
+    ['Frequentie',w.freq],['Positie',fmtLL(w)],['Info',w.desc]].filter(r=>r[1]);
+  return `<div class="pop"><h3>${esc(w.name)}</h3><table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>
+   <div class="acts"><button class="pri" data-add="end">Toevoegen aan taak</button>${inTask>=2?'<button data-add="before">Voor finish invoegen</button>':''}</div></div>`;
+}
+function bindWp(m,w){
+  m.bindTooltip(esc(w.name),{direction:'right'});
+  m.bindPopup(()=>wpPopup(w),{maxWidth:300});
+  m.on('popupopen',e=>{e.popup.getElement().querySelector('.acts').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;
+    addPoint(w,b.dataset.add==='before'?Math.max(0,task.pts.length-1):null);map.closePopup()}});
+}
 function drawWps(){
   wpLayer.clearLayers();
-  for(const w of wps){
-    L.circleMarker([w.lat,w.lon],{renderer:cv,radius:isAF(w.style)?6:4,weight:isAF(w.style)?2:1.5,color:isAF(w.style)?'#1f6fd1':'#2b3138',fillColor:isAF(w.style)?'#fff':'#f5c400',fillOpacity:1})
-      .bindTooltip(`<b>${esc(w.name)}</b>${w.code?' · '+esc(w.code):''}<br>${Math.round(w.elev||0)} m${isAF(w.style)?' · vliegveld':''}`,{direction:'top',offset:[0,-4]})
-      .on('click',ev=>{L.DomEvent.stopPropagation(ev);addPoint(w)}).addTo(wpLayer);
-  }
-  drawLabels();
+  const showAF=$('lAF').checked,showTP=$('lTP').checked,b=map.getBounds().pad(.25);
+  let vis=wps.filter(w=>(isAF(w.style)||isOut(w.style)?showAF:showTP)&&b.contains([w.lat,w.lon]));
+  vis.sort((x,y)=>(isAF(y.style)?1:0)-(isAF(x.style)?1:0));
+  const icons=vis.slice(0,900),dots=vis.slice(900);
+  for(const w of dots)bindWp(L.circleMarker([w.lat,w.lon],{renderer:cv,bubblingMouseEvents:false,radius:3,weight:1,color:'#fff',fillColor:isAF(w.style)?'#e2001a':'#1a73e8',fillOpacity:1}).addTo(wpLayer),w);
+  for(const w of icons)bindWp(L.marker([w.lat,w.lon],{icon:wpIcon(w),riseOnHover:true,zIndexOffset:isAF(w.style)?200:0}).addTo(wpLayer),w);
+  drawLabels(vis);
 }
-function drawLabels(){
+function drawLabels(vis){
   lblLayer.clearLayers();if(map.getZoom()<10)return;
-  const b=map.getBounds().pad(.1);let k=0;
-  for(const w of wps){if(!b.contains([w.lat,w.lon]))continue;if(++k>250)break;
-    L.marker([w.lat,w.lon],{interactive:false,keyboard:false,icon:L.divIcon({className:'wlbl',html:esc(w.name),iconSize:null})}).addTo(lblLayer)}
+  for(const w of vis.slice(0,250))L.marker([w.lat,w.lon],{interactive:false,keyboard:false,icon:L.divIcon({className:'wlbl',html:esc(w.name),iconSize:null})}).addTo(lblLayer);
 }
-map.on('moveend zoomend',drawLabels);
+map.on('moveend',drawWps);
+['lAF','lTP'].forEach(id=>$(id).addEventListener('change',drawWps));
+$('lTask').addEventListener('change',()=>{for(const l of[faiLayer,zoneLayer,taskLayer])$('lTask').checked?map.addLayer(l):map.removeLayer(l)});
 
-const freeOn=()=>$('free').checked;
-map.on('click',e=>{if(!freeOn())return;const k=task.pts.filter(p=>p.free).length+1;addPoint({name:'Punt '+k,code:'P'+k,lat:e.latlng.lat,lon:e.latlng.lng,elev:0,style:1,free:true})});
-
-function sectorPoly(c,mid,half,r){const out=[[c.lat,c.lon]];for(let a=mid-half;a<=mid+half+.01;a+=3){const q=dest(c,a,r);out.push([q.lat,q.lon])}out.push([c.lat,c.lon]);return out}
-const ZS={color:'#1f6fd1',weight:2,fillColor:'#1f6fd1',fillOpacity:.12};
+/* ---------- taak tekenen ---------- */
+const SEC={color:'#f9e400',weight:4,fillColor:'#f9e400',fillOpacity:.25,interactive:false,pane:'secPane'};
+function sectorPoly(c,mid,half,r,inner){
+  const out=[];for(let a=mid-half;a<=mid+half+.01;a+=2)out.push(LL(dest(c,a,r)));
+  if(inner){for(let a=mid+half;a<=mid-half+360+.01;a+=4)out.push(LL(dest(c,a,inner)))}else out.push(LL(c));
+  return out;
+}
 function drawTask(opt){
-  zoneLayer.clearLayers();taskLayer.clearLayers();
+  zoneLayer.clearLayers();taskLayer.clearLayers();faiLayer.clearLayers();
   const P=task.pts,n=P.length;
-  if($('faiZ').checked&&n>=2&&task.type==='RT'){for(const poly of faiRegion(P[0],P[1]))L.polygon(poly,{color:'#168a4b',weight:1,dashArray:'4 4',fillColor:'#168a4b',fillOpacity:.1,interactive:false}).addTo(zoneLayer)}
   P.forEach((p,i)=>{
     const prev=P[i-1],next=P[i+1],z=p.z;
-    if(z.t==='cyl')L.circle([p.lat,p.lon],{...ZS,radius:z.r*1000,interactive:false}).addTo(zoneLayer);
-    else if(z.t==='line'){const ref=p.role==='start'?(next&&brg(p,next)):(prev&&brg(prev,p));if(ref==null)return;
-      const a=dest(p,ref+90,z.r),b=dest(p,ref-90,z.r);L.polyline([[a.lat,a.lon],[b.lat,b.lon]],{color:'#1f6fd1',weight:5,interactive:false}).addTo(zoneLayer)}
+    if(z.t==='cyl')L.circle(LL(p),{...SEC,radius:z.r*1000}).addTo(zoneLayer);
+    else if(z.t==='line'||z.t==='fline'){const ref=z.t==='line'?(next&&brg(p,next)):(prev&&brg(prev,p));if(ref==null)return;
+      L.polyline([LL(dest(p,ref+90,z.r)),LL(dest(p,ref-90,z.r))],{...SEC,weight:5}).addTo(zoneLayer)}
+    else if(z.t==='faistart'){if(next)L.polygon(sectorPoly(p,brg(p,next)+180,45,z.r),SEC).addTo(zoneLayer)}
+    else if(z.t==='faifinish'){if(prev)L.polygon(sectorPoly(p,brg(p,prev)+180,45,z.r),SEC).addTo(zoneLayer)}
     else if(prev&&next){const b1=rad(brg(p,prev)),b2=rad(brg(p,next));const mid=deg(Math.atan2(Math.sin(b1)+Math.sin(b2),Math.cos(b1)+Math.cos(b2)))+180;
-      L.polygon(sectorPoly(p,mid,45,z.t==='keyhole'?10:z.r),{...ZS,interactive:false}).addTo(zoneLayer);
-      if(z.t==='keyhole')L.circle([p.lat,p.lon],{...ZS,radius:500,interactive:false}).addTo(zoneLayer)}
+      if(z.t==='fai')L.polygon(sectorPoly(p,mid,45,z.r),SEC).addTo(zoneLayer);
+      else L.polygon(sectorPoly(p,mid,45,z.t==='bgafixed'?20:10,.5),SEC).addTo(zoneLayer)}
   });
   if(n>=2){
-    L.polyline(P.map(p=>[p.lat,p.lon]),{color:'#c3176f',weight:3,interactive:false}).addTo(taskLayer);
-    if($('optL').checked&&opt)L.polyline(opt.pos.map(p=>[p.lat,p.lon]),{color:'#c3176f',weight:2,dashArray:'6 6',opacity:.8,interactive:false}).addTo(taskLayer);
-    for(let i=1;i<n;i++){const a=P[i-1],b=P[i];const d=dist(a,b);if(d<.2)continue;
+    L.polyline(P.map(LL),{color:'#2200bd',weight:4,opacity:.9}).addTo(taskLayer)
+      .on('click',e=>{L.DomEvent.stopPropagation(e);insertOnLeg(e.latlng)});
+    if($('optL').checked&&opt)L.polyline(opt.pos.map(LL),{color:'#2200bd',weight:2,dashArray:'6 6',opacity:.8,interactive:false}).addTo(taskLayer);
+    for(let i=1;i<n;i++){const a=P[i-1],b=P[i],d=dist(a,b);if(d<.2)continue;
       L.marker([(a.lat+b.lat)/2,(a.lon+b.lon)/2],{interactive:false,keyboard:false,icon:L.divIcon({className:'legl',html:km(d)+' km',iconSize:null})}).addTo(taskLayer)}
+  }
+  /* FAI-driehoek zoals proSoar: groene driehoek + drie sectoren */
+  const f=findFAI();let hint=null;
+  if(f)drawFAI(f.v,false,f.T);
+  else if($('faiZ').checked&&task.type!=='AAT'){
+    if(n===3&&dist(P[0],P[2])>1){const a=dist(P[0],P[1]),b=dist(P[1],P[2]),c=dist(P[2],P[0]);hint={T:a+b+c,ok:isFAI(a,b,c)};drawFAI(P,true,hint.T,hint.ok)}
+    else if(n===2){for(const s of[1,-1])for(const g of faiAreas(P[0],P[1],s))L.polygon(g,{color:'#22ff00',weight:2,opacity:.8,fillColor:'#22ff00',fillOpacity:.15,interactive:false,pane:'faiPane'}).addTo(faiLayer)}
   }
   P.forEach((p,i)=>{
     const lbl=p.role==='start'?'S':p.role==='finish'?'F':i;
-    const m=L.marker([p.lat,p.lon],{draggable:!!p.free,icon:L.divIcon({className:'tpn',html:lbl,iconSize:[26,26]}),zIndexOffset:1000}).bindTooltip(esc(p.name)).addTo(taskLayer);
-    if(p.free)m.on('dragend',e=>{snap();const ll=e.target.getLatLng();p.lat=ll.lat;p.lon=ll.lng;update()});
+    const m=L.marker(LL(p),{draggable:true,autoPan:true,icon:L.divIcon({className:'tpn',html:lbl,iconSize:[28,28]}),zIndexOffset:1000}).addTo(taskLayer);
+    m.bindTooltip(`${esc(p.name)} · ${ZT[p.z.t]}`);
+    m.on('dragend',e=>{const ll=e.target.getLatLng(),w=snapWp(ll);snap();
+      if(w)Object.assign(p,toPt(w));else Object.assign(p,{name:'Punt '+(i+1),code:'P'+(i+1),lat:ll.lat,lon:ll.lng,elev:0,style:1,rw:null,free:true});update()});
   });
+  return hint;
+}
+function drawFAI(v,hint,T,ok){
+  const [A,B,C]=v;
+  if(!hint||ok)[[A,B,C],[B,C,A],[C,A,B]].forEach(([p,q,r],i)=>{for(const g of faiAreas(p,q,sideOf(p,q,r)))L.polygon(g,{color:FAICOL[i],weight:2,opacity:.7,fillColor:FAICOL[i],fillOpacity:.15,interactive:false,pane:'faiPane'}).addTo(faiLayer)});
+  L.polyline([LL(A),LL(B),LL(C),LL(A)],{color:'#3cff00',weight:hint?5:9,opacity:.7,dashArray:hint?'10 8':null,interactive:false,pane:'faiPane'}).addTo(faiLayer);
+  const cen=[(A.lat+B.lat+C.lat)/3,(A.lon+B.lon+C.lon)/3];
+  L.marker(cen,{interactive:false,keyboard:false,icon:L.divIcon({className:'fail'+(hint?' hint':''),html:hint?(ok?`FAI mogelijk · ${km1(T)} km`:`Geen FAI · ${km1(T)} km`):`FAI-driehoek · ${km1(T)} km`,iconSize:null})}).addTo(faiLayer);
+}
+function snapWp(ll){
+  const p=map.latLngToContainerPoint(ll);let best=null,bd=22;
+  for(const w of wps){const q=map.latLngToContainerPoint([w.lat,w.lon]),d=Math.hypot(q.x-p.x,q.y-p.y);if(d<bd){bd=d;best=w}}
+  return best;
+}
+function insertOnLeg(ll){
+  const P=task.pts;let bi=1,bd=Infinity;const q={lat:ll.lat,lon:ll.lng};
+  for(let i=1;i<P.length;i++){const d=dist(P[i-1],q)+dist(q,P[i])-dist(P[i-1],P[i]);if(d<bd){bd=d;bi=i}}
+  const w=snapWp(ll)||{name:'Punt '+(bi+1),code:'P'+(bi+1),lat:ll.lat,lon:ll.lng,elev:0,style:1,free:true};
+  addPoint(w,bi);toast('Punt ingevoegd in been '+bi);
 }
 
-/* ---------- paneel ---------- */
+/* ---------- klik op de kaart: positie + luchtruim + vrij punt ---------- */
+map.on('click',e=>{
+  const q={lat:e.latlng.lat,lon:e.latlng.lng},hits=$('lAir').checked?airAt(q):[];
+  const near=snapWp(e.latlng);
+  const html=`<div class="pop"><h3>Positie</h3><div>${fmtLL(q)}</div>
+    ${near?`<div style="margin-top:4px">Dichtbij: <b>${esc(near.name)}</b> · ${km1(dist(q,near))} km</div>`:''}
+    ${hits.length?'<h3 style="margin-top:8px">Luchtruim</h3>'+hits.map(a=>`<div class="as" style="border-color:${acol(a.cls)}"><b>${esc(a.name)}</b>Klasse ${esc(a.cls)} · ${esc(a.lo)} – ${esc(a.hi)}</div>`).join(''):($('lAir').checked&&air.length?'<div class="lab" style="margin-top:6px">Geen luchtruim uit je bestand op dit punt</div>':'')}
+    <div class="acts"><button class="pri" data-x="free">Vrij punt toevoegen</button>${task.pts.length>=2?'<button data-x="ins">Invoegen in taak</button>':''}</div></div>`;
+  const pop=L.popup({maxWidth:320}).setLatLng(e.latlng).setContent(html).openOn(map);
+  pop.getElement().querySelector('.acts').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;map.closePopup();
+    if(b.dataset.x==='ins')return insertOnLeg(e.latlng);
+    const k=task.pts.filter(p=>p.free).length+1;addPoint({name:'Punt '+k,code:'P'+k,lat:q.lat,lon:q.lon,elev:0,style:1,free:true})};
+});
+
+/* ================= luchtruim ================= */
+let air=[],airKey=LS.get('ts.aipkey',''),aipTiles=null;
+const AC={R:'#e2001a',P:'#e2001a',Q:'#e2001a',CTR:'#e2001a',A:'#1f4fd1',B:'#1f4fd1',C:'#1f4fd1',D:'#1f4fd1',E:'#2b8a3e',F:'#2b8a3e',G:'#7a8a99',TMZ:'#7b3fd0',RMZ:'#7b3fd0',W:'#d97706',GP:'#d97706'};
+const acol=c=>AC[String(c).toUpperCase()]||'#d97706';
+function oaCoord(s){
+  const m=/(\d+):(\d+(?:\.\d+)?)(?::(\d+(?:\.\d+)?))?\s*([NS])[\s,]*(\d+):(\d+(?:\.\d+)?)(?::(\d+(?:\.\d+)?))?\s*([EW])/i.exec(s);
+  if(!m)return null;let la=+m[1]+ +m[2]/60+(+m[3]||0)/3600,lo=+m[5]+ +m[6]/60+(+m[7]||0)/3600;
+  if(/S/i.test(m[4]))la=-la;if(/W/i.test(m[8]))lo=-lo;return{lat:la,lon:lo};
+}
+function arc(c,r,a1,a2,dir,out){
+  if(dir>0){while(a2<=a1)a2+=360}else{while(a2>=a1)a2-=360}
+  const st=dir*3;for(let a=a1;dir>0?a<a2:a>a2;a+=st)out.push(dest(c,a,r));out.push(dest(c,a2,r));
+}
+function parseOpenAir(txt){
+  const out=[];let cur=null,ctr=null,dir=1;
+  const push=()=>{if(cur&&cur.pts.length>2)out.push(cur)};
+  for(let raw of txt.split(/\r?\n/)){
+    const l=raw.replace(/\*.*$/,'').trim();if(!l)continue;
+    const cmd=l.slice(0,2).toUpperCase(),arg=l.slice(2).trim();
+    if(cmd==='AC'){push();cur={cls:arg,name:'',lo:'',hi:'',pts:[]};dir=1}
+    else if(!cur)continue;
+    else if(cmd==='AN')cur.name=arg;
+    else if(cmd==='AL')cur.lo=arg;
+    else if(cmd==='AH')cur.hi=arg;
+    else if(cmd==='V '||cmd.startsWith('V')){const m=/^\s*([XD])\s*=\s*(.+)$/i.exec(l.slice(1));if(!m)continue;
+      if(m[1].toUpperCase()==='X')ctr=oaCoord(m[2]);else dir=m[2].trim().startsWith('-')?-1:1}
+    else if(cmd==='DP'){const c=oaCoord(arg);if(c)cur.pts.push(c)}
+    else if(cmd==='DC'&&ctr){const r=parseFloat(arg)*1.852;for(let a=0;a<360;a+=4)cur.pts.push(dest(ctr,a,r))}
+    else if(cmd==='DA'&&ctr){const [r,a1,a2]=arg.split(',').map(parseFloat);if([r,a1,a2].every(isFinite))arc(ctr,r*1.852,a1,a2,dir,cur.pts)}
+    else if(cmd==='DB'&&ctr){const parts=arg.split(',');const p1=oaCoord(parts[0]),p2=oaCoord(parts.slice(1).join(','));
+      if(p1&&p2){cur.pts.push(p1);arc(ctr,dist(ctr,p1),brg(ctr,p1),brg(ctr,p2),dir,cur.pts);cur.pts.push(p2)}}
+  }
+  push();return out;
+}
+function inPoly(q,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const a=pts[i],b=pts[j];
+  if((a.lat>q.lat)!==(b.lat>q.lat)&&q.lon<(b.lon-a.lon)*(q.lat-a.lat)/(b.lat-a.lat)+a.lon)c=!c}return c}
+function airAt(q){return air.filter(a=>a.bb[0]<=q.lat&&q.lat<=a.bb[2]&&a.bb[1]<=q.lon&&q.lon<=a.bb[3]&&inPoly(q,a.pts))}
+function buildAir(){
+  airLayer.clearLayers();
+  if(airKey){aipTiles=L.tileLayer('https://api.tiles.openaip.net/api/data/openaip/{z}/{x}/{y}.png?apiKey='+encodeURIComponent(airKey),{minZoom:4,maxZoom:14,pane:'airPane',attribution:'Luchtruim © openAIP'});airLayer.addLayer(aipTiles)}
+  for(const a of air){
+    a.bb=[Math.min(...a.pts.map(p=>p.lat)),Math.min(...a.pts.map(p=>p.lon)),Math.max(...a.pts.map(p=>p.lat)),Math.max(...a.pts.map(p=>p.lon))];
+    const c=acol(a.cls),danger=/^[RPQ]$/i.test(a.cls);
+    L.polygon(a.pts.map(LL),{renderer:cv,pane:'airPane',color:c,weight:danger?2:1.6,dashArray:danger?'6 4':null,fillColor:c,fillOpacity:.07,interactive:false}).addTo(airLayer);
+  }
+}
+function setAir(on){$('lAir').checked=on;on?map.addLayer(airLayer):map.removeLayer(airLayer);LS.set('ts.airOn',on)}
+$('lAir').addEventListener('change',e=>{if(e.target.checked&&!airKey&&!air.length){e.target.checked=false;return airDialog()}setAir(e.target.checked)});
+$('airCfg').onclick=()=>airDialog();
+function loadAirText(t,name,quiet){air=parseOpenAir(t);buildAir();if(!quiet){if(!air.length)return toast('Geen luchtruim gevonden in '+name);
+  LS.set('ts.airname',name);if(!LS.set('ts.airtxt',t))toast('Bestand te groot om te bewaren; wordt alleen nu getoond');setAir(true);toast(air.length+' luchtruimen geladen')}}
+
+/* ================= paneel ================= */
 const roleTxt={start:'Start',tp:'Keerpunt',finish:'Finish'};
-function renderPanel(opt,mx){
+function renderPanel(opt,mx,hint){
   const P=task.pts,n=P.length;
   $('tname').value=task.name;
-  $('tRT').setAttribute('aria-pressed',task.type==='RT');$('tAAT').setAttribute('aria-pressed',task.type==='AAT');
+  for(const k of['RT','AAT','FAI'])$('t'+k).setAttribute('aria-pressed',task.type===k);
   $('aatRow').hidden=task.type!=='AAT';$('aatMin').value=task.aat;
   $('pcount').textContent=n+(n===1?' punt':' punten');
   $('plist').innerHTML=n?P.map((p,i)=>{
     const leg=i>0?` · ${km(dist(P[i-1],p))} km · ${String(Math.round(brg(P[i-1],p))).padStart(3,'0')}°`:'';
     const lbl=p.role==='start'?'S':p.role==='finish'?'F':i;
     const opts=allowed(p.role).map(t=>`<option value="${t}"${t===p.z.t?' selected':''}>${ZT[t]}</option>`).join('');
-    const rl=p.z.t==='line'?'½ lengte':p.z.t==='keyhole'?'':'straal';
+    const fixed={keyhole:'10 km sector + 0,5 km',bgafixed:'20 km sector + 0,5 km'}[p.z.t];
+    const rl=(p.z.t==='line'||p.z.t==='fline')?'½ lengte':'straal';
     return `<li class="pt"><span class="no">${lbl}</span><div class="pm"><b>${esc(p.name)}</b><small>${roleTxt[p.role]}${leg}</small>
-      <div class="zr"><select data-i="${i}" data-k="t" aria-label="Zone">${opts}</select>${p.z.t==='keyhole'?'<span class="lab">0,5 km + 10 km sector</span>':`<label>${rl} <input type="number" min="0.1" step="0.1" data-i="${i}" data-k="r" value="${p.z.r}"></label> km`}</div></div>
+      <div class="zr"><select data-i="${i}" data-k="t" aria-label="Zone">${opts}</select>${fixed?`<span class="lab">${fixed}</span>`:`<label>${rl} <input type="number" min="0.1" step="0.1" data-i="${i}" data-k="r" value="${p.z.r}"></label> km`}</div></div>
       <div class="pb"><button data-i="${i}" data-a="up" aria-label="Omhoog">↑</button><button data-i="${i}" data-a="dn" aria-label="Omlaag">↓</button><button data-i="${i}" data-a="del" aria-label="Verwijder">×</button></div></li>`}).join('')
-    :'<li class="empty">Klik op een keerpunt op de kaart of zoek hierboven. Het eerste punt wordt de start, het laatste de finish.</li>';
+    :'<li class="empty">Klik op een vliegveld of keerpunt op de kaart en kies "Toevoegen aan taak". Het eerste punt wordt de start, het laatste de finish.</li>';
   const nom=nominal(),spd=+$('spd').value||90;
-  $('dNom').textContent=km(nom)+' km';
+  $('dOpt').textContent=km(opt.d)+' km';
   if(task.type==='AAT'){
     $('dLab').textContent='AAT-afstand min – max';
     $('dBig').innerHTML=`${km(opt.d)}–${km(mx.d)}<small>km</small>`;
-    const h=task.aat/60;$('tLab').textContent='Nodige snelheid';
+    const h=task.aat/60;$('tLab').textContent='Nodige km/u';
     $('dTime').textContent=n>1?`${Math.round(opt.d/h)}–${Math.round(mx.d/h)}`:'0';
-    $('dSub').textContent=n>1?`Minimale tijd ${hm(h)} · bij ${spd} km/u haal je ${km(spd*h)} km`:'Klik keerpunten op de kaart om te beginnen';
+    $('dSub').textContent=n>1?`Minimale tijd ${hm(h)} · nominaal ${km(nom)} km`:'Klik een vliegveld of keerpunt op de kaart om te beginnen';
   }else{
-    $('dLab').textContent='Taakafstand (geoptimaliseerd)';
-    $('dBig').innerHTML=`${km(opt.d)}<small>km</small>`;
+    $('dLab').textContent='Taakafstand';
+    $('dBig').innerHTML=`${km1(nom)}<small>km</small>`;
     $('tLab').textContent='Taaktijd';$('dTime').textContent=hm(opt.d/spd);
-    $('dSub').textContent=n>1?`${n-1} ${n-1===1?'been':'benen'} · kortste vliegbare route via de zones`:'Klik keerpunten op de kaart om te beginnen';
+    $('dSub').textContent=n>1?`${n-1} ${n-1===1?'been':'benen'} · ${TT[task.type]}`:'Klik een vliegveld of keerpunt op de kaart om te beginnen';
   }
-  const f=faiCheck();
-  $('faiBox').innerHTML=f?`<div class="fai ${f.ok?'ok':'no'}">${f.ok?'FAI-driehoek':'Geen FAI-driehoek'} · kortste been ${(f.mn*100).toFixed(1)}%${f.T>=750?` · langste ${(f.mx*100).toFixed(1)}%`:''} (eis ${f.T<750?'≥ 28%':'≥ 25% en ≤ 45%'})</div>`:'';
-  $('srcNote').textContent='Keerpunten: '+wpSrc+' ('+wps.length+')';
+  const f=findFAI();
+  $('faiBox').innerHTML=f?`<div class="fai ok">FAI-driehoek (${km1(f.T)} km)</div>`
+    :hint?`<div class="fai ${hint.ok?'maybe':'no'}">${hint.ok?`FAI mogelijk (${km1(hint.T)} km) <small>sluit de taak naar de start</small>`:`Geen FAI-driehoek (${km1(hint.T)} km)`}</div>`:'';
+  $('srcNote').textContent='Keerpunten: '+wpSrc+' ('+wps.length+')'+(air.length?' · Luchtruim: '+LS.get('ts.airname','bestand')+' ('+air.length+')':'')+(airKey?' · openAIP aan':'');
 }
 $('plist').addEventListener('change',e=>{const t=e.target,i=+t.dataset.i,k=t.dataset.k;if(!k)return;const p=task.pts[i];snap();
   if(k==='t'){p.z={t:t.value,r:defR(t.value,p.role)}}else{const v=parseFloat(t.value);if(v>0)p.z.r=v}update()});
@@ -374,132 +573,151 @@ $('plist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 function update(){
   normalize();
   const opt=optimize('min'),mx=task.type==='AAT'?optimize('max'):opt;
-  drawTask(opt);renderPanel(opt,mx);LS.set('ts.cur',task);
+  const hint=drawTask(opt);renderPanel(opt,mx,hint);LS.set('ts.cur',task);
 }
 
-/* ---------- zoeken ---------- */
+/* ================= zoeken ================= */
 $('q').addEventListener('input',()=>{const q=$('q').value.trim().toLowerCase();
   if(!q){$('res').innerHTML='';return}
   const hits=wps.filter(w=>w.name.toLowerCase().includes(q)||(w.code||'').toLowerCase().includes(q)).slice(0,30);
-  $('res').innerHTML=hits.length?hits.map(w=>`<li><button data-id="${esc(w.id)}">${esc(w.name)}<small>${esc(w.code)} · ${Math.round(w.elev||0)} m</small></button></li>`).join(''):'<li class="lab" style="padding:8px">Geen keerpunt gevonden</li>'});
+  $('res').innerHTML=hits.length?hits.map(w=>`<li><button data-id="${esc(w.id)}">${esc(w.name)}<small>${esc(STYLE[w.style]||'')} · ${Math.round(w.elev||0)} m</small></button></li>`).join(''):'<li class="lab" style="padding:8px">Niets gevonden</li>'});
 $('res').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=wps.find(x=>x.id===b.dataset.id);if(!w)return;addPoint(w);map.panTo([w.lat,w.lon]);$('q').value='';$('res').innerHTML=''});
 
-/* ---------- bediening ---------- */
-$('tRT').onclick=()=>{if(task.type==='RT')return;snap();task.type='RT';task.pts.forEach(p=>p.role=null);update()};
-$('tAAT').onclick=()=>{if(task.type==='AAT')return;snap();task.type='AAT';task.pts.forEach(p=>p.role=null);update()};
+/* ================= bediening ================= */
+for(const k of['RT','AAT','FAI'])$('t'+k).onclick=()=>{if(task.type===k)return;snap();task.type=k;task.pts.forEach(p=>p.role=null);update()};
 $('aatMin').addEventListener('change',e=>{const v=+e.target.value;if(v>0){snap();task.aat=v;update()}});
-$('spd').addEventListener('input',()=>{LS.set('ts.spd',$('spd').value);update()});
 $('spd').value=LS.get('ts.spd',90);
+$('spd').addEventListener('input',()=>{LS.set('ts.spd',$('spd').value);update()});
 $('tname').addEventListener('change',e=>{snap();task.name=e.target.value.trim()||'Taak';update()});
 $('bClose').onclick=()=>{const P=task.pts;if(P.length<2)return toast('Voeg eerst start en een keerpunt toe');if(dist(P[0],P[P.length-1])<.05)return toast('Taak is al gesloten');addPoint(P[0])};
-$('free').addEventListener('change',()=>{$('modehint').hidden=!freeOn();$('map').style.cursor=freeOn()?'crosshair':''});
 $('faiZ').addEventListener('change',update);$('optL').addEventListener('change',update);
 $('bUndo').onclick=undo;
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();undo()}if(e.key==='Escape')closeDlg()});
 $('bNew').onclick=()=>{snap();task=newTask();update();toast('Nieuwe taak — Ongedaan zet de vorige terug')};
 $('bSave').onclick=()=>{if(task.pts.length<2)return toast('Taak heeft minstens 2 punten nodig');const all=LS.get('ts.tasks',[]);const i=all.findIndex(t=>t.id===task.id);const rec={id:task.id,name:task.name,saved:Date.now(),task};if(i>=0)all[i]=rec;else all.unshift(rec);LS.set('ts.tasks',all);toast('Opgeslagen in deze browser')};
 
-/* ---------- dialogen ---------- */
+/* ================= dialogen ================= */
 const dlg=$('dlg'),box=$('box');
 function openDlg(html){box.innerHTML=html;dlg.hidden=false;box.querySelector('button,input,textarea')?.focus()}
 function closeDlg(){dlg.hidden=true}
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.dataset.close!=null)closeDlg()});
 async function copyText(t,ta){try{await navigator.clipboard.writeText(t);toast('Gekopieerd')}catch(e){if(ta){ta.select();try{document.execCommand('copy');toast('Gekopieerd')}catch(_){toast('Selecteer en kopieer handmatig')}}}}
 function download(name,text){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Download gestart')}catch(e){toast('Download niet toegestaan hier — gebruik Kopiëren')}}
+function dropZone(id,onFile){const d=$(id);const fin=d.querySelector('input[type=file]');fin.onchange=e=>e.target.files[0]&&onFile(e.target.files[0]);
+  d.ondragover=e=>{e.preventDefault();d.classList.add('on')};d.ondragleave=()=>d.classList.remove('on');
+  d.ondrop=e=>{e.preventDefault();d.classList.remove('on');const f=e.dataTransfer.files[0];if(f)onFile(f)}}
+async function fileText(file){const buf=await file.arrayBuffer();try{return new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){return new TextDecoder('windows-1252').decode(buf)}}
 
-/* export */
+/* ---------- export ---------- */
 const cupC=(v,w,h)=>{const s=v<0?h[1]:h[0];v=Math.abs(v);let d=Math.floor(v),m=+((v-d)*60).toFixed(3);if(m>=60){d++;m=0}return String(d).padStart(w,'0')+m.toFixed(3).padStart(6,'0')+s};
-const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
 const fname=ext=>(task.name||'taak').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'_')+ext;
 function toCUP(){
   const P=task.pts,seen=new Map();P.forEach(p=>{if(!seen.has(p.name))seen.set(p.name,p)});
   let s='name,code,country,lat,lon,elev,style,rwdir,rwlen,freq,desc\r\n';
-  for(const p of seen.values())s+=[q(p.name),q(p.code||p.name.slice(0,8).toUpperCase()),p.country||'',cupC(p.lat,2,'NS'),cupC(p.lon,3,'EW'),(p.elev||0).toFixed(1)+'m',p.style||1,'','','',q('')].join(',')+'\r\n';
+  for(const p of seen.values())s+=[q(p.name),q(p.code||p.name.slice(0,8).toUpperCase()),p.country||'',cupC(p.lat,2,'NS'),cupC(p.lon,3,'EW'),(p.elev||0).toFixed(1)+'m',p.style||1,p.rw??'','','',q('')].join(',')+'\r\n';
   s+='-----Related Tasks-----\r\n';
   s+=[q(task.name),q(P[0].name),...P.map(p=>q(p.name)),q(P[P.length-1].name)].join(',')+'\r\n';
   s+=task.type==='AAT'?`Options,NoStart=00:00:00,TaskTime=${hm(task.aat/60).padStart(5,'0')}:00,WpDis=True\r\n`:'Options,WpDis=True\r\n';
-  P.forEach((p,i)=>{const z=p.z,st=p.role==='start'?2:p.role==='finish'?3:1;let l;
-    if(z.t==='line')l=`Style=${st},R1=${Math.round(z.r*1000)}m,A1=90,Line=1`;
-    else if(z.t==='cyl')l=`Style=${st},R1=${Math.round(z.r*1000)}m,A1=180`;
-    else if(z.t==='fai')l=`Style=1,R1=${Math.round(z.r*1000)}m,A1=45`;
-    else l='Style=1,R1=10000m,A1=45,R2=500m,A2=180';
+  P.forEach((p,i)=>{const z=p.z,st=p.role==='start'?2:p.role==='finish'?3:1,R1=Math.round(z.r*1000)+'m';
+    const l={line:`Style=2,R1=${R1},A1=90,Line=1`,fline:`Style=3,R1=${R1},A1=90,Line=1`,cyl:`Style=${st},R1=${R1},A1=180`,fai:`Style=1,R1=${R1},A1=45`,
+      keyhole:'Style=1,R1=10000m,A1=45,R2=500m,A2=180',bgafixed:'Style=1,R1=20000m,A1=45,R2=500m,A2=180',faistart:`Style=2,R1=${R1},A1=45`,faifinish:`Style=3,R1=${R1},A1=45`}[z.t];
     s+=`ObsZone=${i},${l}${task.type==='AAT'&&p.role==='tp'?',AAT=1':''}\r\n`});
   return s;
 }
-const x=s=>esc(s);
 function toTSK(){
-  const P=task.pts;
-  const oz=p=>{const z=p.z;if(z.t==='line')return`<ObservationZone type="Line" length="${Math.round(z.r*2000)}"/>`;
-    if(z.t==='cyl')return`<ObservationZone type="Cylinder" radius="${Math.round(z.r*1000)}"/>`;
-    if(z.t==='fai')return'<ObservationZone type="FAISector"/>';return'<ObservationZone type="Keyhole"/>'};
+  const P=task.pts,x=esc;
+  const oz=p=>{const z=p.z,m=Math.round(z.r*1000);return{line:`<ObservationZone type="Line" length="${2*m}"/>`,fline:`<ObservationZone type="Line" length="${2*m}"/>`,cyl:`<ObservationZone type="Cylinder" radius="${m}"/>`,
+    fai:'<ObservationZone type="FAISector"/>',keyhole:'<ObservationZone type="Keyhole"/>',bgafixed:'<ObservationZone type="BGAFixedCourse"/>',faistart:'<ObservationZone type="FAISector"/>',faifinish:'<ObservationZone type="FAISector"/>'}[z.t]};
   const ty=p=>p.role==='start'?'Start':p.role==='finish'?'Finish':(task.type==='AAT'?'Area':'Turn');
-  let s=`<?xml version="1.0" encoding="UTF-8"?>\n<Task type="${task.type==='AAT'?'AAT':'RT'}" task_scored="1" aat_min_time="${task.aat*60}" start_max_speed="0" start_max_height="0" start_max_height_ref="AGL" finish_min_height="0" finish_min_height_ref="AGL" fai_finish="0" min_points="2" max_points="13" homogeneous_tps="0" is_closed="0">\n`;
+  const tt={RT:'RT',AAT:'AAT',FAI:'FAIGeneral'}[task.type];
+  let s=`<?xml version="1.0" encoding="UTF-8"?>\n<Task type="${tt}" task_scored="1" aat_min_time="${task.aat*60}" start_max_speed="0" start_max_height="0" start_max_height_ref="AGL" finish_min_height="0" finish_min_height_ref="AGL" fai_finish="${task.type==='FAI'?1:0}" min_points="2" max_points="13" homogeneous_tps="0" is_closed="0">\n`;
   P.forEach((p,i)=>{s+=`  <Point type="${ty(p)}">\n    <Waypoint name="${x(p.name)}" id="${i}" comment="${x(p.code)}" altitude="${Math.round(p.elev||0)}"><Location longitude="${p.lon.toFixed(6)}" latitude="${p.lat.toFixed(6)}"/></Waypoint>\n    ${oz(p)}\n  </Point>\n`});
   return s+'</Task>\n';
 }
-function toWPT(){/* alleen waypoints (CUP) */const s=toCUP();return s.split('-----Related Tasks-----')[0]}
 $('bExp').onclick=()=>{
   if(task.pts.length<2)return toast('Taak heeft minstens 2 punten nodig');
-  const F=[['tsk','XCSoar .tsk',toTSK,'.tsk'],['cup','SeeYou .cup (taak)',toCUP,'.cup'],['wpt','Alleen keerpunten .cup',toWPT,'_wpt.cup'],['code','Deelcode',()=>btoa(unescape(encodeURIComponent(JSON.stringify(task)))),'.txt']];
-  openDlg(`<h2>Exporteren <button data-close>Sluiten</button></h2><div class="tabs">${F.map((f,i)=>`<button data-f="${i}" aria-pressed="${i===0}">${f[1]}</button>`).join('')}</div>
-    <textarea id="exTxt" readonly></textarea><div class="row"><button id="exCopy" class="pri" style="background:var(--acc);color:#fff;border-color:var(--acc)">Kopiëren</button><button id="exDl">Downloaden</button><span class="lab" id="exInfo"></span></div>`);
-  let cur=0;const show=i=>{cur=i;$('exTxt').value=F[i][2]();box.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f===i));
-    $('exInfo').textContent=i===3?'Plak deze code bij Taken → Code importeren':'Bestand: '+fname(F[i][3])};
+  const F=[['XCSoar .tsk',toTSK,'.tsk'],['SeeYou .cup (taak)',toCUP,'.cup'],['Alleen punten .cup',()=>toCUP().split('-----Related Tasks-----')[0],'_wpt.cup'],['Deelcode',()=>btoa(unescape(encodeURIComponent(JSON.stringify(task)))),'.txt']];
+  openDlg(`<h2>Exporteren <button data-close>Sluiten</button></h2><div class="tabs">${F.map((f,i)=>`<button data-f="${i}" aria-pressed="${i===0}">${f[0]}</button>`).join('')}</div>
+    <textarea id="exTxt" readonly></textarea><div class="row"><button id="exDl" style="background:var(--task);color:#fff;border-color:var(--task)">Downloaden</button><button id="exCopy">Kopiëren</button><span class="lab" id="exInfo"></span></div>`);
+  let cur=0;const show=i=>{cur=i;$('exTxt').value=F[i][1]();box.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f===i));
+    $('exInfo').textContent=i===3?'Plak deze code bij Taken → Code importeren':fname(F[i][2])};
   box.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-f]');if(b)show(+b.dataset.f)};
-  $('exCopy').onclick=()=>copyText($('exTxt').value,$('exTxt'));$('exDl').onclick=()=>download(fname(F[cur][3]),$('exTxt').value);show(0);
+  $('exCopy').onclick=()=>copyText($('exTxt').value,$('exTxt'));$('exDl').onclick=()=>download(fname(F[cur][2]),$('exTxt').value);show(0);
 };
 
-/* taken */
+/* ---------- taken ---------- */
 $('bTasks').onclick=()=>{
   const all=LS.get('ts.tasks',[]);
   openDlg(`<h2>Opgeslagen taken <button data-close>Sluiten</button></h2>
-   <ul class="tl">${all.length?all.map(t=>`<li><div><b>${esc(t.name)}</b><small>${t.task.pts.length} punten · ${t.task.type} · ${new Date(t.saved).toLocaleString('nl-NL')}</small></div><div class="row" style="margin:0"><button data-load="${esc(t.id)}">Laden</button><button data-del="${esc(t.id)}" aria-label="Verwijder">×</button></div></li>`).join(''):'<li class="lab">Nog geen taken opgeslagen in deze browser.</li>'}</ul>
-   <h2 style="margin-top:18px">Code importeren</h2><textarea id="codeIn" style="height:90px" placeholder="Plak hier een deelcode"></textarea><div class="row"><button id="codeGo">Taak laden</button></div>`);
+   <ul class="tl">${all.length?all.map(t=>`<li><div><b>${esc(t.name)}</b><small>${t.task.pts.length} punten · ${TT[t.task.type]||t.task.type} · ${new Date(t.saved).toLocaleString('nl-NL')}</small></div><div class="row" style="margin:0"><button data-load="${esc(t.id)}">Laden</button><button data-del="${esc(t.id)}" aria-label="Verwijder">×</button></div></li>`).join(''):'<li class="lab">Nog geen taken opgeslagen in deze browser.</li>'}</ul>
+   <h3>Code importeren</h3><textarea id="codeIn" style="height:90px" placeholder="Plak hier een deelcode"></textarea><div class="row"><button id="codeGo">Taak laden</button></div>`);
   box.querySelector('.tl').onclick=e=>{const b=e.target.closest('button');if(!b)return;
     if(b.dataset.load){const r=all.find(t=>t.id===b.dataset.load);snap();task=JSON.parse(JSON.stringify(r.task));update();fit();closeDlg()}
     if(b.dataset.del){LS.set('ts.tasks',all.filter(t=>t.id!==b.dataset.del));$('bTasks').onclick()}};
   $('codeGo').onclick=()=>{try{const t=JSON.parse(decodeURIComponent(escape(atob($('codeIn').value.trim()))));if(!Array.isArray(t.pts))throw 0;snap();task={...newTask(),...t};update();fit();closeDlg();toast('Taak geladen')}catch(e){toast('Ongeldige code')}};
 };
 
-/* keerpunten importeren */
+/* ---------- keerpunten (CUP) ---------- */
 function csvLine(l){const o=[];let c='',qq=false;for(let i=0;i<l.length;i++){const ch=l[i];if(qq){if(ch==='"'){if(l[i+1]==='"'){c+='"';i++}else qq=false}else c+=ch}else if(ch==='"')qq=true;else if(ch===','){o.push(c);c=''}else c+=ch}o.push(c);return o}
 const pC=s=>{const m=/^(\d+)(\d\d\.\d+)([NSEW])$/i.exec((s||'').trim());if(!m)return NaN;let v=+m[1]+ +m[2]/60;return /[SW]/i.test(m[3])?-v:v};
+const toM=s=>{let v=parseFloat(s);if(!isFinite(v))return null;if(/ft/i.test(s))v*=.3048;else if(/nm/i.test(s))v*=1852;else if(/ml/i.test(s))v*=1609;return v};
 function parseCUP(txt){
-  const lines=txt.replace(/^\uFEFF/,'').split(/\r?\n/);let col={name:0,code:1,country:2,lat:3,lon:4,elev:5,style:6};const out=[];
+  const lines=txt.replace(/^\uFEFF/,'').split(/\r?\n/);let col={name:0,code:1,country:2,lat:3,lon:4,elev:5,style:6,rwdir:7,rwlen:8,freq:9,desc:10};const out=[];
   for(let i=0;i<lines.length;i++){const l=lines[i].trim();if(!l)continue;if(l.startsWith('-----Related'))break;
     const f=csvLine(l);
     if(i===0&&f.some(v=>/^lat/i.test(v.trim()))){col={};f.forEach((h,j)=>col[h.trim().toLowerCase()]=j);continue}
     const lat=pC(f[col.lat]),lon=pC(f[col.lon]);if(!isFinite(lat)||!isFinite(lon))continue;
-    let e=parseFloat(f[col.elev]);if(/ft/i.test(f[col.elev]||''))e*=.3048;
-    out.push({id:'w'+out.length,name:(f[col.name]||'').trim()||'WP'+out.length,code:(f[col.code]||'').trim(),country:(f[col.country]||'').trim(),lat,lon,elev:isFinite(e)?e:0,style:parseInt(f[col.style])||1});
+    const rw=parseFloat(f[col.rwdir]);
+    out.push({id:'w'+out.length,name:(f[col.name]||'').trim()||'WP'+out.length,code:(f[col.code]||'').trim(),country:(f[col.country]||'').trim(),lat,lon,
+      elev:toM(f[col.elev]||'')??0,style:parseInt(f[col.style])||1,rw:isFinite(rw)?rw:null,rwlen:toM(f[col.rwlen]||''),freq:(f[col.freq]||'').trim(),desc:(f[col.desc]||'').trim()});
   }
   return out;
 }
-async function readFile(file){const buf=await file.arrayBuffer();let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){t=new TextDecoder('windows-1252').decode(buf)}
-  const res=parseCUP(t);if(!res.length)return toast('Geen keerpunten gevonden in '+file.name);
-  wps=res;wpSrc=file.name;LS.set('ts.wps',wps);LS.set('ts.wpsrc',wpSrc);drawWps();update();
-  map.fitBounds(L.latLngBounds(wps.map(w=>[w.lat,w.lon])),{padding:[30,30]});closeDlg();toast(res.length+' keerpunten geladen')}
+async function readCUP(file){const res=parseCUP(await fileText(file));if(!res.length)return toast('Geen keerpunten gevonden in '+file.name);
+  wps=res;wpSrc=file.name;if(!LS.set('ts.wps',wps))toast('Bestand te groot om te bewaren');LS.set('ts.wpsrc',wpSrc);
+  map.fitBounds(L.latLngBounds(wps.map(w=>[w.lat,w.lon])),{padding:[30,30]});drawWps();update();closeDlg();toast(res.length+' punten geladen')}
+async function readAir(file){loadAirText(await fileText(file),file.name);closeDlg();update()}
 $('bImp').onclick=()=>{
-  openDlg(`<h2>Keerpunten <button data-close>Sluiten</button></h2>
-   <p>Laad je eigen keerpuntbestand in SeeYou <b>.cup</b>-formaat (bijv. van <a href="https://soaringweb.org/TP/" target="_blank" rel="noopener">soaringweb.org</a>). Het bestand blijft in je browser.</p>
-   <div class="drop" id="drop"><p>Sleep een .cup-bestand hierheen of</p><input type="file" id="fin" accept=".cup,.CUP,.txt,text/plain"></div>
-   <p class="lab">Nu geladen: ${esc(wpSrc)} (${wps.length})</p><div class="row"><button id="rst">Voorbeeld-keerpunten herstellen</button></div>`);
-  const d=$('drop');$('fin').onchange=e=>e.target.files[0]&&readFile(e.target.files[0]);
-  d.ondragover=e=>{e.preventDefault();d.classList.add('on')};d.ondragleave=()=>d.classList.remove('on');
-  d.ondrop=e=>{e.preventDefault();d.classList.remove('on');const f=e.dataTransfer.files[0];if(f)readFile(f)};
-  $('rst').onclick=()=>{wps=SAMPLE;wpSrc='Voorbeeld-keerpunten NL (posities bij benadering)';LS.set('ts.wps',null);LS.set('ts.wpsrc',wpSrc);drawWps();update();closeDlg()};
+  openDlg(`<h2>Bestanden <button data-close>Sluiten</button></h2>
+   <h3>Vliegvelden en keerpunten (SeeYou .cup)</h3>
+   <p>Bijvoorbeeld van <a href="https://soaringweb.org/TP/" target="_blank" rel="noopener">soaringweb.org</a>. Het bestand blijft in je browser.</p>
+   <div class="drop" id="drop1"><p>Sleep een .cup-bestand hierheen of</p><input type="file" accept=".cup,.CUP,.txt,text/plain"></div>
+   <p class="lab">Nu geladen: ${esc(wpSrc)} (${wps.length})</p><div class="row"><button id="rst">Voorbeeldpunten herstellen</button></div>
+   <h3>Luchtruim</h3><div class="row" style="margin-top:0"><button id="toAir">Luchtruim instellen…</button></div>`);
+  dropZone('drop1',readCUP);
+  $('rst').onclick=()=>{wps=SAMPLE;wpSrc=SAMPLE_SRC;LS.set('ts.wps',null);LS.set('ts.wpsrc',wpSrc);drawWps();update();closeDlg()};
+  $('toAir').onclick=airDialog;
 };
+function airDialog(){
+  openDlg(`<h2>Luchtruim <button data-close>Sluiten</button></h2>
+   <h3>OpenAir-bestand</h3>
+   <p>Laad een luchtruimbestand in OpenAir-formaat (.txt), zoals de bestanden die XCSoar en SeeYou gebruiken. Klik daarna op de kaart om te zien welk luchtruim op dat punt ligt.</p>
+   <div class="drop" id="drop2"><p>Sleep een OpenAir-bestand hierheen of</p><input type="file" accept=".txt,.air,.openair,text/plain"></div>
+   <p class="lab">${air.length?`Geladen: ${esc(LS.get('ts.airname','bestand'))} (${air.length} luchtruimen)`:'Nog geen bestand geladen'}</p>
+   ${air.length?'<div class="row"><button id="airClr">Bestand verwijderen</button></div>':''}
+   <h3>openAIP-kaartlaag</h3>
+   <p>Met een gratis API-sleutel van <a href="https://www.openaip.net/" target="_blank" rel="noopener">openaip.net</a> verschijnt het luchtruim als kaartlaag. De sleutel blijft in deze browser.</p>
+   <label class="lab" for="aipKey">API-sleutel</label><input type="text" id="aipKey" autocomplete="off" spellcheck="false" value="${esc(airKey)}">
+   <div class="row"><button id="aipSave" style="background:var(--task);color:#fff;border-color:var(--task)">Opslaan en tonen</button>${airKey?'<button id="aipDel">Sleutel verwijderen</button>':''}</div>`);
+  dropZone('drop2',readAir);
+  $('aipSave').onclick=()=>{airKey=$('aipKey').value.trim();LS.set('ts.aipkey',airKey);buildAir();setAir(!!(airKey||air.length));closeDlg();update();toast(airKey?'openAIP-laag aan':'Geen sleutel ingevuld')};
+  if($('aipDel'))$('aipDel').onclick=()=>{airKey='';LS.set('ts.aipkey','');buildAir();if(!air.length)setAir(false);closeDlg();update()};
+  if($('airClr'))$('airClr').onclick=()=>{air=[];LS.set('ts.airtxt',null);buildAir();if(!airKey)setAir(false);closeDlg();update()};
+}
 document.addEventListener('dragover',e=>e.preventDefault());
-document.addEventListener('drop',e=>{if(dlg.hidden){e.preventDefault();const f=e.dataTransfer?.files?.[0];if(f&&/\.cup$/i.test(f.name))readFile(f)}});
+document.addEventListener('drop',e=>{if(!dlg.hidden)return;e.preventDefault();const f=e.dataTransfer?.files?.[0];if(!f)return;if(/\.cup$/i.test(f.name))readCUP(f);else readAir(f)});
 
-function fit(){if(task.pts.length)map.fitBounds(L.latLngBounds(task.pts.map(p=>[p.lat,p.lon])).pad(.25))}
+function fit(){if(task.pts.length)map.fitBounds(L.latLngBounds(task.pts.map(LL)).pad(.25))}
 
-/* ---------- start ---------- */
+/* ================= start ================= */
 function start(d){
   const saved=d?.task||LS.get('ts.cur',null);
   if(saved&&Array.isArray(saved.pts))task={...newTask(),...saved};
-  else{const f=n=>SAMPLE.find(w=>w.name===n);[f('Terlet'),f('Zwolle'),f('Enschede'),f('Terlet')].forEach(w=>task.pts.push({...w}));task.name='Voorbeeld: Terlet driehoek'}
-  drawWps();update();fit();
+  else{const f=n=>SAMPLE.find(w=>w.name===n);[f('Terlet'),f('Zwolle'),f('Enschede'),f('Terlet')].forEach(w=>task.pts.push(toPt(w)));task.name='Voorbeeld: Terlet driehoek'}
+  const at=LS.get('ts.airtxt',null);if(at)loadAirText(at,'',true);else buildAir();
+  if(LS.get('ts.airOn',false)&&(airKey||air.length))setAir(true);
+  update();fit();drawWps();
 }
 window.claude?.hot?.snapshot?.(()=>({task}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
