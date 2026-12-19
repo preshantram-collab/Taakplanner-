@@ -29,4 +29,4 @@ De workflow `.github/workflows/update-data.yml` ververst deze bestanden elke maa
 Alleen bedoeld voor planning, niet voor navigatie. Controleer altijd de actuele AIP en NOTAMs.
 
 ## Automatisch bijwerken
-De app vergelijkt `APP_VERSION` in `index.html` met `version.json`. Verhoog bij elke wijziging beide naar dezelfde waarde; geopende apps laden de nieuwe versie dan vanzelf.
+De app vergelijkt `APP_VERSION` in `index.html` met `version.json`. Versies volgen het schema 1.0.x: verhoog bij elke wijziging het laatste getal in beide bestanden; geopende apps laden de nieuwe versie dan vanzelf.

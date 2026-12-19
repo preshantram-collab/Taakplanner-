@@ -63,6 +63,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
     </svg>
     <h1>Taakplanner</h1>
     <p id="spMsg">Kaart voorbereiden…</p>
+    <p id="spVer" style="font-size:12px;opacity:.6;margin:-8px 0 14px"></p>
     <div class="bar"><i id="spBar"></i></div>
   </div>
 </div>
@@ -151,6 +152,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .chip{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .chip.t{color:var(--mute);font-weight:500;overflow:hidden;text-overflow:ellipsis;display:block}
 .chip.warn{color:var(--bad);font-weight:600;flex:none}
+.ver0{margin-left:auto;flex:none;font:600 11.5px var(--num);color:var(--mute);opacity:.75;padding-left:8px}
 .chip.warn::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--bad)}
 .qa{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:10px}
 .qa button{display:grid;justify-items:center;gap:4px;font-weight:600;font-size:11.5px;white-space:nowrap;color:var(--mute);padding:2px 0;line-height:1.1}
@@ -172,7 +174,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
       <div class="fld"><span class="fl" id="sTimeL">Tijd</span><b id="sTime">0:00</b></div>
       <div class="fld"><span class="fl">FAI</span><b id="sFaiV">–</b></div>
     </div>
-    <div class="sum2"><span id="sFai" hidden></span><span class="chip warn" id="sAir" hidden></span><span class="chip t" id="sInfo">Tik een vliegveld aan</span></div>
+    <div class="sum2"><span id="sFai" hidden></span><span class="chip warn" id="sAir" hidden></span><span class="chip t" id="sInfo">Tik een vliegveld aan</span><span class="ver0" id="sVer"></span></div>
     <div class="qa">
       <button id="qAdd" aria-pressed="true"><span class="qi"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="10"/></svg></span>Snel toevoegen</button>
       <button id="qGen"><span class="qi"><svg viewBox="0 0 24 24"><path d="M4 20 12 4l8 16Z"/><path d="M12 10v4M12 17h.01"/></svg></span>Generator</button>
@@ -600,7 +602,7 @@ const ICON={
 const ico=k=>`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
 
 /* ================= automatisch bijwerken ================= */
-const APP_VERSION='2026.12.20-2';
+const APP_VERSION='1.0.20';
 async function checkUpdate(){
   try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
     if(v&&v!==APP_VERSION&&ov.hidden&&!drag){LS.set('ts.updated',v);location.replace(location.pathname+'?v='+encodeURIComponent(v))}}catch(e){}
@@ -609,6 +611,8 @@ setInterval(checkUpdate,120000);document.addEventListener('visibilitychange',()=
 
 /* ================= cache voor snelle start ================= */
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+
+document.getElementById('sVer').textContent='v'+APP_VERSION;document.getElementById('spVer').textContent='Versie '+APP_VERSION;
 
 /* ================= weergave ================= */
 let mode=LS.get('ts.mode','auto');const mq=matchMedia('(prefers-color-scheme: dark)');
