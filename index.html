@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#2f80ed">
+<meta name="theme-color" content="#0b0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Taakplanner">
 <title>Zweefvlieg taakplanner</title>
@@ -12,12 +12,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--card:light-dark(#ffffff,#171b20);--soft:light-dark(#f1f3f6,#21262d);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5d6670,#9aa4ae);--line:light-dark(#e1e4e8,#2c323a);--acc:#2e1fd6;--acc-ink:light-dark(#2e1fd6,#a39cff);--fai:light-dark(#0f8a2e,#4ade80);--warn:light-dark(#8a6a00,#f5d04a);--bad:light-dark(#c23a1e,#ff8a70);--sh:0 6px 24px rgba(16,20,24,.18);--top:env(safe-area-inset-top);--bot:env(safe-area-inset-bottom)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--card:#10151c;--soft:#19202a;--ink:#eef3f8;--mute:#8b97a6;--line:#263040;--acc:#3d7bff;--grad:linear-gradient(135deg,#3d7bff 0%,#00c2ff 100%);--acc-ink:#8fb0ff;--fai:#39ff88;--warn:#ffd84a;--bad:#ff5c72;--sh:0 8px 28px rgba(0,0,0,.45);--top:env(safe-area-inset-top);--bot:env(safe-area-inset-bottom)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
-body{background:var(--soft);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+body{background:#0b0f14;color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 input,select{font-size:16px}
@@ -68,28 +67,32 @@ input,select{font-size:16px}
 
 <!-- ============ kaart ============ -->
 <style>
-#map{position:fixed;inset:0;background:light-dark(#e7ebe4,#1a1f24)}
+#map{position:fixed;inset:0;background:#0e1116}
 .leaflet-container{font:14px Barlow,sans-serif}
 .leaflet-control-attribution{font-size:11px}
+.leaflet-container .leaflet-control-attribution{background:#0b0f14b3;color:#8b97a6}.leaflet-control-attribution a{color:#8fb0ff}
+.leaflet-control-scale-line{background:#0b0f14b3;color:#dfe6ee;border-color:#8b97a6}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#10151cf2;color:#eef3f8;backdrop-filter:blur(10px)}
+.dk .wlbl{color:#eef3f8;text-shadow:0 0 3px #000,0 0 3px #000,0 0 4px #000}
 .wpi{background:none;border:0;display:grid!important;place-items:center}
 .wpi svg{display:block;filter:drop-shadow(0 1px 1.5px #0007)}
-.tpn{background:rgba(34,0,189,.9);color:#fff;border:2.5px solid #fff;border-radius:50%;display:grid!important;place-items:center;font:700 15px "Barlow Condensed",sans-serif;box-shadow:0 2px 6px #0006}
-.legl{background:#fff;color:#2200bd;border:1.5px solid #2200bd;border-radius:7px;padding:0 6px;font:700 12px Barlow,sans-serif;white-space:nowrap;width:auto!important;height:auto!important}
-.fail{background:#16a300;color:#fff;border-radius:9px;padding:4px 10px;font:700 15px "Barlow Condensed",sans-serif;white-space:nowrap;width:auto!important;height:auto!important;box-shadow:0 2px 8px #0005}
-.fail.hint{background:#fff;color:#14181c;border:2px solid #16a300}
+.tpn{background:linear-gradient(135deg,#3d7bff,#2a3fe0);color:#fff;border:2.5px solid #fff;border-radius:50%;display:grid!important;place-items:center;font:700 15px "Barlow Condensed",sans-serif;box-shadow:0 0 0 5px #3d7bff40,0 3px 10px #000a}
+.legl{background:#0b0f14e0;color:#cfe0ff;border:1px solid #3d7bff;border-radius:8px;padding:1px 7px;font:700 12px Barlow,sans-serif;white-space:nowrap;width:auto!important;height:auto!important;box-shadow:0 2px 6px #0008}
+.fail{background:#0b0f14e6;color:#39ff88;border:1.5px solid #39ff88;border-radius:10px;padding:4px 11px;font:700 16px "Barlow Condensed",sans-serif;white-space:nowrap;width:auto!important;height:auto!important;box-shadow:0 0 18px #39ff8855}
+.fail.hint{color:#ffd84a;border-color:#ffd84a;box-shadow:0 0 14px #ffd84a44}
 .wlbl{color:#14181c;font:600 12px Barlow,sans-serif;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;width:auto!important;height:auto!important;margin-left:14px!important;margin-top:-8px!important}
 .me{width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px #1a73e855}
 .leaflet-popup-content-wrapper{border-radius:14px;box-shadow:var(--sh)}
 .leaflet-popup-content{margin:14px 16px;font:15px/1.4 Barlow,sans-serif;min-width:220px}
-.leaflet-container a.leaflet-popup-close-button{width:36px;height:36px;font-size:24px;line-height:34px;color:#5d6670}
+.leaflet-container a.leaflet-popup-close-button{width:36px;height:36px;font-size:24px;line-height:34px;color:#8b97a6}
 .pop h3{margin:0 28px 4px 0;font:700 20px/1.1 "Barlow Condensed",sans-serif}
-.pop .ty{color:#5d6670;font-size:14px}
+.pop .ty{color:#8b97a6;font-size:14px}
 .pop table{border-collapse:collapse;margin:8px 0;width:100%}
-.pop td{padding:2px 10px 2px 0;vertical-align:top}.pop td:first-child{color:#5d6670;white-space:nowrap}
+.pop td{padding:2px 10px 2px 0;vertical-align:top}.pop td:first-child{color:#8b97a6;white-space:nowrap}
 .pop .acts{display:grid;gap:6px;margin-top:10px}
-.pop button{min-height:44px;border-radius:10px;background:#eef0f4;color:#101418;font-weight:700;font-size:15px;padding:0 12px}
-.pop button.pri{background:#2e1fd6;color:#fff}
-.pop button.ok{background:#16a300;color:#fff}
+.pop button{min-height:46px;border-radius:12px;background:#19202a;color:#eef3f8;font-weight:700;font-size:15px;padding:0 12px}
+.pop button.pri{background:var(--grad);color:#fff;box-shadow:0 4px 14px #3d7bff55}
+.pop button.ok{background:linear-gradient(135deg,#1fd16b,#39ff88);color:#06240f}
 .pop .as{border-left:4px solid;padding:3px 0 3px 9px;margin:5px 0}
 .pop .as b{display:block}
 </style>
@@ -102,7 +105,7 @@ input,select{font-size:16px}
 .glass{background:rgba(11,15,20,.84);color:#fff;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 6px 24px rgba(0,0,0,.28);border-radius:16px}
 .rb{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none}
 .rb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#brand{width:48px;height:48px;border-radius:14px;background:var(--acc);color:#fff;display:grid;place-items:center;flex:none;box-shadow:var(--sh)}
+#brand{width:48px;height:48px;border-radius:14px;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none;box-shadow:var(--sh)}
 #brand svg{width:30px;height:20px}
 #tname{flex:1;height:48px;border:0;padding:0 14px;font-weight:700;font-size:17px;border-radius:14px;color:#fff}
 #tname::placeholder{color:#9aa4ae}
@@ -128,15 +131,19 @@ input,select{font-size:16px}
 
 <!-- ============ schuifpaneel ============ -->
 <style>
-#sheet{position:fixed;z-index:1200;left:0;right:0;bottom:0;height:calc(92dvh - var(--top));background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -6px 28px rgba(0,0,0,.25);display:flex;flex-direction:column;transform:translateY(calc(100% - 214px - var(--bot)));will-change:transform}
+#sheet{position:fixed;z-index:1200;left:0;right:0;bottom:0;height:calc(92dvh - var(--top));background:linear-gradient(180deg,#121924 0%,#0d1117 220px);border-radius:24px 24px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.5),inset 0 1px 0 #ffffff1a;display:flex;flex-direction:column;transform:translateY(calc(100% - 214px - var(--bot)));will-change:transform}
 #sheet.anim{transition:transform .32s cubic-bezier(.2,.8,.2,1)}
 #sh{flex:none;padding:8px 12px 10px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-#sh::before{content:"";display:block;width:46px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 8px}
-.inst{background:radial-gradient(120% 140% at 0% 0%,#1b2433 0%,#0b0f14 60%);color:#fff;border-radius:18px;padding:12px 14px 12px;box-shadow:inset 0 0 0 1px #ffffff14}
-.i1{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
-#sDist{font:700 48px/.95 "Barlow Condensed",sans-serif;white-space:nowrap;letter-spacing:-.01em}
+#sh::before{content:"";display:block;width:46px;height:5px;border-radius:3px;background:#ffffff33;margin:0 auto 8px}
+.inst{position:relative;overflow:hidden;background:radial-gradient(140% 160% at 100% 0%,#1d2b45 0%,#0b0f14 55%);color:#fff;border-radius:20px;padding:12px 12px 12px 16px;box-shadow:inset 0 0 0 1px #ffffff17,0 10px 30px #0006}
+.inst::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 4px);pointer-events:none}
+.i1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.ileft{display:grid;gap:6px}
+.irow2{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+#gauge{width:128px;height:84px;display:block}
+#gauge text{font-family:"Barlow Condensed",sans-serif;font-weight:700;fill:#fff}
+#sDist{font:700 52px/.9 "Barlow Condensed",sans-serif;white-space:nowrap;letter-spacing:-.01em;text-shadow:0 0 22px #3d7bff55}
 #sDist small{font-size:20px;color:#8b97a6;margin-left:3px}
-.i1r{text-align:right;display:grid;gap:4px;justify-items:end}
 #sType{font-size:13px;font-weight:700;color:#c9c4ff;background:#2e1fd655;padding:3px 10px;border-radius:999px;white-space:nowrap}
 #sTime{font:700 26px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
 #sTime small{font:500 13px Barlow,sans-serif;color:#8b97a6;margin-left:4px}
@@ -150,7 +157,7 @@ input,select{font-size:16px}
 .qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
 .qa button{min-height:58px;border-radius:14px;background:var(--soft);display:grid;place-items:center;gap:2px;font-weight:700;font-size:12.5px;padding:6px 2px;color:var(--ink)}
 .qa svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.qa button[aria-pressed=true]{background:var(--acc);color:#fff}
+.qa button[aria-pressed=true]{background:var(--grad);color:#fff;box-shadow:0 6px 18px #3d7bff55}
 .qa button:active{transform:scale(.96)}
 #sb{flex:1;overflow:auto;overscroll-behavior:contain;padding:4px 16px calc(24px + var(--bot))}
 @media(min-width:900px){
@@ -161,7 +168,7 @@ input,select{font-size:16px}
 <section id="sheet" aria-label="Taak">
   <div id="sh">
     <div class="inst">
-      <div class="i1"><div id="sDist">0<small>km</small></div><div class="i1r"><span id="sType">Racing task</span><span id="sTime">0:00</span></div></div>
+      <div class="i1"><div class="ileft"><div id="sDist">0<small>km</small></div><div class="irow2"><span id="sTime">0:00</span><span id="sType">Racing task</span></div></div><svg id="gauge" viewBox="0 0 128 84" role="img" aria-label="FAI-meter"></svg></div>
       <div class="sum2"><span id="sFai" hidden></span><span class="chip warn" id="sAir" hidden></span><span class="chip t" id="sInfo">Tik een vliegveld aan</span></div>
     </div>
     <div class="qa">
@@ -186,12 +193,12 @@ input,select{font-size:16px}
 #res b{display:block;line-height:1.15}#res small{color:var(--mute)}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--soft);border-radius:14px;padding:4px;gap:4px}
 .seg button{min-height:42px;border-radius:10px;font-weight:700;font-size:15px;line-height:1.1;padding:0 4px}
-.seg button[aria-pressed=true]{background:var(--card);color:var(--acc-ink);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.seg button[aria-pressed=true]{background:#2a3444;color:#fff;box-shadow:inset 0 -3px 0 #3d7bff}
 .irow{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px}
 .irow input[type=number]{width:96px;height:44px;border:0;border-radius:10px;background:var(--soft);text-align:center;font-weight:700}
 #plist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .pt{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--soft);border-radius:16px;padding:10px}
-.no{width:36px;height:36px;border-radius:50%;background:#2200bd;color:#fff;display:grid;place-items:center;font:700 17px "Barlow Condensed",sans-serif}
+.no{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3d7bff,#2a3fe0);box-shadow:0 0 0 3px #3d7bff33;color:#fff;display:grid;place-items:center;font:700 17px "Barlow Condensed",sans-serif}
 .pm{cursor:pointer}
 .pm b{display:block;line-height:1.15;overflow-wrap:anywhere;font-size:17px}
 .pm small{color:var(--mute);font-size:14px}
@@ -208,8 +215,8 @@ input,select{font-size:16px}
 .acts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .btn{min-height:48px;border-radius:14px;background:var(--soft);font-weight:700;font-size:15px;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--ink)}
 .btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
-.btn.pri{background:var(--acc);color:#fff}
-.btn.ok{background:#16a300;color:#fff}
+.btn.pri{background:var(--grad);color:#fff;box-shadow:0 6px 18px #3d7bff44}
+.btn.ok{background:linear-gradient(135deg,#1fd16b,#39ff88);color:#06240f}
 .btn:active{transform:scale(.97)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -230,7 +237,7 @@ input,select{font-size:16px}
 .tg{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border-bottom:1px solid var(--line);cursor:pointer}
 .tg input{appearance:none;-webkit-appearance:none;width:52px;height:32px;border-radius:999px;background:var(--line);position:relative;flex:none;transition:background .2s;cursor:pointer;margin:0}
 .tg input::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .2s}
-.tg input:checked{background:var(--acc)}.tg input:checked::after{transform:translateX(20px)}
+.tg input:checked{background:var(--grad)}.tg input:checked::after{transform:translateX(20px)}
 .note{font-size:14px;color:var(--mute);margin:14px 0 0}
 .foot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
 </style>
@@ -301,9 +308,9 @@ input,select{font-size:16px}
 
 <!-- ============ modale panelen ============ -->
 <style>
-#ov{position:fixed;inset:0;z-index:3000;background:rgba(8,10,14,.45);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .2s}
+#ov{position:fixed;inset:0;z-index:3000;background:rgba(4,6,10,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .2s}
 #ov.on{opacity:1}
-#md{background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:88dvh;border-radius:22px 22px 0 0;display:flex;flex-direction:column;transform:translateY(30px);transition:transform .25s cubic-bezier(.2,.8,.2,1);box-shadow:var(--sh)}
+#md{background:#10151c;border-top:1px solid #ffffff14;color:var(--ink);width:100%;max-width:560px;max-height:88dvh;border-radius:22px 22px 0 0;display:flex;flex-direction:column;transform:translateY(30px);transition:transform .25s cubic-bezier(.2,.8,.2,1);box-shadow:var(--sh)}
 #ov.on #md{transform:none}
 @media(min-width:900px){#ov{align-items:center}#md{border-radius:20px}}
 .mh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 12px 8px 20px;flex:none}
@@ -318,13 +325,13 @@ input,select{font-size:16px}
 .ml .ic{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none;color:var(--acc-ink)}
 .ml .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .ml small{display:block;color:var(--mute);font-weight:500;font-size:14px}
-.bases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .bases button{border-radius:14px;padding:8px;background:var(--soft);font-weight:700;font-size:14px;border:2.5px solid transparent;display:grid;gap:6px}
 .bases button[aria-pressed=true]{border-color:var(--acc);color:var(--acc-ink)}
 .bases i{display:block;height:52px;border-radius:9px}
 .comp{display:grid;grid-template-columns:repeat(3,58px);gap:6px;justify-content:center}
 .comp button{height:48px;border-radius:12px;background:var(--soft);font-weight:800}
-.comp button[aria-pressed=true]{background:var(--acc);color:#fff}
+.comp button[aria-pressed=true]{background:var(--grad);color:#fff}
 .rng{display:flex;align-items:center;gap:12px}.rng input{flex:1;accent-color:var(--acc);height:32px}
 .rng b{font:700 30px "Barlow Condensed",sans-serif;min-width:96px;text-align:right}
 .mb select{width:100%;height:48px;border:0;border-radius:12px;background:var(--soft);padding:0 10px;color:var(--ink)}
@@ -333,10 +340,10 @@ input,select{font-size:16px}
 .gres b{font:700 22px "Barlow Condensed",sans-serif}.gres small{color:var(--mute)}
 .seg2{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:12px;padding:4px;gap:4px}
 .seg2 button{min-height:40px;border-radius:9px;font-weight:700}
-.seg2 button[aria-pressed=true]{background:var(--card);color:var(--acc-ink);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.seg2 button[aria-pressed=true]{background:#2a3444;color:#fff;box-shadow:inset 0 -3px 0 #3d7bff}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .tabs button{min-height:40px;border-radius:999px;background:var(--soft);padding:0 14px;font-weight:700;font-size:14px}
-.tabs button[aria-pressed=true]{background:var(--acc);color:#fff}
+.tabs button[aria-pressed=true]{background:var(--grad);color:#fff}
 .mb textarea{width:100%;height:200px;font:13px/1.4 ui-monospace,monospace;border:0;border-radius:12px;padding:10px;background:var(--soft);color:var(--ink)}
 .mb input[type=text]{width:100%;height:48px;border:0;border-radius:12px;background:var(--soft);padding:0 12px;color:var(--ink)}
 .drop{border:2px dashed var(--line);border-radius:16px;padding:16px;text-align:center}
@@ -491,13 +498,14 @@ map.createPane('airPane').style.zIndex=350;
 map.createPane('faiPane').style.zIndex=380;
 map.createPane('secPane').style.zIndex=390;
 const BASES={
+  dark:['https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'© OpenStreetMap © CARTO'}],
   topo:['https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,subdomains:'abc',attribution:'© OpenStreetMap, SRTM | © OpenTopoMap (CC-BY-SA)'}],
   osm:['https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap-bijdragers'}],
   sat:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Tiles © Esri'}]
 };
-const BASEN={topo:['Topo','linear-gradient(135deg,#dfe8c9,#b9cf9a 50%,#e9dcc0)'],osm:['Straten','linear-gradient(135deg,#f2efe9,#fff 40%,#aad3df)'],sat:['Luchtfoto','linear-gradient(135deg,#3d5a2a,#6b7f45 50%,#2d4a5a)']};
-let base,baseK=LS.get('ts.base','topo');
-function setBase(k){if(!BASES[k])k='topo';if(base)map.removeLayer(base);base=L.tileLayer(...BASES[k]).addTo(map);baseK=k;LS.set('ts.base',k)}
+const BASEN={dark:['Nacht','linear-gradient(135deg,#0e1116,#1b2230 55%,#2b3548)'],topo:['Topo','linear-gradient(135deg,#dfe8c9,#b9cf9a 50%,#e9dcc0)'],osm:['Straten','linear-gradient(135deg,#f2efe9,#fff 40%,#aad3df)'],sat:['Luchtfoto','linear-gradient(135deg,#3d5a2a,#6b7f45 50%,#2d4a5a)']};
+let base,baseK=LS.get('ts.base2','dark');
+function setBase(k){if(!BASES[k])k='dark';if(base)map.removeLayer(base);base=L.tileLayer(...BASES[k]).addTo(map);baseK=k;LS.set('ts.base2',k);map.getContainer().classList.toggle('dk',k==='dark'||k==='sat')}
 setBase(baseK);
 
 const airLayer=L.layerGroup(),wpLayer=L.layerGroup().addTo(map),lblLayer=L.layerGroup().addTo(map);
@@ -579,8 +587,10 @@ function drawTask(opt){
       else L.polygon(sectorPoly(p,mid,45,z.t==='bgafixed'?20:10,.5),SEC).addTo(zoneLayer)}
   });
   if(n>=2){
-    L.polyline(P.map(LL),{color:'#2200bd',weight:4,opacity:.9}).addTo(taskLayer).on('click',e=>{L.DomEvent.stopPropagation(e);insertOnLeg(e.latlng)});
-    if($('optL').checked&&opt)L.polyline(opt.pos.map(LL),{color:'#2200bd',weight:2,dashArray:'6 6',opacity:.8,interactive:false}).addTo(taskLayer);
+    L.polyline(P.map(LL),{color:'#3d7bff',weight:14,opacity:.22,interactive:false}).addTo(taskLayer);
+    L.polyline(P.map(LL),{color:'#ffffff',weight:6,opacity:.9,interactive:false}).addTo(taskLayer);
+    L.polyline(P.map(LL),{color:'#2a5bff',weight:3.5,opacity:1}).addTo(taskLayer).on('click',e=>{L.DomEvent.stopPropagation(e);insertOnLeg(e.latlng)});
+    if($('optL').checked&&opt)L.polyline(opt.pos.map(LL),{color:'#00d4ff',weight:2,dashArray:'6 6',opacity:.9,interactive:false}).addTo(taskLayer);
     for(let i=1;i<n;i++){const a=P[i-1],b=P[i],d=dist(a,b);if(d<.2)continue;
       L.marker([(a.lat+b.lat)/2,(a.lon+b.lon)/2],{interactive:false,keyboard:false,icon:L.divIcon({className:'legl',html:km(d)+' km',iconSize:null})}).addTo(taskLayer)}
   }
@@ -725,6 +735,24 @@ async function loadData(){
   air=[...baseAir,...userAir];buildAir();applyLayers();update();
 }
 
+/* ================= FAI-meter ================= */
+function gaugeSVG(v,state,T){
+  /* v = kortste been als fractie van de totale afstand (0..1/3); grens 28% */
+  const cx=64,cy=70,r=52,a0=Math.PI,span=Math.PI,max=1/3;
+  const pt=(f,rr=r)=>{const a=a0+span*Math.min(1,Math.max(0,f));return[cx+rr*Math.cos(a),cy+rr*Math.sin(a)]};
+  const arc=(f0,f1,rr=r)=>{const [x0,y0]=pt(f0,rr),[x1,y1]=pt(f1,rr);return`M${x0.toFixed(1)} ${y0.toFixed(1)}A${rr} ${rr} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`};
+  const th=.28/max,col=state==='ok'?'#39ff88':state==='maybe'?'#ffd84a':'#ff5c72';
+  let ticks='';for(let i=0;i<=10;i++){const f=i/10,[x0,y0]=pt(f,r-12),[x1,y1]=pt(f,r-(i%5?16:19));ticks+=`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="#ffffff55" stroke-width="1.4"/>`}
+  const [tx0,ty0]=pt(th,r-8),[tx1,ty1]=pt(th,r+8);
+  let body=`<path d="${arc(0,1)}" stroke="#ffffff1f" stroke-width="8" fill="none" stroke-linecap="round"/><path d="${arc(th,1)}" stroke="#39ff8833" stroke-width="8" fill="none"/>${ticks}<path d="M${tx0.toFixed(1)} ${ty0.toFixed(1)}L${tx1.toFixed(1)} ${ty1.toFixed(1)}" stroke="#39ff88" stroke-width="2.5"/>`;
+  if(v==null)return body+`<text x="${cx}" y="${cy-8}" text-anchor="middle" font-size="22" fill="#8b97a6">FAI</text><text x="${cx}" y="${cy+9}" text-anchor="middle" font-size="12" style="fill:#8b97a6;font-family:Barlow,sans-serif;font-weight:500">3 punten nodig</text>`;
+  const f=v/max,[nx,ny]=pt(f,r-4);
+  body+=`<path d="${arc(0,Math.max(.001,f))}" stroke="${col}" stroke-width="8" fill="none" stroke-linecap="round" style="filter:drop-shadow(0 0 6px ${col})"/>`;
+  body+=`<path d="M${cx} ${cy}L${nx.toFixed(1)} ${ny.toFixed(1)}" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="4.5" fill="#fff"/>`;
+  body+=`<text x="${cx}" y="${cy-18}" text-anchor="middle" font-size="22" style="fill:${col}">${(v*100).toFixed(1).replace('.',',')}%</text><text x="${cx}" y="${cy+12}" text-anchor="middle" font-size="11.5" style="fill:#aab4bf;font-family:Barlow,sans-serif;font-weight:500">${state==='ok'?'FAI · '+km1(T)+' km':state==='maybe'?'FAI mogelijk':'kortste been'}</text>`;
+  return body;
+}
+
 /* ================= wind, zon, route ================= */
 let wind=LS.get('ts.wind',{d:270,s:0});
 function legTime(a,b,V){const d=dist(a,b);if(d<.01)return{t:0,gs:V};const c=brg(a,b),ang=rad(wind.d+180-c),al=wind.s*Math.cos(ang),cr=wind.s*Math.sin(ang);
@@ -795,8 +823,12 @@ function renderPanel(opt,mx,hint){
   $('asList').innerHTML=ra.map((a,i)=>`<li><button data-as="${i}"><span class="cls" style="background:${acol(a.cls)}">${esc(a.cls)}</span><span><b>${esc(a.name||'Zonder naam')}</b><small>${esc(a.lo)} – ${esc(a.hi)} · been ${a.leg}</small></span></button></li>`).join('');
   routeAirCache=ra;
   const f=findFAI();
+  let gv=null,gs='no',gT=0;
+  if(f){const [A,B,C]=f.v,a=dist(A,B),b=dist(B,C),c=dist(C,A);gv=Math.min(a,b,c)/f.T;gs='ok';gT=f.T}
+  else if(n>=3){const a=dist(P[0],P[1]),b=dist(P[1],P[2]),c=dist(P[2],P[0]),T=a+b+c;if(T>1){gv=Math.min(a,b,c)/T;gs=isFAI(a,b,c)?'maybe':'no';gT=T}}
+  $('gauge').innerHTML=gaugeSVG(gv,gs,gT);
   $('sFai').className='chip '+(f?'ok':hint?(hint.ok?'maybe':'no'):'');
-  $('sFai').hidden=!(f||hint);
+  $('sFai').hidden=true;
   $('sFai').textContent=f?`FAI-driehoek ${km1(f.T)} km`:hint?(hint.ok?`FAI mogelijk ${km1(hint.T)} km`:'Geen FAI-driehoek'):'';
   $('srcNote').textContent=`Punten: ${wpSrc} (${wps.length}) · Luchtruim: ${air.length} gebieden${airKey?' + openAIP':''}`;
 }
