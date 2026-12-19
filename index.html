@@ -116,8 +116,20 @@ input,textarea{-webkit-user-select:text;user-select:text}
 #tname::placeholder{color:#9aa4ae}
 #fabs{position:fixed;z-index:1050;right:10px;top:calc(var(--top) + 64px);display:grid;gap:6px;animation:fadeUp .5s .3s var(--out) both}
 #fabs .rb{background:var(--glass);color:var(--glass-ink);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+html{--sw:392px}
 .dsk{display:none!important}
-@media(min-width:900px){#top{left:410px}.dsk{display:grid!important}}
+#swr{display:none}
+@media(min-width:900px){#sheet{width:var(--sw)!important}
+ #swr{display:block;position:absolute;top:24px;bottom:24px;right:-7px;width:14px;cursor:ew-resize;z-index:5;touch-action:none}
+ #swr::after{content:"";position:absolute;left:5px;top:50%;width:4px;height:44px;margin-top:-22px;border-radius:4px;background:var(--mute);opacity:.35;transition:opacity .2s,height .2s}
+ #swr:hover::after,body.swd #swr::after{opacity:.9;height:64px;margin-top:-32px;background:#3d7bff}
+ body.swd{cursor:ew-resize;user-select:none}
+ body.swd #map{pointer-events:none}}
+@media(min-width:900px){#top{left:calc(var(--sw) + 26px)}.dsk{display:grid!important}
+ #map{left:calc(var(--sw) + 24px)}
+ .glass,#fabs .rb{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--glass-solid,var(--card))!important}
+ .leaflet-popup{z-index:700}
+}
 </style>
 <div id="top">
   <button id="brand" aria-label="Menu" title="Menu"><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M1 9h32M15 9l2-6 2 6M15 9l1 8h2l1-8M12 17h10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -168,7 +180,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
   #sh{cursor:default}#sh::before{display:none}
 }
 </style>
-<section id="sheet" aria-label="Taak">
+<section id="sheet" aria-label="Taak"><div id="swr" title="Sleep om het paneel breder of smaller te maken · dubbelklik = standaard"></div>
   <div id="sh">
     <div class="inst">
       <div class="fld f-dist"><span class="fl">Afstand</span><b id="sDist">0<small>km</small></b></div>
@@ -327,7 +339,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 <style>
 #apan{position:fixed;z-index:1260;left:0;right:0;bottom:0;max-height:58dvh;display:flex;flex-direction:column;background:var(--body2,var(--soft));border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.25);padding:0 0 calc(10px + var(--bot));animation:fadeUp .35s var(--spring) both;overflow:hidden}
 body.aOn #sheet{transform:translateY(105%)!important;transition:transform .3s var(--out)}
-@media(min-width:900px){#apan{left:414px;right:auto;width:440px;bottom:12px;border-radius:20px}body.aOn #sheet{transform:none!important}}
+@media(min-width:900px){#apan{left:calc(var(--sw) + 36px);right:auto;width:440px;bottom:12px;border-radius:20px}body.aOn #sheet{transform:none!important}}
 .ah{display:flex;align-items:center;gap:10px;padding:6px 10px 4px 18px;flex:none}
 .ah::before{content:"";position:absolute;left:50%;top:7px;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:var(--handle)}
 .ah>div{flex:1;min-width:0;padding-top:12px}
@@ -388,7 +400,7 @@ body.aOn #sheet{transform:translateY(105%)!important;transition:transform .3s va
 <!-- ============ doorsnede ============ -->
 <style>
 #prof{position:fixed;z-index:1250;left:0;right:0;bottom:0;background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.22),inset 0 1px 0 var(--hair);padding:0 14px calc(12px + var(--bot));animation:fadeUp .4s var(--spring) both}
-#map{transition:bottom .3s var(--out)}
+@media(max-width:899px){#map{transition:bottom .3s var(--out)}}
 body.pOn #map{bottom:var(--ph,0px)}
 .pgrab{display:block;width:100%;height:22px;touch-action:none;cursor:grab;position:relative}
 .pgrab::before{content:"";position:absolute;left:50%;top:8px;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:var(--handle)}
@@ -413,7 +425,7 @@ body.pOn #fabs{visibility:hidden;pointer-events:none}
 #pCard .cx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 #pCard .btn{min-height:40px;font-size:14px}
 body.pOn #sheet{transform:translateY(105%)!important;transition:transform .35s var(--out)}
-@media(min-width:900px){#prof{left:414px;right:12px;bottom:12px;border-radius:20px}body.pOn #sheet{transform:none!important}body.pOn #map{bottom:calc(var(--ph,0px) + 12px)}}
+@media(min-width:900px){#prof{left:calc(var(--sw) + 36px);right:12px;bottom:12px;border-radius:20px}body.pOn #sheet{transform:none!important}body.pOn #map{bottom:calc(var(--ph,0px) + 12px)}}
 .ph{display:flex;align-items:center;gap:8px}
 .ph .pt1{flex:1;min-width:0}
 .ph b{display:block;font-size:17px;font-weight:600;color:var(--strong)}
@@ -425,7 +437,9 @@ body.pOn #sheet{transform:translateY(105%)!important;transition:transform .35s v
 #pOv{display:block;width:100%;height:34px;margin-top:8px;border-radius:10px;background:var(--soft);touch-action:none;cursor:pointer}
 .pz{display:flex;background:var(--soft);border-radius:999px;flex:none}
 .pz button{width:38px;height:40px;display:grid;place-items:center;color:var(--ink);font:700 20px var(--num)}
-.pz span{align-self:center;font:700 13px var(--num);color:var(--mute);min-width:38px;text-align:center}
+.pzy span::before{content:"↕ ";color:var(--mute)}
+@media(max-width:520px){.ph .pt1 b{display:none}.pz button{width:32px}.pz span{min-width:34px;font-size:12px}}
+.pz span{cursor:pointer;align-self:center;font:700 13px var(--num);color:var(--mute);min-width:38px;text-align:center}
 #pSvg{position:absolute;inset:0;width:100%;height:100%}
 #pSvg text{font-family:Barlow,sans-serif}
 #pR{width:100%;margin:8px 0 2px;accent-color:#3d7bff;height:28px}
@@ -440,7 +454,8 @@ body.pOn #sheet{transform:translateY(105%)!important;transition:transform .35s v
 <section id="prof" hidden aria-label="Doorsnede">
   <button class="pgrab" id="pGrab" aria-label="Doorsnede groter of kleiner"></button>
   <div class="ph"><div class="pt1"><b>Doorsnede</b></div>
-    <div class="pz"><button id="pZo" aria-label="Uitzoomen">−</button><span id="pZv">20 km</span><button id="pZi" aria-label="Inzoomen">+</button></div>
+    <div class="pz" title="Afstand (muiswiel)"><button id="pZo" aria-label="Afstand uitzoomen">−</button><span id="pZv">20 km</span><button id="pZi" aria-label="Afstand inzoomen">+</button></div>
+    <div class="pz pzy" title="Hoogte (Shift + muiswiel)"><button id="pYo" aria-label="Hoogte uitzoomen">−</button><span id="pYv">↕</span><button id="pYi" aria-label="Hoogte inzoomen">+</button></div>
     <button class="pbtn" id="pPlay" aria-label="Afspelen"><svg viewBox="0 0 24 24"><path d="M7 5v14l12-7Z" fill="currentColor"/></svg></button>
     <button class="pexp" id="pExp" aria-label="Doorsnede groter of kleiner"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
     <button class="pbtn" id="pX" aria-label="Doorsnede sluiten"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -684,7 +699,7 @@ const ICON={
 const ico=k=>`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
 
 /* ================= automatisch bijwerken ================= */
-const APP_VERSION='1.0.25';
+const APP_VERSION='1.0.26';
 async function checkUpdate(){
   try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
     if(v&&v!==APP_VERSION&&ov.hidden&&!drag){LS.set('ts.updated',v);location.replace(location.pathname+'?v='+encodeURIComponent(v))}}catch(e){}
@@ -816,9 +831,10 @@ const sideOf=(P,Q,V)=>(((brg(P,V)-brg(P,Q))+540)%360-180)>=0?1:-1;
 const FAICOL=['#22ff00','#ff4600','#0064ff'];
 
 /* ================= kaart ================= */
-const map=L.map('map',{zoomControl:false,attributionControl:true,tapTolerance:18,tapHold:true}).setView([52.15,5.6],8);
+const map=L.map('map',{renderer:L.svg({padding:.6}),zoomControl:false,attributionControl:true,tapTolerance:18,tapHold:true}).setView([52.15,5.6],8);
 L.control.scale({imperial:false,position:'bottomright'}).addTo(map);
-const cv=L.canvas({padding:.2,tolerance:6});
+const cv=L.canvas({padding:.45,tolerance:6});
+try{new ResizeObserver(()=>{clearTimeout(window.__rz);window.__rz=setTimeout(()=>map.invalidateSize({pan:false}),60)}).observe($('map'))}catch(e){}
 map.createPane('airPane').style.zIndex=350;
 map.createPane('faiPane').style.zIndex=380;
 map.createPane('secPane').style.zIndex=390;
@@ -830,8 +846,8 @@ const BASES={
   sat:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Tiles © Esri'}]
 };
 const BASEN={light:['Wit','linear-gradient(135deg,#ffffff,#eef0f2 60%,#dfe6ec)'],dark:['Nacht','linear-gradient(135deg,#0e1116,#1b2230 55%,#2b3548)'],topo:['Topo','linear-gradient(135deg,#dfe8c9,#b9cf9a 50%,#e9dcc0)'],osm:['Straten','linear-gradient(135deg,#f2efe9,#fff 40%,#aad3df)'],sat:['Luchtfoto','linear-gradient(135deg,#3d5a2a,#6b7f45 50%,#2d4a5a)']};
-let base,baseK=LS.get('ts.base4','light');
-function setBase(k){if(!BASES[k])k='light';if(base)map.removeLayer(base);base=L.tileLayer(BASES[k][0],{...BASES[k][1],keepBuffer:4,updateWhenZooming:false,updateWhenIdle:false}).addTo(map);baseK=k;LS.set('ts.base4',k);map.getContainer().classList.toggle('dk',k==='dark'||k==='sat')}
+let base,baseK=LS.get('ts.base5','osm');
+function setBase(k){if(!BASES[k])k='osm';if(base)map.removeLayer(base);base=L.tileLayer(BASES[k][0],{...BASES[k][1],keepBuffer:6,updateWhenZooming:false,updateWhenIdle:false}).addTo(map);baseK=k;LS.set('ts.base5',k);map.getContainer().classList.toggle('dk',k==='dark'||k==='sat')}
 setBase(baseK);
 
 const airLayer=L.layerGroup(),wpLayer=L.layerGroup().addTo(map),lblLayer=L.layerGroup().addTo(map);
@@ -861,6 +877,7 @@ function wpPopup(w){
   return `<div class="pop"><h3>${esc(w.name)}</h3><div class="ty">${esc(STYLE[w.style]||'Punt')}</div><table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</table><div class="acts">${acts}</div></div>`;
 }
 const POPO={maxWidth:300,autoPanPaddingTopLeft:[10,80],autoPanPaddingBottomRight:[10,160]};
+if(!matchMedia('(max-width:899px)').matches){POPO.autoPanPaddingTopLeft=[20,80];POPO.autoPanPaddingBottomRight=[80,30]}
 let quick=LS.get('ts.quick',true);
 function wpInfo(w){wpDetail(w)}
 function wpTap(w){
@@ -892,6 +909,14 @@ function drawWpsNow(){
   syncSet(wpLayer,shownI,I,mkI,w=>{const m=L.marker([w.lat,w.lon],{icon:wpIcon(w),riseOnHover:true,zIndexOffset:isAF(w.style)?200:0});bindWp(m,w);return m});
   syncSet(lblLayer,shownL,Lb,mkL,w=>L.marker([w.lat,w.lon],{interactive:false,keyboard:false,icon:L.divIcon({className:'wlbl',html:esc(w.name),iconSize:null})}));
 }
+/* zijpaneel breder/smaller slepen */
+{const setSW=w=>{w=Math.max(320,Math.min(Math.min(720,innerWidth*.5),w));document.documentElement.style.setProperty('--sw',w+'px');return w};
+ setSW(LS.get('ts.sw',392));let sd=null;const h=$('swr');
+ h.addEventListener('pointerdown',e=>{sd={x:e.clientX,w:$('sheet').offsetWidth};h.setPointerCapture(e.pointerId);document.body.classList.add('swd');e.preventDefault()});
+ h.addEventListener('pointermove',e=>{if(!sd)return;setSW(sd.w+e.clientX-sd.x)});
+ const end=()=>{if(!sd)return;sd=null;document.body.classList.remove('swd');LS.set('ts.sw',$('sheet').offsetWidth);map.invalidateSize({pan:false});if(prof)setTimeout(()=>setCursor(+$('pR').value),80)};
+ h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);
+ h.addEventListener('dblclick',()=>{setSW(392);LS.set('ts.sw',392);map.invalidateSize({pan:false})})}
 let wpRaf=0;function drawWps(){cancelAnimationFrame(wpRaf);wpRaf=requestAnimationFrame(drawWpsNow)}
 map.on('moveend',drawWps);
 
@@ -1056,7 +1081,7 @@ function airDetail(a,back){
     <div class="dshape">${shapeSVG(a).replace('<svg ','<svg preserveAspectRatio="xMidYMid meet" ')}</div>
     <p class="dd m">Bron: OpenAir-gegevens. Controleer altijd de actuele AIP en NOTAMs.</p></div>`;
   aHighlight(a);
-  const show=()=>{const h=$('apan').offsetHeight||300;map.flyToBounds([[a.bb[0],a.bb[1]],[a.bb[2],a.bb[3]]],{paddingTopLeft:[30,90],paddingBottomRight:[30,h+20],maxZoom:12,duration:.5})};
+  const show=()=>{const h=$('apan').offsetHeight||300,o=mobile()?{paddingTopLeft:[30,90],paddingBottomRight:[30,h+20]}:{paddingTopLeft:[470,80],paddingBottomRight:[80,40]};map.flyToBounds([[a.bb[0],a.bb[1]],[a.bb[2],a.bb[3]]],{...o,maxZoom:12,duration:.5})};
   setActs([['map','Toon op kaart','pri big',show]]);
   aBackFn=back||null;$('aBack').hidden=!back;openA();show();
 }
@@ -1425,7 +1450,9 @@ function altM(str,ter){
   return v;
 }
 let prof=null,glM=null,playing=0,hlLayer=L.layerGroup().addTo(map),hlKey='';
-const WINS=[5,10,20,40,80];let winI=LS.get('ts.pwin',2);
+let pW=LS.get('ts.pw',20),pY=LS.get('ts.py',3500);
+const fmtW=w=>w<10?w.toFixed(1).replace('.',',')+' km':Math.round(w)+' km';
+const pWmax=()=>Math.max(20,prof?Math.ceil(prof.tot*1.05):300);
 function routeSamples(){
   const P=task.pts,legs=[];let tot=0;
   for(let i=1;i<P.length;i++){const d=dist(P[i-1],P[i]);legs.push({a:P[i-1],b:P[i],d,c:brg(P[i-1],P[i]),s:tot});tot+=d}
@@ -1450,7 +1477,7 @@ async function openProf(){
   const keep=prof?+$('pR').value:0;
   document.body.classList.add('pOn');$('prof').hidden=false;$('prof').classList.toggle('mini',pMini);map.closePopup();syncPH();
   prof=routeSamples();prof.smp.forEach(p=>{p.air=airAt(p)});
-  $('pR').max=prof.tot.toFixed(1);const d=Math.min(keep,prof.tot);$('pR').value=d;$('pZv').textContent=WINS[winI]+' km';
+  $('pR').max=prof.tot.toFixed(1);const d=Math.min(keep,prof.tot);$('pR').value=d;$('pZv').textContent=fmtW(pW);
   if(!glM||!keep)map.setView([prof.smp[0].lat,prof.smp[0].lon],Math.max(map.getZoom(),10),{animate:false});
   setCursor(d);
   try{const t=await terrain(prof.tsm);if(!prof)return;prof.ter=t;prof.terOk=true}catch(e){if(prof)prof.terOk=false}
@@ -1460,12 +1487,12 @@ function closeProf(){stopPlay();hideCard();document.body.classList.remove('pOn')
 const fmtAlt=s=>String(s||'').toUpperCase().replace(/\s+/g,' ').replace(/^(SFC|SURFACE)$/,'GND').replace(/(\d+)\s*FT\s*MSL/,'$1 ft').replace(/(\d+)\s*FT\s*(AGL|GND|SFC)/,'$1 ft AGL').replace(/^FL\s*0*(\d+)/,'FL$1');
 function drawProf(d,here){
   const svg=$('pSvg'),W=svg.clientWidth||340,H=svg.clientHeight||260,pl=38,pr=40,pt=10,pb=20;
-  const win=WINS[winI],d0=d-win/2,d1=d+win/2,S=prof.smp;
-  const yMax=3500,X=x=>pl+(W-pl-pr)*(x-d0)/win,Y=a=>pt+(H-pt-pb)*(1-Math.max(0,Math.min(a,yMax))/yMax);
+  const win=pW,d0=d-win/2,d1=d+win/2,S=prof.smp;
+  const yMax=pY,X=x=>pl+(W-pl-pr)*(x-d0)/win,Y=a=>pt+(H-pt-pb)*(1-Math.max(0,Math.min(a,yMax))/yMax);
   const yTop=Y(yMax),yBot=Y(0);
   let g=`<defs><clipPath id="pClip"><rect x="${pl}" y="${pt}" width="${W-pl-pr}" height="${H-pt-pb}"/></clipPath></defs>`;
-  for(let a=500;a<yMax;a+=500){const y=Y(a);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${pl-5}" y="${y+4}" text-anchor="end" font-size="10.5" fill="var(--mute)">${a}</text>`}
-  for(const fl of[20,40,60,80,100]){const y=Y(fl*100*FT);g+=`<text x="${W-pr+5}" y="${y+4}" font-size="10.5" fill="var(--mute)">FL${fl}</text><line x1="${W-pr}" x2="${W-pr+3}" y1="${y}" y2="${y}" stroke="var(--mute)"/>`}
+  const ys=yMax<=1200?200:yMax<=2500?250:yMax<=4500?500:1000;for(let a=ys;a<yMax;a+=ys){const y=Y(a);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${pl-5}" y="${y+4}" text-anchor="end" font-size="10.5" fill="var(--mute)">${a}</text>`}
+  for(const fl of(yMax<=1500?[10,20,30,40]:yMax<=4000?[20,40,60,80,100]:[50,100,150,200,250]).filter(f=>f*100*FT<yMax*.97)){const y=Y(fl*100*FT);g+=`<text x="${W-pr+5}" y="${y+4}" font-size="10.5" fill="var(--mute)">FL${fl}</text><line x1="${W-pr}" x2="${W-pr+3}" y1="${y}" y2="${y}" stroke="var(--mute)"/>`}
   g+=`<text x="${pl-5}" y="${pt+9}" text-anchor="end" font-size="10" fill="var(--mute)">m</text>`;
   /* luchtruim in venster */
   const i0=Math.max(0,Math.floor((d0-prof.step)/prof.step)),i1=Math.min(S.length-1,Math.ceil((d1+prof.step)/prof.step));
@@ -1527,18 +1554,32 @@ function setCursor(d){
 }
 function stopPlay(){if(playing){cancelAnimationFrame(playing);playing=0}$('pPlay').classList.remove('on');$('pPlay').innerHTML='<svg viewBox="0 0 24 24"><path d="M7 5v14l12-7Z" fill="currentColor"/></svg>'}
 $('pPlay').onclick=()=>{if(!prof)return;if(playing)return stopPlay();
-  let d=+$('pR').value;if(d>=prof.tot-.1)d=0;const v=Math.max(2,WINS[winI]/4);let t0=performance.now();
+  let d=+$('pR').value;if(d>=prof.tot-.1)d=0;const v=Math.max(2,pW/4);let t0=performance.now();
   $('pPlay').classList.add('on');$('pPlay').innerHTML='<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>';
   const step=t=>{d+=v*(t-t0)/1000;t0=t;if(d>=prof.tot){d=prof.tot;$('pR').value=d;setCursor(d);return stopPlay()}$('pR').value=d;setCursor(d);playing=requestAnimationFrame(step)};playing=requestAnimationFrame(step)};
 $('pR').addEventListener('input',e=>{stopPlay();setCursor(+e.target.value)});
 $('pX').onclick=closeProf;
 $('qProf').onclick=openProf;
-const setZoom=i=>{winI=Math.max(0,Math.min(WINS.length-1,i));LS.set('ts.pwin',winI);$('pZv').textContent=WINS[winI]+' km';if(prof)setCursor(+$('pR').value)};
-$('pZi').onclick=()=>setZoom(winI-1);$('pZo').onclick=()=>setZoom(winI+1);
+let zr=0;const pRedraw=()=>{cancelAnimationFrame(zr);zr=requestAnimationFrame(()=>{if(prof)setCursor(+$('pR').value)})};
+const setW=w=>{pW=Math.max(1,Math.min(pWmax(),w));LS.set('ts.pw',+pW.toFixed(2));$('pZv').textContent=fmtW(pW);pRedraw()};
+const setY=y=>{pY=Math.max(600,Math.min(9000,y));LS.set('ts.py',Math.round(pY));$('pYv').textContent=(pY>=1000?(pY/1000).toFixed(pY%1000?1:0).replace('.',','):'0,'+Math.round(pY/100))+' km';pRedraw()};
+$('pZi').onclick=()=>setW(pW/2);$('pZo').onclick=()=>setW(pW*2);
+$('pYi').onclick=()=>setY(pY/1.5);$('pYo').onclick=()=>setY(pY*1.5);
+$('pZv').onclick=()=>setW(pW>=pWmax()-1?20:pWmax());
+setY(pY);
+/* muiswiel: horizontaal zoomen, met Shift of Alt verticaal; trackpad-knijpen werkt ook */
+$('pChart').addEventListener('wheel',e=>{if(!prof)return;e.preventDefault();const f=Math.exp((e.deltaY||e.deltaX)*(e.ctrlKey?.012:.0025));if(e.shiftKey||e.altKey)setY(pY*f);else setW(pW*f)},{passive:false});
+/* twee vingers: knijpen in de breedte = afstand, in de hoogte = hoogte */
+const ptrs=new Map();let pinch=null;
+$('pChart').addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch={dx:Math.max(20,Math.abs(a.x-b.x)),dy:Math.max(20,Math.abs(a.y-b.y)),w:pW,y:pY};pdrag=null}},true);
+$('pChart').addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pinch&&ptrs.size===2){const[a,b]=[...ptrs.values()],dx=Math.max(20,Math.abs(a.x-b.x)),dy=Math.max(20,Math.abs(a.y-b.y));if(Math.abs(dx-pinch.dx)>8)setW(pinch.w*pinch.dx/dx);if(Math.abs(dy-pinch.dy)>8)setY(pinch.y*pinch.dy/dy);e.stopImmediatePropagation()}},true);
+const pEnd=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2&&pinch){pinch=null;pdrag=null}};
+$('pChart').addEventListener('pointerup',pEnd,true);$('pChart').addEventListener('pointercancel',pEnd,true);
+$('pChart').style.touchAction='none';
 /* slepen in de grafiek verschuift de route, tikken op het overzicht springt */
 let pdrag=null;
 $('pChart').addEventListener('pointerdown',e=>{if(!prof)return;stopPlay();pdrag={x:e.clientX,y:e.clientY,d:+$('pR').value,ai:e.target.closest('[data-ai]')?.dataset.ai,moved:false};try{$('pChart').setPointerCapture(e.pointerId)}catch(_){}});
-$('pChart').addEventListener('pointermove',e=>{if(!pdrag)return;if(Math.abs(e.clientX-pdrag.x)+Math.abs(e.clientY-pdrag.y)>6)pdrag.moved=true;if(!pdrag.moved)return;const w=$('pChart').clientWidth-78,dd=Math.max(0,Math.min(prof.tot,pdrag.d-(e.clientX-pdrag.x)/w*WINS[winI]));$('pR').value=dd;setCursor(dd)});
+$('pChart').addEventListener('pointermove',e=>{if(!pdrag)return;if(Math.abs(e.clientX-pdrag.x)+Math.abs(e.clientY-pdrag.y)>6)pdrag.moved=true;if(!pdrag.moved)return;const w=$('pChart').clientWidth-78,dd=Math.max(0,Math.min(prof.tot,pdrag.d-(e.clientX-pdrag.x)/w*pW));$('pR').value=dd;setCursor(dd)});
 $('pChart').addEventListener('pointerup',()=>{if(pdrag&&!pdrag.moved){if(pdrag.ai!=null)airCard(prof.vis[+pdrag.ai]);else hideCard()}pdrag=null});$('pChart').addEventListener('pointercancel',()=>pdrag=null);
 const ovJump=e=>{if(!prof)return;const r=$('pOv').getBoundingClientRect(),f=Math.max(0,Math.min(1,(e.clientX-r.left-6)/(r.width-12)));stopPlay();$('pR').value=(f*prof.tot).toFixed(1);setCursor(f*prof.tot)};
 let ovd=false;$('pOv').addEventListener('pointerdown',e=>{ovd=true;try{$('pOv').setPointerCapture(e.pointerId)}catch(_){}ovJump(e)});$('pOv').addEventListener('pointermove',e=>{if(ovd)ovJump(e)});$('pOv').addEventListener('pointerup',()=>ovd=false);
@@ -1808,7 +1849,7 @@ document.addEventListener('dragover',e=>e.preventDefault());
 document.addEventListener('drop',async e=>{if(!ov.hidden)return;e.preventDefault();const f=e.dataTransfer?.files?.[0];if(!f)return;if(/\.cup$/i.test(f.name))readCUP(f);else{loadAirText(await fileText(f),f.name);update()}});
 
 function fit(anim){if(!task.pts.length)return;const b=L.latLngBounds(task.pts.map(LL));
-  const o=mobile()?{paddingTopLeft:[30,90],paddingBottomRight:[70,170]}:{paddingTopLeft:[430,80],paddingBottomRight:[80,40]};
+  const o=mobile()?{paddingTopLeft:[30,90],paddingBottomRight:[70,170]}:{paddingTopLeft:[40,80],paddingBottomRight:[80,40]};
   if(anim)map.flyToBounds(b,{...o,duration:.6,maxZoom:11});else map.fitBounds(b,{...o,maxZoom:11})}
 
 /* ================= start ================= */
