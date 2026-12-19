@@ -1,7 +1,7 @@
 name: Data bijwerken
 
-# Haalt wekelijks de nieuwste keerpunten (NL/DE) en luchtruim (NL/DE) op
-# uit de XCSoar data-repository en zet ze in de map data/.
+# Spiegelt wekelijks alle luchtruim- en keerpuntbestanden uit de
+# XCSoar data-repository naar data/x/ en maakt data/catalog.json.
 on:
   workflow_dispatch:
   schedule:
@@ -9,6 +9,7 @@ on:
   push:
     paths:
       - '.github/workflows/update-data.yml'
+      - '.github/scripts/build_data.py'
 
 permissions:
   contents: write
@@ -20,17 +21,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Data downloaden
-        run: |
-          set -u
-          base=https://raw.githubusercontent.com/XCSoar/xcsoar-data-content/master/data
-          get() { curl -fsSL --retry 3 "$1" -o "$2.tmp" && [ -s "$2.tmp" ] && mv "$2.tmp" "$2" || { echo "Mislukt: $1"; rm -f "$2.tmp"; }; }
-          get "$base/content/waypoint/country/NL-WPT-National-XCSoar.cup" data/nl.cup
-          get "$base/content/waypoint/country/DE-WPT-National-XCSoar.cup" data/de.cup
-          get "$base/content/airspace/country/DE-ASP-National-DFS.txt" data/de_air.txt
-          nl=$(curl -fsSL "$base/remote/airspace/country/NL-ASP-National-SoaringWeb.txt.json" | jq -r .uri)
-          [ -n "$nl" ] && get "$nl" data/nl_air.txt
-          ls -la data
+      - name: Data ophalen
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/build_data.py
 
       - name: Opslaan
         run: |
@@ -39,6 +33,7 @@ jobs:
           git add data
           if git diff --cached --quiet; then echo "Geen wijzigingen"; exit 0; fi
           git commit -m "Data bijgewerkt"
+          git pull --rebase origin main
           git push
           curl -fsS -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/pages/builds" || true

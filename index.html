@@ -337,6 +337,15 @@ body.pOn #fabs{visibility:hidden;pointer-events:none}
 #fabs{transition:opacity .25s}
 #prof:not(.mini) #pChart{height:min(260px,32dvh)}
 #pAs{max-height:92px;overflow:auto}
+#pAs span{cursor:pointer}
+#pCard{position:relative;margin-top:8px;background:var(--soft);border-radius:14px;padding:12px 12px 10px 14px;animation:popIn .3s var(--spring) both;border-left:5px solid}
+#pCard h4{margin:0 34px 2px 0;font:700 17px Barlow,sans-serif;color:var(--strong);line-height:1.2}
+#pCard .k{display:inline-block;color:#fff;font:700 12px var(--num);padding:1px 7px;border-radius:5px;margin-right:6px;vertical-align:1px}
+#pCard .lim{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:8px 0;font-size:14px}
+#pCard .lim span{color:var(--mute)}#pCard .lim b{color:var(--strong);font-weight:600}
+#pCard .cx{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--ink)}
+#pCard .cx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+#pCard .btn{min-height:40px;font-size:14px}
 body.pOn #sheet{transform:translateY(105%)!important;transition:transform .35s var(--out)}
 @media(min-width:900px){#prof{left:414px;right:12px;bottom:12px;border-radius:20px}body.pOn #sheet{transform:none!important}body.pOn #map{bottom:calc(var(--ph,0px) + 12px)}}
 .ph{display:flex;align-items:center;gap:8px}
@@ -491,6 +500,9 @@ body.pOn #sheet{transform:translateY(105%)!important;transition:transform .35s v
 #md .chev{width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none;opacity:.7}
 #md .grp .tg{padding:0 12px 0 14px;border-bottom:0;min-height:52px;font-weight:500}
 #md .bases button{font-size:12.5px;padding:5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#md .dt span b{display:block;font-weight:600}
+#md .dt span small{display:block;color:var(--mute);font-size:12.5px;line-height:1.25;margin:2px 0 4px}
+#md .grp .tg.dt{padding-top:6px;padding-bottom:6px}
 #md .ver{text-align:center;color:var(--mute);font-size:12.5px;margin:16px 0 0}
 #ov.on #md .grp,#ov.on #md .gt,#ov.on #md .seg3{animation:fadeUp .35s var(--out) both}
 
@@ -525,7 +537,7 @@ const ICON={
 const ico=k=>`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
 
 /* ================= automatisch bijwerken ================= */
-const APP_VERSION='2026.12.19-15';
+const APP_VERSION='2026.12.19-16';
 async function checkUpdate(){
   try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
     if(v&&v!==APP_VERSION&&ov.hidden&&!drag){LS.set('ts.updated',v);location.replace(location.pathname+'?v='+encodeURIComponent(v))}}catch(e){}
@@ -860,9 +872,14 @@ function applyLayers(){
 }
 
 /* ================= data (XCSoar data-repository) ================= */
-let sets=LS.get('ts.sets',{wNL:true,wDE:true,aNL:true,aDE:true});
-const DATA={wNL:'data/nl.cup',wDE:'data/de.cup',aNL:'data/nl_air.txt',aDE:'data/de_air.txt'};
-const SETN={wNL:'Vliegvelden en keerpunten Nederland',wDE:'Vliegvelden en keerpunten Duitsland',aNL:'Luchtruim Nederland',aDE:'Luchtruim Duitsland'};
+const DEF_SEL=['NL-WPT-National-XCSoar.cup','DE-WPT-National-XCSoar.cup','NL-ASP-National-SoaringWeb.txt','DE-ASP-National-DAEC.txt'];
+let sel=LS.get('ts.sel',null)||DEF_SEL.slice(),catalog=null;
+const LEGACY={'NL-WPT-National-XCSoar.cup':'data/nl.cup','DE-WPT-National-XCSoar.cup':'data/de.cup','NL-ASP-National-SoaringWeb.txt':'data/nl_air.txt','DE-ASP-National-DFS.txt':'data/de_air.txt','DE-ASP-National-DAEC.txt':'data/de_air.txt'};
+const CC={NL:'Nederland',DE:'Duitsland',BE:'België',LU:'Luxemburg',FR:'Frankrijk',CH:'Zwitserland',AT:'Oostenrijk',CZ:'Tsjechië',PL:'Polen',DK:'Denemarken',GB:'Verenigd Koninkrijk',UK:'Verenigd Koninkrijk',IE:'Ierland',IT:'Italië',ES:'Spanje',PT:'Portugal',SE:'Zweden',NO:'Noorwegen',FI:'Finland',SK:'Slowakije',SI:'Slovenië',HR:'Kroatië',HU:'Hongarije',RO:'Roemenië',GR:'Griekenland',LT:'Litouwen',LV:'Letland',EE:'Estland',UA:'Oekraïne',US:'Verenigde Staten',AU:'Australië',NZ:'Nieuw-Zeeland',ZA:'Zuid-Afrika',BR:'Brazilië',AR:'Argentinië',JP:'Japan',CN:'China',IL:'Israël',CA:'Canada',NA:'Namibië'};
+const ccName=c=>CC[c]||c;
+const niceId=id=>id.replace(/\.(txt|cup)$/i,'').split('-').slice(2).join(' ').replace(/National/,'Nationaal').replace(/XCSoar/,'').replace(/\s+/g,' ').trim()||id;
+async function loadCatalog(){if(catalog)return catalog;try{const r=await fetch('data/catalog.json',{cache:'no-cache'});if(r.ok)catalog=await r.json()}catch(e){}return catalog}
+function fileFor(id){const c=catalog&&catalog.find(x=>x.id===id);return c?{file:c.file,label:ccName(c.cc)+' · '+niceId(id),kind:c.kind}:LEGACY[id]?{file:LEGACY[id],label:id,kind:/-ASP-/.test(id)?'air':'wpt'}:null}
 const decode=buf=>{try{return new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){return new TextDecoder('windows-1252').decode(buf)}};
 async function getText(u,label,p0,p1){
   try{const r=await fetch(u);if(!r.ok)return null;
@@ -874,14 +891,17 @@ async function getText(u,label,p0,p1){
   }catch(e){return null}
 }
 async function loadData(){
+  await loadCatalog();
+  const files=sel.map(id=>({id,...fileFor(id)})).filter(f=>f.file);
+  const wf=files.filter(f=>f.kind==='wpt'),af=files.filter(f=>f.kind==='air');
   const own=LS.get('ts.wps',null);
   if(own){wps=own;wpSrc=LS.get('ts.wpsrc','eigen bestand');sp('Eigen keerpunten geladen',50)}
-  else{const parts=[],names=[];let p=10;
-    for(const k of['wNL','wDE']){if(sets[k]){const t=await getText(DATA[k],SETN[k],p,p+25);if(t){parts.push(...parseCUP(t));names.push(k.slice(1))}}p+=25}
-    if(parts.length){const seen=new Set();wps=parts.filter(w=>{const key=w.name+'|'+w.lat.toFixed(3)+w.lon.toFixed(3);if(seen.has(key))return false;seen.add(key);return true});wps.forEach((w,i)=>w.id='w'+i);wpSrc='NL/DE · '+names.join(' + ')}
+  else{const parts=[],names=[];let p=10;const stp=45/Math.max(1,wf.length);
+    for(const f of wf){const t=await getText(f.file,f.label,p,p+stp);if(t){parts.push(...parseCUP(t));names.push(f.id.split('-')[0])}p+=stp}
+    if(parts.length){const seen=new Set();wps=parts.filter(w=>{const key=w.name+'|'+w.lat.toFixed(3)+w.lon.toFixed(3);if(seen.has(key))return false;seen.add(key);return true});wps.forEach((w,i)=>w.id='w'+i);wpSrc=[...new Set(names)].join(' + ')}
     else{wps=SAMPLE;wpSrc=SAMPLE_SRC}}
-  baseAir=[];let p=60;
-  for(const k of['aNL','aDE']){if(sets[k]){const t=await getText(DATA[k],SETN[k],p,p+18);if(t)baseAir.push(...parseOpenAir(t))}p+=18}
+  baseAir=[];let p=58;const sta=36/Math.max(1,af.length),usedFiles=new Set();
+  for(const f of af){if(usedFiles.has(f.file))continue;usedFiles.add(f.file);const t=await getText(f.file,f.label,p,p+sta);if(t)baseAir.push(...parseOpenAir(t));p+=sta}
   air=[...baseAir,...userAir];buildAir();applyLayers();update();
 }
 
@@ -1092,7 +1112,7 @@ async function openProf(){
   try{const t=await terrain(prof.tsm);if(!prof)return;prof.ter=t;prof.terOk=true}catch(e){if(prof)prof.terOk=false}
   if(prof)setCursor(+$('pR').value);
 }
-function closeProf(){stopPlay();document.body.classList.remove('pOn');$('prof').hidden=true;document.documentElement.style.setProperty('--ph','0px');setTimeout(()=>map.invalidateSize(),320);prof=null;hlLayer.clearLayers();hlKey='';if(glM){map.removeLayer(glM);glM=null}setSheet(0,false)}
+function closeProf(){stopPlay();hideCard();document.body.classList.remove('pOn');$('prof').hidden=true;document.documentElement.style.setProperty('--ph','0px');setTimeout(()=>map.invalidateSize(),320);prof=null;hlLayer.clearLayers();hlKey='';if(glM){map.removeLayer(glM);glM=null}setSheet(0,false)}
 const fmtAlt=s=>String(s||'').toUpperCase().replace(/\s+/g,' ').replace(/^(SFC|SURFACE)$/,'GND').replace(/(\d+)\s*FT\s*MSL/,'$1 ft').replace(/(\d+)\s*FT\s*(AGL|GND|SFC)/,'$1 ft AGL').replace(/^FL\s*0*(\d+)/,'FL$1');
 function drawProf(d,here){
   const svg=$('pSvg'),W=svg.clientWidth||340,H=svg.clientHeight||260,pl=38,pr=40,pt=10,pb=20;
@@ -1108,14 +1128,15 @@ function drawProf(d,here){
   const runs=new Map();
   for(let i=i0;i<=i1;i++)for(const a of S[i].air){let r=runs.get(a);if(!r||r.last!==i-1){r={a,segs:[...(r?r.segs:[]),[i,i]],last:i};runs.set(a,r)}else{r.segs[r.segs.length-1][1]=i;r.last=i}}
   const order=[...runs.values()].sort((x,y)=>(altM(y.a.hi,0)-altM(y.a.lo,0))-(altM(x.a.hi,0)-altM(x.a.lo,0)));
-  let air='',lab='',caps='';const hs=new Set(here),placed=[];
+  let air='',lab='',caps='';const hs=new Set(here),placed=[];prof.vis=[];
   const free=(x,y,w,h)=>{if(placed.some(b=>x<b[0]+b[2]&&x+w>b[0]&&y<b[1]+b[3]&&y+h>b[1]))return false;placed.push([x,y,w,h]);return true};
   for(const r of order){const a=r.a,c=acol(a.cls),on=hs.has(a),dash=/^[RPQ]$/i.test(a.cls)?' stroke-dasharray="5 3"':'';
     for(const [s0,s1] of r.segs){
       const xa=X(S[s0].d-prof.step/2),xb=X(S[s1].d+prof.step/2),idx=[];for(let i=s0;i<=s1;i++)idx.push(i);
       const xs=i=>i===s0?xa:i===s1?xb:X(S[i].d);
       const top=idx.map(i=>`${xs(i).toFixed(1)},${Y(altM(a.hi,terAt(S[i].d))).toFixed(1)}`),bot=idx.slice().reverse().map(i=>`${xs(i).toFixed(1)},${Y(altM(a.lo,terAt(S[i].d))).toFixed(1)}`);
-      air+=`<polygon points="${top.concat(bot).join(' ')}" fill="${c}" fill-opacity="${on?.34:.12}" stroke="${c}" stroke-width="${on?2.6:1.2}" stroke-opacity="${on?1:.75}"${dash}/>`;
+      let ai=prof.vis.indexOf(a);if(ai<0){ai=prof.vis.length;prof.vis.push(a)}
+      air+=`<polygon data-ai="${ai}" style="cursor:pointer" points="${top.concat(bot).join(' ')}" fill="${c}" fill-opacity="${on?.34:.12}" stroke="${c}" stroke-width="${on?2.6:1.2}" stroke-opacity="${on?1:.75}"${dash}/>`;
       const vx0=Math.max(xa,pl),vx1=Math.min(xb,W-pr),w=vx1-vx0,ht=Y(altM(a.lo,terAt(S[s0].d))),hh=Y(altM(a.hi,terAt(S[s0].d))),yt=Math.max(hh,yTop),yb=Math.min(ht,yBot),h=yb-yt;
       if(altM(a.hi,0)>yMax&&w>20)caps+=`<text x="${(vx0+vx1)/2}" y="${yTop+11}" text-anchor="middle" font-size="10" fill="${c}">▲ ${esc(fmtAlt(a.hi))}</text>`;
       if(w>64&&h>30){const cx=(vx0+vx1)/2,cy=(yt+yb)/2,mx=Math.floor(w/6.4),t1=(a.cls+' '+(a.name||'')).slice(0,mx),tw=Math.max(t1.length,14)*6.6;
@@ -1136,7 +1157,7 @@ function drawProf(d,here){
   const cx=X(d),tg=terAt(d);
   const cur=`<line x1="${cx}" x2="${cx}" y1="${pt}" y2="${yBot}" stroke="#3d7bff" stroke-width="2.2"/><circle cx="${cx}" cy="${Y(tg)}" r="4.5" fill="#3d7bff" stroke="#fff" stroke-width="1.5"/>
    <g transform="translate(${cx},${H-9})"><rect x="-27" y="-9" width="54" height="18" rx="9" fill="#3d7bff"/><text y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${km1(d)} km</text></g>`;
-  svg.innerHTML=g+`<g clip-path="url(#pClip)">${air+ter+marks+lab+caps}</g>`+ax+cur;
+  svg.innerHTML=g+`<g clip-path="url(#pClip)">${air+ter+marks+`<g pointer-events="none">${lab+caps}</g>`}</g>`+`<g pointer-events="none">${ax+cur}</g>`;
   /* overzicht */
   const ov=$('pOv'),OW=ov.clientWidth||340,OH=34,OX=x=>6+(OW-12)*x/prof.tot;let o='';
   prof.legs.forEach((l,i)=>{o+=`<rect x="${OX(l.s)}" y="13" width="${Math.max(1,OX(l.s+l.d)-OX(l.s)-2)}" height="8" rx="4" fill="${i%2?'#00c2ff':'#3d7bff'}" fill-opacity=".55"/>`});
@@ -1151,7 +1172,7 @@ function setCursor(d){
   drawProf(d,airAt(q));
   const tg=terAt(d);
   $('pInfo').textContent=`Been ${leg} · ${km1(d)} van ${km1(prof.tot)} km${prof.terOk?` · terrein ${Math.round(tg)} m`:prof.terOk===false?' · terrein niet beschikbaar':''}`;
-  $('pAs').innerHTML=here.length?here.slice(0,6).map(a=>`<span><i style="background:${acol(a.cls)}"></i>${esc(a.cls)} ${esc(a.name||'')} · ${esc(fmtAlt(a.lo))} – ${esc(fmtAlt(a.hi))}</span>`).join(''):'<span class="none">Geen luchtruim boven dit punt</span>';
+  prof.here=here;$('pAs').innerHTML=here.length?here.slice(0,6).map((a,k)=>`<span data-k="${k}"><i style="background:${acol(a.cls)}"></i>${esc(a.cls)} ${esc(a.name||'')} · ${esc(fmtAlt(a.lo))} – ${esc(fmtAlt(a.hi))}</span>`).join(''):'<span class="none">Geen luchtruim boven dit punt</span>';
   const ll=[q.lat,q.lon];
   if(!glM)glM=L.marker(ll,{interactive:false,keyboard:false,zIndexOffset:2000,icon:L.divIcon({className:'glider',html:`<div class="gi">${GLIDER}</div>`,iconSize:[46,46]})}).addTo(map);
   else glM.setLatLng(ll);
@@ -1172,11 +1193,29 @@ const setZoom=i=>{winI=Math.max(0,Math.min(WINS.length-1,i));LS.set('ts.pwin',wi
 $('pZi').onclick=()=>setZoom(winI-1);$('pZo').onclick=()=>setZoom(winI+1);
 /* slepen in de grafiek verschuift de route, tikken op het overzicht springt */
 let pdrag=null;
-$('pChart').addEventListener('pointerdown',e=>{if(!prof)return;stopPlay();pdrag={x:e.clientX,d:+$('pR').value};try{$('pChart').setPointerCapture(e.pointerId)}catch(_){}});
-$('pChart').addEventListener('pointermove',e=>{if(!pdrag)return;const w=$('pChart').clientWidth-78,dd=Math.max(0,Math.min(prof.tot,pdrag.d-(e.clientX-pdrag.x)/w*WINS[winI]));$('pR').value=dd;setCursor(dd)});
-$('pChart').addEventListener('pointerup',()=>pdrag=null);$('pChart').addEventListener('pointercancel',()=>pdrag=null);
+$('pChart').addEventListener('pointerdown',e=>{if(!prof)return;stopPlay();pdrag={x:e.clientX,y:e.clientY,d:+$('pR').value,ai:e.target.closest('[data-ai]')?.dataset.ai,moved:false};try{$('pChart').setPointerCapture(e.pointerId)}catch(_){}});
+$('pChart').addEventListener('pointermove',e=>{if(!pdrag)return;if(Math.abs(e.clientX-pdrag.x)+Math.abs(e.clientY-pdrag.y)>6)pdrag.moved=true;if(!pdrag.moved)return;const w=$('pChart').clientWidth-78,dd=Math.max(0,Math.min(prof.tot,pdrag.d-(e.clientX-pdrag.x)/w*WINS[winI]));$('pR').value=dd;setCursor(dd)});
+$('pChart').addEventListener('pointerup',()=>{if(pdrag&&!pdrag.moved){if(pdrag.ai!=null)airCard(prof.vis[+pdrag.ai]);else hideCard()}pdrag=null});$('pChart').addEventListener('pointercancel',()=>pdrag=null);
 const ovJump=e=>{if(!prof)return;const r=$('pOv').getBoundingClientRect(),f=Math.max(0,Math.min(1,(e.clientX-r.left-6)/(r.width-12)));stopPlay();$('pR').value=(f*prof.tot).toFixed(1);setCursor(f*prof.tot)};
 let ovd=false;$('pOv').addEventListener('pointerdown',e=>{ovd=true;try{$('pOv').setPointerCapture(e.pointerId)}catch(_){}ovJump(e)});$('pOv').addEventListener('pointermove',e=>{if(ovd)ovJump(e)});$('pOv').addEventListener('pointerup',()=>ovd=false);
+$('pAs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b&&prof)airCard(prof.here[+b.dataset.k])});
+const hiM=(s,t)=>{const v=altM(s,t);return v>=99999?'onbeperkt':'≈ '+Math.round(v)+' m'};
+let cardL=null;
+function hideCard(){$('pCard')?.remove();$('pAs').hidden=false;if(cardL){map.removeLayer(cardL);cardL=null}}
+function airCard(a){
+  if(!a)return;hideCard();const c=acol(a.cls),t=terAt(+$('pR').value);
+  const el=document.createElement('div');el.id='pCard';el.style.borderLeftColor=c;
+  el.innerHTML=`<button class="cx" aria-label="Sluiten"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+   <h4><span class="k" style="background:${c}">${esc(a.cls)}</span>${esc(a.name||'Zonder naam')}</h4>
+   <div class="lim"><span>Bovengrens</span><b>${esc(fmtAlt(a.hi))} <small style="color:var(--mute);font-weight:500">${hiM(a.hi,t)}</small></b><span>Ondergrens</span><b>${esc(fmtAlt(a.lo))} <small style="color:var(--mute);font-weight:500">${hiM(a.lo,t)}</small></b></div>
+   <div class="row" style="margin-top:4px"><button class="btn" data-c="map">Gebied tonen</button><button class="btn pri" data-c="back">Terug naar route</button></div>`;
+  $('pOv').after(el);$('pAs').hidden=true;
+  cardL=L.polygon(a.pts.map(LL),{color:c,weight:4,opacity:1,fillColor:c,fillOpacity:.12,interactive:false}).addTo(map);
+  const show=()=>map.flyToBounds([[a.bb[0],a.bb[1]],[a.bb[2],a.bb[3]]],{padding:[30,30],maxZoom:12,duration:.6});show();
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.classList.contains('cx')||b.dataset.c==='back'){hideCard();if(glM)map.flyTo(glM.getLatLng(),Math.max(map.getZoom(),10),{duration:.5});return}
+    show()};
+}
 addEventListener('resize',()=>{if(prof)setCursor(+$('pR').value)});
 /* kaart en doorsnede naast elkaar: kaart eindigt boven het paneel */
 let pMini=LS.get('ts.pmini',true);
@@ -1271,7 +1310,7 @@ function menu(){
   const nT=LS.get('ts.tasks',[]).length;
   openModal('Menu',`
    <p class="gt">Taak</p><div class="grp">${rowB('new','plus','Nieuwe taak')}${rowB('tasks','list','Opgeslagen taken',nT?String(nT):'')}${rowB('save','save','Taak opslaan')}${rowB('exp','out','Exporteren')}</div>
-   <p class="gt">Kaart</p><div class="grp">${rowB('prof','prof','Doorsnede')}${rowB('lay','layers','Kaartlagen')}${rowB('air','air','Luchtruim')}${rowB('files','file','Keerpunten en data')}</div>
+   <p class="gt">Kaart</p><div class="grp">${rowB('prof','prof','Doorsnede')}${rowB('lay','layers','Kaartlagen')}${rowB('air','air','Luchtruim')}${rowB('files','file','Luchtruim en keerpunten')}</div>
    <p class="gt">Weergave</p><div class="seg2 seg3" id="mMode" role="group" aria-label="Weergave">${[['light','Licht'],['dark','Donker'],['auto','Automatisch']].map(([k,l])=>`<button data-mode="${k}" aria-pressed="${mode===k}">${l}</button>`).join('')}</div>
    <div class="grp" style="margin-top:18px">${rowB('about','info','Over deze app')}</div>
    <p class="ver">Versie ${APP_VERSION}</p>`,()=>{
@@ -1366,15 +1405,33 @@ function parseCUP(txt){
 async function readCUP(file){const res=parseCUP(await fileText(file));if(!res.length)return toast('Geen punten gevonden in '+file.name);
   wps=res;wpSrc=file.name;if(!LS.set('ts.wps',wps))toast('Bestand te groot om te bewaren');LS.set('ts.wpsrc',wpSrc);
   map.fitBounds(L.latLngBounds(wps.map(w=>[w.lat,w.lon])),{padding:[30,30]});drawWps();update();closeModal();toast(res.length+' punten geladen')}
-function filesDlg(){
-  openModal('Keerpunten en data',`<p class="gt">Meegeleverd</p>
-   <div class="grp">${Object.keys(SETN).map(k=>`<label class="tg"><span>${SETN[k]}</span><input type="checkbox" data-set="${k}"${sets[k]?' checked':''}></label>`).join('')}</div>
-   <div class="row"><button class="btn pri" id="rst">Toepassen</button></div>
-   <p class="lab">Nu: ${esc(wpSrc)} (${wps.length} punten), ${baseAir.length} luchtruimen. Bron: XCSoar data-repository, DFS (CC BY 4.0) en SoaringWeb. Alleen voor planning, niet voor navigatie.</p>
-   <h3>Eigen bestand (SeeYou .cup)</h3>
-   <div class="drop" id="drop1"><p>Kies of sleep een .cup-bestand</p><input type="file" accept=".cup,.CUP,.txt,text/plain"></div>`,()=>{
+let dTab='air';
+async function filesDlg(){
+  openModal('Luchtruim en keerpunten','<p class="lab">Catalogus laden…</p>');
+  await loadCatalog();
+  const pick=new Set(sel);
+  const render=()=>{
+    const q=($('dq')?.value||'').trim().toLowerCase();
+    const list=(catalog||[]).filter(c=>c.kind===dTab&&(!q||(ccName(c.cc)+' '+c.id+' '+c.desc).toLowerCase().includes(q)));
+    const order=['NL','DE','BE','LU','FR','CH','AT','CZ','PL','DK'];
+    const groups=[...new Set(list.map(c=>c.cc))].sort((a,b)=>{const ia=order.indexOf(a),ib=order.indexOf(b);return(ia<0?99:ia)-(ib<0?99:ib)||ccName(a).localeCompare(ccName(b))});
+    $('dList').innerHTML=catalog?(groups.length?groups.map(g=>`<p class="gt">${esc(ccName(g))}</p><div class="grp">${list.filter(c=>c.cc===g).map(c=>`<label class="tg dt"><span><b>${esc(niceId(c.id))}</b><small>${esc(c.desc||c.id)}${c.update?' · '+esc(c.update):''} · ${Math.max(1,Math.round(c.size/1024))} kB</small></span><input type="checkbox" data-id="${esc(c.id)}"${pick.has(c.id)?' checked':''}></label>`).join('')}</div>`).join(''):'<p class="lab">Niets gevonden.</p>')
+      :'<p class="lab">De catalogus is nog niet beschikbaar. De update-workflow op GitHub maakt hem aan; probeer het over een paar minuten opnieuw.</p>';
+    $('dCount').textContent=pick.size+' gekozen';
+  };
+  openModal('Luchtruim en keerpunten',`<div class="seg2" id="dTabs"><button data-t="air" aria-pressed="${dTab==='air'}">Luchtruim</button><button data-t="wpt" aria-pressed="${dTab==='wpt'}">Keerpunten</button></div>
+   <div class="srch" style="margin-top:10px"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="dq" type="search" placeholder="Zoek land of bestand" aria-label="Zoek land of bestand" autocomplete="off"></div>
+   <div id="dList"></div>
+   <div class="row" style="position:sticky;bottom:0;padding-top:8px;background:var(--card)"><span class="lab" id="dCount" style="align-self:center"></span><button class="btn pri" id="rst">Laden</button></div>
+   <p class="lab">Bron: XCSoar data-repository (o.a. DAeC, DFS, SoaringWeb), wekelijks bijgewerkt. Alleen voor planning, niet voor navigatie.</p>
+   <p class="gt">Eigen bestand</p>
+   <div class="drop" id="drop1"><p>Kies of sleep een SeeYou .cup-bestand</p><input type="file" accept=".cup,.CUP,.txt,text/plain"></div>`,()=>{
+    render();
+    $('dTabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;dTab=b.dataset.t;$('dTabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()};
+    $('dq').oninput=render;
+    $('dList').onchange=e=>{const c=e.target.closest('[data-id]');if(!c)return;c.checked?pick.add(c.dataset.id):pick.delete(c.dataset.id);$('dCount').textContent=pick.size+' gekozen'};
     dropZone($('drop1'),readCUP);
-    $('rst').onclick=()=>{mb.querySelectorAll('[data-set]').forEach(c=>sets[c.dataset.set]=c.checked);LS.set('ts.sets',sets);LS.set('ts.wps',null);LS.set('ts.wpsrc','');closeModal();toast('Data laden…');loadData()}});
+    $('rst').onclick=()=>{sel=[...pick];LS.set('ts.sel',sel);LS.set('ts.wps',null);LS.set('ts.wpsrc','');closeModal();toast('Data laden…');loadData().then(()=>toast(`${wps.length} punten · ${air.length} luchtruimen geladen`))}});
 }
 
 /* ---------- luchtruim ---------- */
@@ -1383,7 +1440,8 @@ function loadAirText(t,name,quiet){userAir=parseOpenAir(t);air=[...baseAir,...us
   LS.set('ts.airname',name);if(!LS.set('ts.airtxt',t))toast('Bestand te groot om te bewaren; alleen nu zichtbaar');lay.air=true;applyLayers();toast(userAir.length+' luchtruimen geladen')}
 function airDlg(){
   openModal('Luchtruim',`<div class="grp"><label class="tg"><span>Luchtruim tonen</span><input type="checkbox" id="airOn"${lay.air?' checked':''}></label></div>
-   <p class="lab">${baseAir.length} luchtruimen meegeleverd (NL/DE)${userAir.length?` · eigen bestand: ${esc(LS.get('ts.airname','bestand'))} (${userAir.length})`:''}. Tik op de kaart in een luchtruim voor naam, klasse en hoogtes.</p>
+   <div class="grp" style="margin-top:10px"><button class="ri" id="toFiles"><span class="ic">${ico('file')}</span><span class="lb">Landen kiezen (XCSoar)</span>${CHEV}</button></div>
+   <p class="lab">${baseAir.length} luchtruimen geladen${userAir.length?` · eigen bestand: ${esc(LS.get('ts.airname','bestand'))} (${userAir.length})`:''}. Tik op de kaart in een luchtruim voor naam, klasse en hoogtes.</p>
    <h3>Eigen OpenAir-bestand</h3>
    <div class="drop" id="drop2"><p>Kies of sleep een OpenAir-bestand (.txt)</p><input type="file" accept=".txt,.air,.openair,text/plain"></div>
    ${userAir.length?'<div class="row"><button class="btn" id="airClr">Eigen bestand verwijderen</button></div>':''}
@@ -1391,7 +1449,7 @@ function airDlg(){
    <p>Met een gratis API-sleutel van <a href="https://www.openaip.net/" target="_blank" rel="noopener">openaip.net</a> komt er een luchtruim-kaartlaag bij. De sleutel blijft in deze browser.</p>
    <input type="text" id="aipKey" autocomplete="off" spellcheck="false" placeholder="API-sleutel" aria-label="openAIP API-sleutel" value="${esc(airKey)}">
    <div class="row"><button class="btn pri" id="aipSave">Opslaan</button>${airKey?'<button class="btn" id="aipDel">Sleutel wissen</button>':''}</div>`,()=>{
-    $('airOn').onchange=e=>{lay.air=e.target.checked;applyLayers()};
+    $('airOn').onchange=e=>{lay.air=e.target.checked;applyLayers()};$('toFiles').onclick=()=>{dTab='air';filesDlg()};
     dropZone($('drop2'),async f=>{loadAirText(await fileText(f),f.name);closeModal();update()});
     $('aipSave').onclick=()=>{airKey=$('aipKey').value.trim();LS.set('ts.aipkey',airKey);buildAir();lay.air=true;applyLayers();closeModal();update();toast(airKey?'openAIP-laag aan':'Geen sleutel ingevuld')};
     if($('aipDel'))$('aipDel').onclick=()=>{airKey='';LS.set('ts.aipkey','');buildAir();applyLayers();closeModal();update()};
