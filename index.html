@@ -17,11 +17,12 @@ html[data-mode=light]{color-scheme:light;--body:#e9ece6;--sheet:#ffffff;--card:#
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
-body{background:var(--body);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:var(--body);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0;transition:transform .15s var(--out),background-color .2s,color .2s,box-shadow .2s}
 button:active{transform:scale(.95)}
 input,select{font-size:16px}
+input,textarea{-webkit-user-select:text;user-select:text}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes popIn{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.08)}100%{opacity:1;transform:none}}
@@ -321,31 +322,42 @@ input,select{font-size:16px}
 
 <!-- ============ luchtruim hier ============ -->
 <style>
-#apan{position:fixed;z-index:1260;left:0;right:0;bottom:0;max-height:52dvh;display:flex;flex-direction:column;background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.25),inset 0 1px 0 var(--hair);padding:12px 14px calc(12px + var(--bot));animation:fadeUp .35s var(--spring) both}
+#apan{position:fixed;z-index:1260;left:0;right:0;bottom:0;max-height:58dvh;display:flex;flex-direction:column;background:var(--body2,var(--soft));border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.25);padding:0 0 calc(10px + var(--bot));animation:fadeUp .35s var(--spring) both;overflow:hidden}
 body.aOn #sheet{transform:translateY(105%)!important;transition:transform .3s var(--out)}
 @media(min-width:900px){#apan{left:414px;right:auto;width:440px;bottom:12px;border-radius:20px}body.aOn #sheet{transform:none!important}}
-.ah{display:flex;align-items:flex-start;gap:10px}
-.ah>div{flex:1;min-width:0}
-.ah b{display:block;font-size:17px;font-weight:600;color:var(--strong)}
+.ah{display:flex;align-items:center;gap:10px;padding:6px 10px 4px 18px;flex:none}
+.ah::before{content:"";position:absolute;left:50%;top:7px;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:var(--handle)}
+.ah>div{flex:1;min-width:0;padding-top:12px}
 .ah small{display:block;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ab{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;margin-top:10px;min-height:0;overflow:hidden;flex:1}
-#aCol{width:54px;height:100%;min-height:150px;border-radius:10px;background:var(--soft)}
-#aList{list-style:none;margin:0;padding:0;overflow:auto}
-#aList button{width:100%;display:flex;align-items:center;gap:10px;padding:7px 4px;border-bottom:1px solid var(--line);text-align:left;border-radius:0}
-#aList button.on{background:var(--soft)}
-#aList .cls{min-width:40px;text-align:center;border-radius:6px;color:#fff;font:700 13px var(--num);padding:2px 5px;flex:none}
-#aList .nm{flex:1;min-width:0}
-#aList .nm b{display:block;font-weight:600;font-size:15px;color:var(--strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#aList .nm small{display:block;font:600 13.5px var(--num);color:var(--mute);letter-spacing:.01em}
-.aact{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.aact .btn{min-height:44px;font-size:14px}
+#aBody{overflow:auto;flex:1;padding-bottom:4px}
+.asec{margin:14px 18px 6px;font-size:14px;color:var(--mute);font-weight:500}
+.alist{list-style:none;margin:0;padding:0;background:var(--card)}
+.alist li+li{border-top:1px solid var(--line)}
+.alist button{width:100%;display:flex;align-items:stretch;text-align:left;border-radius:0;min-height:56px}
+.alist button.on{background:var(--soft2)}
+.wrow{align-items:center!important;gap:16px;padding:0 16px 0 20px}
+.wrow .wi{width:28px;height:28px;display:grid;place-items:center;flex:none}
+.wrow .wn{flex:1;min-width:0;font-size:17px;color:var(--strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrow .wd{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.chev2{width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.arow .tab{width:34px;flex:none;display:grid;place-items:center;color:#fff;font:700 15px var(--num);letter-spacing:.04em}
+.arow .tab span{transform:rotate(-90deg);white-space:nowrap}
+.arow .ai{flex:1;min-width:0;padding:10px 8px 10px 14px}
+.arow .ai b{display:block;font-weight:600;font-size:16px;color:var(--strong);text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}
+.arow .ai span{display:block;font-size:15px;color:var(--ink);line-height:1.35;font-variant-numeric:tabular-nums}
+.arow .ai span small{color:var(--mute);font-size:13px}
+.arow .shp{width:78px;flex:none;display:grid;place-items:center;padding-right:10px}
+.arow .shp svg{width:64px;height:52px;overflow:visible}
+.aact{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px 0;flex:none}
+.aact .btn{min-height:44px;font-size:14px;background:var(--card)}
+.aact .btn.pri{background:var(--grad)}
 .apin{background:none;border:0}
 .apin i{display:block;width:16px;height:16px;border-radius:50%;background:#3d7bff;border:3px solid #fff;box-shadow:0 0 0 6px #3d7bff44,0 2px 6px #0006;animation:popIn .35s var(--spring) both}
 </style>
-<section id="apan" hidden aria-label="Luchtruim op dit punt">
-  <div class="ah"><div><b id="aT">Luchtruim hier</b><small id="aS"></small></div><button class="pbtn" id="aX" aria-label="Sluiten"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <div class="ab" id="aB"><svg id="aCol" aria-hidden="true"></svg><ul id="aList"></ul></div>
-  <div class="aact"><button class="btn" id="aFree">Vrij punt</button><button class="btn pri" id="aIns">Invoegen in taak</button></div>
+<section id="apan" hidden aria-label="Op dit punt">
+  <div class="ah"><div><small id="aS"></small></div><button class="pbtn" id="aX" aria-label="Sluiten"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div id="aBody"></div>
+  <div class="aact"><button class="btn" id="aFree">Vrij punt hier</button><button class="btn pri" id="aIns">Invoegen in taak</button></div>
 </section>
 
 <!-- ============ doorsnede ============ -->
@@ -566,7 +578,7 @@ const ICON={
 const ico=k=>`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
 
 /* ================= automatisch bijwerken ================= */
-const APP_VERSION='2026.12.19-17';
+const APP_VERSION='2026.12.19-18';
 async function checkUpdate(){
   try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
     if(v&&v!==APP_VERSION&&ov.hidden&&!drag){LS.set('ts.updated',v);location.replace(location.pathname+'?v='+encodeURIComponent(v))}}catch(e){}
@@ -838,33 +850,46 @@ function insertOnLeg(ll){
 let aPin=null,aHl=null,aHits=[],aQ=null;
 function closeA(){$('apan').hidden=true;document.body.classList.remove('aOn');if(aPin){map.removeLayer(aPin);aPin=null}if(aHl){map.removeLayer(aHl);aHl=null}}
 function aHighlight(a){if(aHl){map.removeLayer(aHl);aHl=null}if(!a)return;aHl=L.polygon(a.pts.map(LL),{color:acol(a.cls),weight:4,opacity:1,fillColor:acol(a.cls),fillOpacity:.14,interactive:false}).addTo(map)}
-function aColumn(list,on){
-  const svg=$('aCol'),W=54,H=svg.clientHeight||170,top=3050,Y=m=>6+(H-12)*(1-Math.min(m,top)/top);
-  let g='';for(const fl of[0,20,40,60,80,100]){const y=Y(fl*100*FT);g+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="3" y="${y-2}" font-size="8.5" fill="var(--mute)" font-family="Barlow,sans-serif">${fl?'FL'+fl:'GND'}</text>`}
-  list.forEach((a,k)=>{const lo=altM(a.lo,0),hi=altM(a.hi,0);if(lo>=top)return;const y1=Y(Math.min(hi,top)),y0=Y(lo),c=acol(a.cls),sel=k===on;
-    g+=`<rect x="${18+((k%3)*11)}" y="${y1}" width="${sel?16:10}" height="${Math.max(2,y0-y1)}" rx="3" fill="${c}" fill-opacity="${sel?.95:.6}" stroke="${sel?'#fff':'none'}" stroke-width="1.5"/>`});
-  svg.innerHTML=g;
+const ABBR=c=>{c=String(c).toUpperCase();return c==='A'||c==='B'||c==='C'||c==='D'||c==='E'||c==='F'||c==='G'?c:c.slice(0,4)};
+function limTxt(str,ter){
+  const u=String(str||'').toUpperCase().replace(/\s+/g,' ').trim();
+  if(!u||/^(GND|SFC|SURFACE|0)$/.test(u))return'Grond';
+  if(/UNL/.test(u))return'Onbeperkt';
+  const v=altM(u,0);let m;
+  if((m=/FL\s*0*(\d+)/.exec(u)))return`FL${m[1]} <small>(${Math.round(v)} m MSL)</small>`;
+  if((m=/(\d+)/.exec(u))){const agl=/AGL|GND|SFC|ASFC/.test(u),isM=/\dM\b|\d\s+M\b/.test(u)&&!/FT/.test(u);
+    return`${m[1]} ${isM?'m':'ft'}${agl?' AGL':''} <small>(${Math.round(v)} m ${agl?'boven grond':'MSL'})</small>`}
+  return esc(u);
 }
+function shapeSVG(a){
+  const k=Math.cos(rad((a.bb[0]+a.bb[2])/2)),xs=a.pts.map(p=>p.lon*k),ys=a.pts.map(p=>-p.lat);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),sc=Math.min(60/Math.max(1e-6,x1-x0),48/Math.max(1e-6,y1-y0));
+  const ox=(64-(x1-x0)*sc)/2,oy=(52-(y1-y0)*sc)/2,step=Math.max(1,Math.floor(a.pts.length/120));
+  const d=a.pts.filter((_,i)=>i%step===0).map((p,i)=>`${i?'L':'M'}${((p.lon*k-x0)*sc+ox).toFixed(1)} ${((-p.lat-y0)*sc+oy).toFixed(1)}`).join('')+'Z';
+  const c=acol(a.cls);return`<svg viewBox="0 0 64 52"><path d="${d}" fill="${c}" fill-opacity=".3" stroke="${c}" stroke-width="2.4" stroke-linejoin="round"${/^[RPQ]$/i.test(a.cls)?' stroke-dasharray="4 3"':''}/></svg>`;
+}
+let aNear=[];
 function posPopup(e,full){
   const q={lat:e.latlng.lat,lon:e.latlng.lng};
-  const seen=new Set(),hits=(lay.air?airAt(q):[]).filter(a=>{const k=a.cls+a.name+a.lo+a.hi;if(seen.has(k))return false;seen.add(k);return true}).sort((x,y)=>altM(x.lo,0)-altM(y.lo,0)||altM(x.hi,0)-altM(y.hi,0));
+  const seen=new Set(),hits=(lay.air?airAt(q):[]).filter(a=>{const k=a.cls+a.name+a.lo+a.hi;if(seen.has(k))return false;seen.add(k);return true}).sort((x,y)=>altM(y.hi,0)-altM(x.hi,0)||altM(y.lo,0)-altM(x.lo,0));
   if(!full&&!hits.length){closeA();map.closePopup();if(mobile())setSheet(0);return}
   map.closePopup();aQ=q;aHits=hits;
   if(aPin)map.removeLayer(aPin);aPin=L.marker(e.latlng,{interactive:false,keyboard:false,icon:L.divIcon({className:'apin',html:'<i></i>',iconSize:[16,16]})}).addTo(map);
-  const near=snapWp(e.latlng);
-  $('aT').textContent=hits.length?`${hits.length} luchtruim${hits.length===1?'':'en'} op dit punt`:'Geen luchtruim op dit punt';
-  $('aS').textContent=fmtLL(q)+(near?` · ${near.name} ${km1(dist(q,near))} km`:'');
-  $('aB').hidden=!hits.length;
-  $('aList').innerHTML=hits.map((a,k)=>`<li><button data-k="${k}"><span class="cls" style="background:${acol(a.cls)}">${esc(a.cls)}</span><span class="nm"><b>${esc(a.name||'Zonder naam')}</b><small>${esc(fmtAlt(a.lo))} – ${esc(fmtAlt(a.hi))}</small></span></button></li>`).join('');
+  aNear=wps.map(w=>[dist(q,w),w]).filter(x=>x[0]<8).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1]);
+  $('aS').textContent=fmtLL(q);
+  const CH='<svg class="chev2" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>';
+  $('aBody').innerHTML=(aNear.length?`<p class="asec">In de buurt</p><ul class="alist">${aNear.map((w,k)=>`<li><button class="wrow" data-w="${k}"><span class="wi">${svgFor(w)[1]}</span><span class="wn">${esc(w.name)}</span><span class="wd">${km1(dist(q,w))} km</span>${CH}</button></li>`).join('')}</ul>`:'')
+    +`<p class="asec">Luchtruim</p>`+(hits.length?`<ul class="alist" id="aList">${hits.map((a,k)=>`<li><button class="arow" data-k="${k}"><span class="tab" style="background:${acol(a.cls)}"><span>${esc(ABBR(a.cls))}</span></span><span class="ai"><b>${esc(a.name||'Zonder naam')}</b><span>${limTxt(a.hi)}</span><span>${limTxt(a.lo)}</span></span><span class="shp">${shapeSVG(a)}</span></button></li>`).join('')}</ul>`:'<ul class="alist"><li><div style="padding:16px 20px;color:var(--mute)">Geen luchtruim op dit punt</div></li></ul>');
   $('aIns').hidden=task.pts.length<2;
   $('apan').hidden=false;document.body.classList.add('aOn');aHighlight(null);
-  requestAnimationFrame(()=>aColumn(hits,-1));
   const h=$('apan').offsetHeight||300;map.panInside(e.latlng,{paddingTopLeft:[40,100],paddingBottomRight:[40,h+30]});
 }
-$('aList').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=+b.dataset.k,a=aHits[k];
-  const was=b.classList.contains('on');$('aList').querySelectorAll('button').forEach(x=>x.classList.remove('on'));
-  if(was){aHighlight(null);aColumn(aHits,-1);return}
-  b.classList.add('on');aHighlight(a);aColumn(aHits,k)});
+$('aBody').addEventListener('click',e=>{
+  const w=e.target.closest('[data-w]');if(w){const wp=aNear[+w.dataset.w];closeA();wpInfo(wp);return}
+  const b=e.target.closest('[data-k]');if(!b)return;const a=aHits[+b.dataset.k];
+  const was=b.classList.contains('on');$('aBody').querySelectorAll('.arow').forEach(x=>x.classList.remove('on'));
+  if(was){aHighlight(null);return}
+  b.classList.add('on');aHighlight(a);const h=$('apan').offsetHeight||300;map.flyToBounds([[a.bb[0],a.bb[1]],[a.bb[2],a.bb[3]]],{paddingTopLeft:[30,90],paddingBottomRight:[30,h+20],maxZoom:12,duration:.5})});
 $('aX').onclick=closeA;
 $('aFree').onclick=()=>{if(!aQ)return;const q=aQ;closeA();const k=task.pts.filter(p=>p.free).length+1;addPoint({name:'Punt '+k,code:'P'+k,lat:q.lat,lon:q.lon,elev:0,style:1,free:true})};
 $('aIns').onclick=()=>{if(!aQ)return;const q=aQ;closeA();insertOnLeg({lat:q.lat,lng:q.lon})};
