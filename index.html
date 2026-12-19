@@ -321,13 +321,28 @@ input,select{font-size:16px}
 
 <!-- ============ doorsnede ============ -->
 <style>
-#prof{position:fixed;z-index:1250;left:0;right:0;bottom:0;background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.3),inset 0 1px 0 var(--hair);padding:10px 14px calc(14px + var(--bot));animation:fadeUp .4s var(--spring) both}
+#prof{position:fixed;z-index:1250;left:0;right:0;bottom:0;background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.22),inset 0 1px 0 var(--hair);padding:0 14px calc(12px + var(--bot));animation:fadeUp .4s var(--spring) both}
+#map{transition:bottom .3s var(--out)}
+body.pOn #map{bottom:var(--ph,0px)}
+.pgrab{display:block;width:100%;height:22px;touch-action:none;cursor:grab;position:relative}
+.pgrab::before{content:"";position:absolute;left:50%;top:8px;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:var(--handle)}
+#prof.mini #pAs,#prof.mini #pR{display:none}
+#prof.mini #pChart{height:150px}
+#prof.mini #pOv{height:26px;margin-top:6px}
+#pChart{transition:height .3s var(--out)}
+.pexp{width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--ink);flex:none}
+.pexp svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--spring)}
+#prof:not(.mini) .pexp svg{transform:rotate(180deg)}
+body.pOn #fabs{visibility:hidden;pointer-events:none}
+#fabs{transition:opacity .25s}
+#prof:not(.mini) #pChart{height:min(260px,32dvh)}
+#pAs{max-height:92px;overflow:auto}
 body.pOn #sheet{transform:translateY(105%)!important;transition:transform .35s var(--out)}
-@media(min-width:900px){#prof{left:414px;right:12px;bottom:12px;border-radius:20px}body.pOn #sheet{transform:none!important}}
+@media(min-width:900px){#prof{left:414px;right:12px;bottom:12px;border-radius:20px}body.pOn #sheet{transform:none!important}body.pOn #map{bottom:calc(var(--ph,0px) + 12px)}}
 .ph{display:flex;align-items:center;gap:8px}
 .ph .pt1{flex:1;min-width:0}
 .ph b{display:block;font-size:17px;font-weight:600;color:var(--strong)}
-#pInfo{display:block;margin-top:4px;font-size:13.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+#pInfo{display:block;margin-top:2px;font-size:13.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 .pbtn{width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--ink);flex:none}
 .pbtn.on{background:var(--grad);color:#fff}
 .pbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
@@ -348,9 +363,11 @@ body.pOn #sheet{transform:translateY(105%)!important;transition:transform .35s v
 .glider svg{width:100%;height:100%}
 </style>
 <section id="prof" hidden aria-label="Doorsnede">
+  <button class="pgrab" id="pGrab" aria-label="Doorsnede groter of kleiner"></button>
   <div class="ph"><div class="pt1"><b>Doorsnede</b></div>
     <div class="pz"><button id="pZo" aria-label="Uitzoomen">−</button><span id="pZv">20 km</span><button id="pZi" aria-label="Inzoomen">+</button></div>
     <button class="pbtn" id="pPlay" aria-label="Afspelen"><svg viewBox="0 0 24 24"><path d="M7 5v14l12-7Z" fill="currentColor"/></svg></button>
+    <button class="pexp" id="pExp" aria-label="Doorsnede groter of kleiner"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
     <button class="pbtn" id="pX" aria-label="Doorsnede sluiten"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <span id="pInfo">Laden…</span>
   <div id="pChart"><svg id="pSvg" aria-hidden="true"></svg></div>
@@ -508,7 +525,7 @@ const ICON={
 const ico=k=>`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
 
 /* ================= automatisch bijwerken ================= */
-const APP_VERSION='2026.12.19-14';
+const APP_VERSION='2026.12.19-15';
 async function checkUpdate(){
   try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
     if(v&&v!==APP_VERSION&&ov.hidden&&!drag){LS.set('ts.updated',v);location.replace(location.pathname+'?v='+encodeURIComponent(v))}}catch(e){}
@@ -1067,7 +1084,7 @@ function terAt(d){if(!prof||!prof.ter)return 0;const n=prof.ter.length-1,f=Math.
 async function openProf(){
   if(task.pts.length<2)return toast('Maak eerst een taak');
   const keep=prof?+$('pR').value:0;
-  document.body.classList.add('pOn');$('prof').hidden=false;map.closePopup();
+  document.body.classList.add('pOn');$('prof').hidden=false;$('prof').classList.toggle('mini',pMini);map.closePopup();syncPH();
   prof=routeSamples();prof.smp.forEach(p=>{p.air=airAt(p)});
   $('pR').max=prof.tot.toFixed(1);const d=Math.min(keep,prof.tot);$('pR').value=d;$('pZv').textContent=WINS[winI]+' km';
   if(!glM||!keep)map.setView([prof.smp[0].lat,prof.smp[0].lon],Math.max(map.getZoom(),10),{animate:false});
@@ -1075,7 +1092,7 @@ async function openProf(){
   try{const t=await terrain(prof.tsm);if(!prof)return;prof.ter=t;prof.terOk=true}catch(e){if(prof)prof.terOk=false}
   if(prof)setCursor(+$('pR').value);
 }
-function closeProf(){stopPlay();document.body.classList.remove('pOn');$('prof').hidden=true;prof=null;hlLayer.clearLayers();hlKey='';if(glM){map.removeLayer(glM);glM=null}setSheet(0,false)}
+function closeProf(){stopPlay();document.body.classList.remove('pOn');$('prof').hidden=true;document.documentElement.style.setProperty('--ph','0px');setTimeout(()=>map.invalidateSize(),320);prof=null;hlLayer.clearLayers();hlKey='';if(glM){map.removeLayer(glM);glM=null}setSheet(0,false)}
 const fmtAlt=s=>String(s||'').toUpperCase().replace(/\s+/g,' ').replace(/^(SFC|SURFACE)$/,'GND').replace(/(\d+)\s*FT\s*MSL/,'$1 ft').replace(/(\d+)\s*FT\s*(AGL|GND|SFC)/,'$1 ft AGL').replace(/^FL\s*0*(\d+)/,'FL$1');
 function drawProf(d,here){
   const svg=$('pSvg'),W=svg.clientWidth||340,H=svg.clientHeight||260,pl=38,pr=40,pt=10,pb=20;
@@ -1141,8 +1158,7 @@ function setCursor(d){
   const gi=glM.getElement()?.querySelector('.gi');if(gi)gi.style.transform=`rotate(${Lg.c.toFixed(0)}deg)`;
   const key=here.map(a=>a.name+a.cls).join('|');
   if(key!==hlKey){hlKey=key;hlLayer.clearLayers();for(const a of here)L.polygon(a.pts.map(LL),{color:acol(a.cls),weight:3,opacity:.9,fill:false,interactive:false}).addTo(hlLayer)}
-  const h=$('prof').offsetHeight||420;
-  map.panInside(ll,{paddingTopLeft:[40,100],paddingBottomRight:[60,h+40],animate:!playing});
+  if(playing)map.panTo(ll,{animate:false});else map.panInside(ll,{paddingTopLeft:[50,110],paddingBottomRight:[70,50],animate:true});
 }
 function stopPlay(){if(playing){cancelAnimationFrame(playing);playing=0}$('pPlay').classList.remove('on');$('pPlay').innerHTML='<svg viewBox="0 0 24 24"><path d="M7 5v14l12-7Z" fill="currentColor"/></svg>'}
 $('pPlay').onclick=()=>{if(!prof)return;if(playing)return stopPlay();
@@ -1162,6 +1178,16 @@ $('pChart').addEventListener('pointerup',()=>pdrag=null);$('pChart').addEventLis
 const ovJump=e=>{if(!prof)return;const r=$('pOv').getBoundingClientRect(),f=Math.max(0,Math.min(1,(e.clientX-r.left-6)/(r.width-12)));stopPlay();$('pR').value=(f*prof.tot).toFixed(1);setCursor(f*prof.tot)};
 let ovd=false;$('pOv').addEventListener('pointerdown',e=>{ovd=true;try{$('pOv').setPointerCapture(e.pointerId)}catch(_){}ovJump(e)});$('pOv').addEventListener('pointermove',e=>{if(ovd)ovJump(e)});$('pOv').addEventListener('pointerup',()=>ovd=false);
 addEventListener('resize',()=>{if(prof)setCursor(+$('pR').value)});
+/* kaart en doorsnede naast elkaar: kaart eindigt boven het paneel */
+let pMini=LS.get('ts.pmini',true);
+function syncPH(){const h=$('prof').offsetHeight;document.documentElement.style.setProperty('--ph',h+'px')}
+try{new ResizeObserver(()=>{if($('prof').hidden)return;syncPH();clearTimeout(syncPH.t);syncPH.t=setTimeout(()=>{map.invalidateSize({pan:false});if(prof)setCursor(+$('pR').value)},330)}).observe($('prof'))}catch(e){}
+function setMini(v){pMini=v;LS.set('ts.pmini',v);$('prof').classList.toggle('mini',v)}
+$('pExp').onclick=()=>setMini(!pMini);
+let pg=null;
+$('pGrab').addEventListener('pointerdown',e=>{pg={y:e.clientY,m:false};try{$('pGrab').setPointerCapture(e.pointerId)}catch(_){}});
+$('pGrab').addEventListener('pointermove',e=>{if(pg&&Math.abs(e.clientY-pg.y)>8)pg.m=true});
+$('pGrab').addEventListener('pointerup',e=>{if(!pg)return;const dy=e.clientY-pg.y;if(!pg.m)setMini(!pMini);else if(dy>30)setMini(true);else if(dy<-30)setMini(false);pg=null});
 
 /* ---------- deellink ---------- */
 const b64u={enc:s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),dec:s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))))};
