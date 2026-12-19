@@ -99,14 +99,15 @@ input,select{font-size:16px}
 <style>
 #top{position:fixed;z-index:1100;left:10px;right:10px;top:calc(var(--top) + 10px);display:flex;gap:8px;align-items:center;pointer-events:none}
 #top>*{pointer-events:auto}
-.glass{background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--sh);border-radius:16px}
+.glass{background:rgba(11,15,20,.84);color:#fff;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 6px 24px rgba(0,0,0,.28);border-radius:16px}
 .rb{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none}
 .rb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #brand{width:48px;height:48px;border-radius:14px;background:var(--acc);color:#fff;display:grid;place-items:center;flex:none;box-shadow:var(--sh)}
 #brand svg{width:30px;height:20px}
-#tname{flex:1;height:48px;border:0;padding:0 14px;font-weight:700;font-size:17px;border-radius:14px;color:var(--ink)}
+#tname{flex:1;height:48px;border:0;padding:0 14px;font-weight:700;font-size:17px;border-radius:14px;color:#fff}
+#tname::placeholder{color:#9aa4ae}
 #fabs{position:fixed;z-index:1050;right:10px;top:calc(var(--top) + 70px);display:grid;gap:10px}
-#fabs .rb{background:var(--card);box-shadow:var(--sh)}
+#fabs .rb{background:rgba(11,15,20,.84);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 20px rgba(0,0,0,.28)}
 #fabs .rb:active,#top .rb:active{transform:scale(.94)}
 .dsk{display:none!important}
 @media(min-width:900px){#top{left:410px}.dsk{display:grid!important}}
@@ -127,20 +128,30 @@ input,select{font-size:16px}
 
 <!-- ============ schuifpaneel ============ -->
 <style>
-#sheet{position:fixed;z-index:1200;left:0;right:0;bottom:0;height:calc(92dvh - var(--top));background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -6px 28px rgba(0,0,0,.22);display:flex;flex-direction:column;transform:translateY(calc(100% - 132px - var(--bot)));will-change:transform}
+#sheet{position:fixed;z-index:1200;left:0;right:0;bottom:0;height:calc(92dvh - var(--top));background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -6px 28px rgba(0,0,0,.25);display:flex;flex-direction:column;transform:translateY(calc(100% - 214px - var(--bot)));will-change:transform}
 #sheet.anim{transition:transform .32s cubic-bezier(.2,.8,.2,1)}
-#sh{flex:none;padding:8px 16px 10px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#sh{flex:none;padding:8px 12px 10px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #sh::before{content:"";display:block;width:46px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 8px}
-.sum{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
-#sDist{font:700 44px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
-#sDist small{font-size:20px;color:var(--mute);margin-left:3px}
-#sType{font-size:14px;font-weight:700;color:var(--acc-ink);background:color-mix(in srgb,var(--acc) 12%,transparent);padding:4px 10px;border-radius:999px;white-space:nowrap}
-.sum2{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap;min-height:30px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap}
-.chip.ok{background:color-mix(in srgb,#16a300 16%,transparent);color:var(--fai)}
-.chip.maybe{background:color-mix(in srgb,#f9e400 35%,transparent);color:var(--warn)}
-.chip.no{background:var(--soft);color:var(--mute)}
-.chip.t{background:var(--soft);color:var(--ink);font-weight:600}
+.inst{background:radial-gradient(120% 140% at 0% 0%,#1b2433 0%,#0b0f14 60%);color:#fff;border-radius:18px;padding:12px 14px 12px;box-shadow:inset 0 0 0 1px #ffffff14}
+.i1{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+#sDist{font:700 48px/.95 "Barlow Condensed",sans-serif;white-space:nowrap;letter-spacing:-.01em}
+#sDist small{font-size:20px;color:#8b97a6;margin-left:3px}
+.i1r{text-align:right;display:grid;gap:4px;justify-items:end}
+#sType{font-size:13px;font-weight:700;color:#c9c4ff;background:#2e1fd655;padding:3px 10px;border-radius:999px;white-space:nowrap}
+#sTime{font:700 26px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+#sTime small{font:500 13px Barlow,sans-serif;color:#8b97a6;margin-left:4px}
+.sum2{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap;min-height:28px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}
+.chip.ok{background:#16a30038;color:#6dff8a;box-shadow:inset 0 0 0 1px #6dff8a55}
+.chip.maybe{background:#f9e40030;color:#ffec6b}
+.chip.no{background:#ffffff14;color:#aab4bf}
+.chip.t{background:#ffffff14;color:#dfe6ee;font-weight:600}
+.chip.warn{background:#e2001a33;color:#ff9b9b}
+.qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.qa button{min-height:58px;border-radius:14px;background:var(--soft);display:grid;place-items:center;gap:2px;font-weight:700;font-size:12.5px;padding:6px 2px;color:var(--ink)}
+.qa svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.qa button[aria-pressed=true]{background:var(--acc);color:#fff}
+.qa button:active{transform:scale(.96)}
 #sb{flex:1;overflow:auto;overscroll-behavior:contain;padding:4px 16px calc(24px + var(--bot))}
 @media(min-width:900px){
   #sheet{left:10px;top:10px;bottom:10px;right:auto;width:390px;height:auto;border-radius:20px;transform:none!important}
@@ -149,8 +160,16 @@ input,select{font-size:16px}
 </style>
 <section id="sheet" aria-label="Taak">
   <div id="sh">
-    <div class="sum"><div id="sDist">0<small>km</small></div><span id="sType">Racing task</span></div>
-    <div class="sum2"><span id="sFai" hidden></span><span class="chip t" id="sTime">Tik een vliegveld aan</span></div>
+    <div class="inst">
+      <div class="i1"><div id="sDist">0<small>km</small></div><div class="i1r"><span id="sType">Racing task</span><span id="sTime">0:00</span></div></div>
+      <div class="sum2"><span id="sFai" hidden></span><span class="chip warn" id="sAir" hidden></span><span class="chip t" id="sInfo">Tik een vliegveld aan</span></div>
+    </div>
+    <div class="qa">
+      <button id="qAdd" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="10"/></svg>Snel toevoegen</button>
+      <button id="qGen"><svg viewBox="0 0 24 24"><path d="M4 20 12 4l8 16Z"/><path d="M12 10v4M12 17h.01"/></svg>Generator</button>
+      <button id="qShare"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg>Delen</button>
+      <button id="qExp"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v4h16v-4"/></svg>Exporteren</button>
+    </div>
   </div>
   <div id="sb">
 
@@ -193,6 +212,17 @@ input,select{font-size:16px}
 .btn.ok{background:#16a300;color:#fff}
 .btn:active{transform:scale(.97)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.legs{width:100%;border-collapse:collapse;font-size:15px}
+.legs th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:4px 6px;border-bottom:1px solid var(--line)}
+.legs td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.legs td:first-child b{display:block;line-height:1.15}.legs td:first-child small{color:var(--mute)}
+.legs td:nth-child(n+2){white-space:nowrap;font-variant-numeric:tabular-nums}
+.legs .hw{color:var(--bad);font-size:12px;display:block}.legs .tw{color:var(--fai);font-size:12px;display:block}
+.asl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.asl button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:var(--soft);border-radius:12px;padding:8px 10px;min-height:52px}
+.asl .cls{min-width:44px;text-align:center;border-radius:8px;color:#fff;font:700 14px "Barlow Condensed",sans-serif;padding:3px 6px}
+.asl b{display:block;line-height:1.15}.asl small{color:var(--mute)}
 .stat{background:var(--soft);border-radius:14px;padding:10px 12px}
 .stat span{display:block;font-size:13px;color:var(--mute);font-weight:500}
 .stat b{font:700 24px "Barlow Condensed",sans-serif}
@@ -232,8 +262,27 @@ input,select{font-size:16px}
     <div class="sec grid2">
       <div class="stat"><span>Nominaal</span><b id="dNom">0 km</b></div>
       <div class="stat"><span>Geoptimaliseerd</span><b id="dOpt">0 km</b></div>
-      <label class="stat"><span>Snelheid km/u</span><input id="spd" type="number" min="20" max="250" value="90" inputmode="numeric"></label>
       <div class="stat"><span id="tLab">Taaktijd</span><b id="dTime">0:00</b></div>
+      <div class="stat"><span>Zon onder</span><b id="dSun">–</b></div>
+    </div>
+
+    <div class="sec">
+      <h2>Snelheid en wind</h2>
+      <div class="grid3">
+        <label class="stat"><span>Snelheid km/u</span><input id="spd" type="number" min="20" max="250" value="90" inputmode="numeric"></label>
+        <label class="stat"><span>Wind uit °</span><input id="wDir" type="number" min="0" max="360" step="10" value="270" inputmode="numeric"></label>
+        <label class="stat"><span>Wind km/u</span><input id="wSpd" type="number" min="0" max="120" step="5" value="0" inputmode="numeric"></label>
+      </div>
+    </div>
+
+    <div class="sec" id="legSec" hidden>
+      <h2>Benen <span id="legSum"></span></h2>
+      <table class="legs"><thead><tr><th>Been</th><th>km</th><th>Koers</th><th>Tijd</th></tr></thead><tbody id="legBody"></tbody></table>
+    </div>
+
+    <div class="sec" id="asSec" hidden>
+      <h2>Luchtruim op de route <span id="asCnt"></span></h2>
+      <ul id="asList" class="asl"></ul>
     </div>
 
     <div class="sec">
@@ -245,7 +294,7 @@ input,select{font-size:16px}
       <button class="btn" id="bSave">Opslaan</button>
       <button class="btn pri" id="bExp">Exporteren</button>
     </div>
-    <p class="note">Tik een vliegveld of keerpunt aan om het toe te voegen. Tik op de start (S) om de taak te sluiten. Lang drukken op de kaart geeft een vrij punt. Versleep een taakpunt om het te verplaatsen; dicht bij een vliegveld springt het erop.</p>
+    <p class="note">Met <b>Snel toevoegen</b> zet één tik een punt in de taak; tik de start nog eens aan om te sluiten. Lang drukken op een punt toont de info, lang drukken op de kaart geeft een vrij punt. Versleep taakpunten; dicht bij een vliegveld springen ze erop. Tik op de taaklijn om een punt in te voegen.</p>
     <p class="note" id="srcNote"></p>
   </div>
 </section>
@@ -273,6 +322,18 @@ input,select{font-size:16px}
 .bases button{border-radius:14px;padding:8px;background:var(--soft);font-weight:700;font-size:14px;border:2.5px solid transparent;display:grid;gap:6px}
 .bases button[aria-pressed=true]{border-color:var(--acc);color:var(--acc-ink)}
 .bases i{display:block;height:52px;border-radius:9px}
+.comp{display:grid;grid-template-columns:repeat(3,58px);gap:6px;justify-content:center}
+.comp button{height:48px;border-radius:12px;background:var(--soft);font-weight:800}
+.comp button[aria-pressed=true]{background:var(--acc);color:#fff}
+.rng{display:flex;align-items:center;gap:12px}.rng input{flex:1;accent-color:var(--acc);height:32px}
+.rng b{font:700 30px "Barlow Condensed",sans-serif;min-width:96px;text-align:right}
+.mb select{width:100%;height:48px;border:0;border-radius:12px;background:var(--soft);padding:0 10px;color:var(--ink)}
+.gres{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.gres button{width:100%;text-align:left;background:var(--soft);border-radius:14px;padding:10px 12px;display:grid;gap:2px}
+.gres b{font:700 22px "Barlow Condensed",sans-serif}.gres small{color:var(--mute)}
+.seg2{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:12px;padding:4px;gap:4px}
+.seg2 button{min-height:40px;border-radius:9px;font-weight:700}
+.seg2 button[aria-pressed=true]{background:var(--card);color:var(--acc-ink);box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .tabs button{min-height:40px;border-radius:999px;background:var(--soft);padding:0 14px;font-weight:700;font-size:14px}
 .tabs button[aria-pressed=true]{background:var(--acc);color:#fff}
@@ -288,7 +349,8 @@ input,select{font-size:16px}
 .lab{font-size:14px;color:var(--mute)}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .row .btn{flex:1}
-#toast{position:fixed;z-index:4000;left:50%;bottom:calc(150px + var(--bot));transform:translateX(-50%);background:#14181c;color:#fff;padding:12px 16px;border-radius:12px;font-weight:600;box-shadow:var(--sh);max-width:90vw;text-align:center}
+#toast{position:fixed;z-index:4000;left:50%;bottom:calc(232px + var(--bot));transform:translateX(-50%);background:#0b0f14;color:#fff;padding:10px 12px 10px 16px;border-radius:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:92vw;display:flex;align-items:center;gap:12px;white-space:nowrap}
+#toast button{color:#b9b3ff;font-weight:800;padding:6px 8px;border-radius:8px;background:#ffffff14}
 @media(min-width:900px){#toast{bottom:24px}}
 </style>
 <div id="ov" hidden><div id="md" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mh"><h2 id="mt"></h2><button class="mx" id="mxb" aria-label="Sluiten"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="mb" id="mb"></div></div></div>
@@ -311,7 +373,8 @@ const hm=h=>{if(!isFinite(h)||h<=0)return'0:00';const m=Math.round(h*60);return 
 const dms=(v,pos,neg,w)=>{const s=v<0?neg:pos;v=Math.abs(v);const d=Math.floor(v),m=(v-d)*60;return String(d).padStart(w,'0')+'°'+m.toFixed(3).padStart(6,'0')+"' "+s};
 const fmtLL=p=>dms(p.lat,'N','S',2)+'  '+dms(p.lon,'E','W',3);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
-const toast=t=>{const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)};
+const toast=(t,act)=>{const e=$('toast');e.innerHTML='<span>'+esc(t)+'</span>'+(act?`<button type="button">${esc(act[0])}</button>`:'');e.hidden=false;
+  if(act)e.querySelector('button').onclick=()=>{e.hidden=true;act[1]()};clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,act?4000:2600)};
 const mobile=()=>!matchMedia('(min-width:900px)').matches;
 const ICON={
   plus:'<path d="M12 5v14M5 12h14"/>',list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',save:'<path d="M5 3h11l3 3v15H5Z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/>',
@@ -360,7 +423,9 @@ function addPoint(w,at){
   const P=task.pts;
   if(at==null&&P.length&&same(P[P.length-1],w))return toast('Dit punt staat al als laatste in de taak');
   snap();const p=toPt(w);if(at==null)P.push(p);else P.splice(at,0,p);update();
-  if(at==null&&P.length>=3&&same(P[0],p))toast('Taak gesloten · finish op de start');
+  const U=['Ongedaan',undo];
+  if(at==null&&P.length>=3&&same(P[0],p))toast('Taak gesloten · '+km1(nominal())+' km',U);
+  else toast((P.length===1?'Start: ':'Toegevoegd: ')+p.name,U);
 }
 function closeTask(){const P=task.pts;if(P.length<2)return toast('Voeg eerst start en een keerpunt toe');if(isClosed())return toast('Taak is al gesloten');addPoint(P[0])}
 
@@ -462,10 +527,21 @@ function wpPopup(w){
   return `<div class="pop"><h3>${esc(w.name)}</h3><div class="ty">${esc(STYLE[w.style]||'Punt')}</div><table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</table><div class="acts">${acts}</div></div>`;
 }
 const POPO={maxWidth:300,autoPanPaddingTopLeft:[10,80],autoPanPaddingBottomRight:[10,160]};
+let quick=LS.get('ts.quick',true);
+function wpInfo(w){
+  const pop=L.popup(POPO).setLatLng([w.lat,w.lon]).setContent(wpPopup(w)).openOn(map);
+  pop.getElement().querySelector('.acts').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;map.closePopup();
+    const a=b.dataset.a;if(a==='close')closeTask();else addPoint(w,a==='before'?Math.max(0,task.pts.length-1):null)};
+}
+function wpTap(w){
+  if(!quick)return wpInfo(w);
+  const P=task.pts;
+  if(P.length>=2&&same(P[0],w)&&!isClosed())return closeTask();
+  addPoint(w);
+}
 function bindWp(m,w){
-  m.bindPopup(()=>wpPopup(w),POPO);
-  m.on('popupopen',e=>{e.popup.getElement().querySelector('.acts').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;map.closePopup();
-    const a=b.dataset.a;if(a==='close')closeTask();else addPoint(w,a==='before'?Math.max(0,task.pts.length-1):null)}});
+  m.on('click',e=>{L.DomEvent.stop(e);wpTap(w)});
+  m.on('contextmenu',e=>{L.DomEvent.stop(e);wpInfo(w)});
   if(!mobile())m.bindTooltip(esc(w.name),{direction:'right'});
 }
 function drawWps(){
@@ -519,7 +595,8 @@ function drawTask(opt){
     if(closed&&i===n-1)return;
     const lbl=i===0?(closed?'S/F':'S'):p.role==='finish'?'F':i,sz=closed&&i===0?40:34;
     const m=L.marker(LL(p),{draggable:true,autoPan:true,icon:L.divIcon({className:'tpn',html:lbl,iconSize:[sz,sz]}),zIndexOffset:1000}).addTo(taskLayer);
-    m.on('click',e=>{L.DomEvent.stopPropagation(e);tpPopup(i)});
+    m.on('click',e=>{L.DomEvent.stopPropagation(e);if(quick&&i===0&&n>=2&&!closed)return closeTask();tpPopup(i)});
+    m.on('contextmenu',e=>{L.DomEvent.stop(e);tpPopup(i)});
     m.on('dragend',e=>{const ll=e.target.getLatLng(),w=snapWp(ll);snap();
       const np=w?toPt(w):{name:'Punt '+(i+1),code:'P'+(i+1),lat:ll.lat,lon:ll.lng,elev:0,style:1,rw:null,free:true};
       Object.assign(p,np);if(closed&&i===0)Object.assign(P[n-1],np);update()});
@@ -575,7 +652,7 @@ map.on('contextmenu',e=>posPopup(e,true));
 
 /* ================= luchtruim ================= */
 let air=[],baseAir=[],userAir=[],airKey=LS.get('ts.aipkey','');
-const AC={R:'#e2001a',P:'#e2001a',Q:'#e2001a',CTR:'#e2001a',A:'#1f4fd1',B:'#1f4fd1',C:'#1f4fd1',D:'#1f4fd1',E:'#2b8a3e',F:'#2b8a3e',G:'#7a8a99',TMZ:'#7b3fd0',RMZ:'#7b3fd0',W:'#d97706',GP:'#d97706'};
+const AC={R:'#e2001a',P:'#e2001a',Q:'#e2001a',CTR:'#e2001a',A:'#1f4fd1',B:'#1f4fd1',C:'#1f4fd1',D:'#1f4fd1',E:'#2b8a3e',F:'#2b8a3e',G:'#7a8a99',TMZ:'#7b3fd0',RMZ:'#7b3fd0',W:'#d97706',GP:'#d97706',GSEC:'#16a300'};
 const acol=c=>AC[String(c).toUpperCase()]||'#d97706';
 function oaCoord(s){
   const m=/(\d+):(\d+(?:\.\d+)?)(?::(\d+(?:\.\d+)?))?\s*([NS])[\s,]*(\d+):(\d+(?:\.\d+)?)(?::(\d+(?:\.\d+)?))?\s*([EW])/i.exec(s);
@@ -613,8 +690,8 @@ function airAt(q){return air.filter(a=>a.bb[0]<=q.lat&&q.lat<=a.bb[2]&&a.bb[1]<=
 function buildAir(){
   airLayer.clearLayers();
   if(airKey)airLayer.addLayer(L.tileLayer('https://api.tiles.openaip.net/api/data/openaip/{z}/{x}/{y}.png?apiKey='+encodeURIComponent(airKey),{minZoom:4,maxZoom:14,pane:'airPane',attribution:'Luchtruim © openAIP'}));
-  for(const a of air){const c=acol(a.cls),danger=/^[RPQ]$/i.test(a.cls);
-    L.polygon(a.pts.map(LL),{renderer:cv,pane:'airPane',color:c,weight:danger?2:1.6,dashArray:danger?'6 4':null,fillColor:c,fillOpacity:.07,interactive:false}).addTo(airLayer)}
+  for(const a of air){const c=acol(a.cls),cl=String(a.cls).toUpperCase(),danger=/^[RP]$/.test(cl),minor=/^(Q|GSEC|W|E|F|G)$/.test(cl);
+    L.polygon(a.pts.map(LL),{renderer:cv,pane:'airPane',color:c,weight:minor?1:danger?1.8:1.5,opacity:minor?.55:.85,dashArray:(danger||cl==='Q')?'6 4':null,fillColor:c,fillOpacity:minor?0:.05,interactive:false}).addTo(airLayer)}
 }
 function applyLayers(){
   lay.air&&(air.length||airKey)?map.addLayer(airLayer):map.removeLayer(airLayer);
@@ -648,6 +725,26 @@ async function loadData(){
   air=[...baseAir,...userAir];buildAir();applyLayers();update();
 }
 
+/* ================= wind, zon, route ================= */
+let wind=LS.get('ts.wind',{d:270,s:0});
+function legTime(a,b,V){const d=dist(a,b);if(d<.01)return{t:0,gs:V};const c=brg(a,b),ang=rad(wind.d+180-c),al=wind.s*Math.cos(ang),cr=wind.s*Math.sin(ang);
+  const gs=Math.max(10,Math.sqrt(Math.max(0,V*V-cr*cr))+al);return{t:d/gs,gs}}
+function sunTimes(lat,lon,date){
+  const J=date.getTime()/864e5+2440587.5,n=Math.round(J-2451545+.0008),Js=n-lon/360,M=(357.5291+.98560028*Js)%360,Mr=rad(M);
+  const C=1.9148*Math.sin(Mr)+.02*Math.sin(2*Mr)+.0003*Math.sin(3*Mr),lam=rad((M+C+282.9372)%360);
+  const Jt=2451545+Js+.0053*Math.sin(Mr)-.0069*Math.sin(2*lam),dec=Math.asin(Math.sin(lam)*Math.sin(rad(23.44)));
+  const cw=(Math.sin(rad(-.833))-Math.sin(rad(lat))*Math.sin(dec))/(Math.cos(rad(lat))*Math.cos(dec));if(Math.abs(cw)>1)return null;
+  const w=deg(Math.acos(cw)),f=j=>new Date((j-2440587.5)*864e5).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
+  return{rise:f(Jt-w/360),set:f(Jt+w/360)};
+}
+function routeAir(){
+  const P=task.pts,found=new Map();if(P.length<2||!air.length)return[];
+  for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],d=dist(a,b),c=brg(a,b),steps=Math.max(1,Math.ceil(d/1.5));
+    for(let s=0;s<=steps;s++){const q=dest(a,c,d*s/steps);for(const x of airAt(q))if(!found.has(x))found.set(x,i)}}
+  const rank=c=>/^(P|R|CTR|D)$/i.test(c)?0:/^(C|TMZ|RMZ|Q|W)$/i.test(c)?1:2;
+  return[...found].map(([x,leg])=>Object.assign(Object.create(x),{leg})).sort((x,y)=>rank(x.cls)-rank(y.cls)||x.leg-y.leg);
+}
+
 /* ================= paneel ================= */
 const roleTxt={start:'Start',tp:'Keerpunt',finish:'Finish'};
 function renderPanel(opt,mx,hint){
@@ -669,22 +766,44 @@ function renderPanel(opt,mx,hint){
   const nom=nominal(),spd=+$('spd').value||90;
   $('dOpt').textContent=km(opt.d)+' km';$('dNom').textContent=km(nom)+' km';
   $('sType').textContent=TT[task.type];
+  /* benen met wind */
+  let tot=0;const rows=[];
+  for(let i=1;i<n;i++){const a=opt.pos[i-1],b=opt.pos[i],d=dist(a,b),c=brg(P[i-1],P[i]),lt=legTime(a,b,spd);tot+=lt.t;
+    rows.push(`<tr><td><b>${i}. ${esc(P[i].name)}</b><small>van ${esc(P[i-1].name)}</small></td><td>${km(dist(P[i-1],P[i]))}</td><td>${String(Math.round(c)).padStart(3,'0')}°</td><td>${hm(lt.t)}${wind.s?`<span class="${lt.gs<spd?'hw':'tw'}">${Math.round(lt.gs)} km/u</span>`:''}</td></tr>`)}
+  $('legSec').hidden=n<2;$('legBody').innerHTML=rows.join('');
+  $('legSum').textContent=n>1?`${n-1} benen${wind.s?` · wind ${String(wind.d).padStart(3,'0')}°/${wind.s}`:''}`:'';
+  /* zon */
+  const st=n?sunTimes(P[0].lat,P[0].lon,new Date()):null;
+  $('dSun').textContent=st?st.set:'–';
   if(task.type==='AAT'){
     $('sDist').innerHTML=`${km(opt.d)}–${km(mx.d)}<small>km</small>`;
     const h=task.aat/60;$('tLab').textContent='Nodige km/u';
     $('dTime').textContent=n>1?`${Math.round(opt.d/h)}–${Math.round(mx.d/h)}`:'0';
-    $('sTime').textContent=n>1?`Min. tijd ${hm(h)}`:'Tik een vliegveld aan';
+    $('sTime').innerHTML=`${hm(h)}<small>min. tijd</small>`;
+    $('sInfo').textContent=n>1?`${n-1} benen · ${Math.round(opt.d/h)}–${Math.round(mx.d/h)} km/u nodig`:n?'Voeg een gebied toe':'Tik een vliegveld aan';
   }else{
     $('sDist').innerHTML=`${km1(nom)}<small>km</small>`;
-    $('tLab').textContent='Taaktijd';$('dTime').textContent=hm(opt.d/spd);
-    $('sTime').textContent=n>1?`${hm(opt.d/spd)} bij ${spd} km/u`:n?'Voeg een keerpunt toe':'Tik een vliegveld aan';
+    $('tLab').textContent='Taaktijd';$('dTime').textContent=hm(tot);
+    $('sTime').innerHTML=n>1?`${hm(tot)}<small>${spd} km/u${wind.s?' + wind':''}</small>`:'0:00';
+    $('sInfo').textContent=n>1?`${n-1} ${n-1===1?'been':'benen'}${closed?' · gesloten':''}${st?' · zon onder '+st.set:''}`:n?'Tik het volgende punt aan':'Tik een vliegveld aan als start';
   }
+  /* luchtruim op de route */
+  const ra=routeAir();
+  const imp=ra.filter(a=>/^(P|R|CTR|D|TMZ|RMZ)$/i.test(a.cls));
+  $('sAir').hidden=!imp.length;$('sAir').textContent=imp.length+' luchtruim'+(imp.length===1?'':'en')+' op route';
+  $('asSec').hidden=!ra.length;$('asCnt').textContent=ra.length?ra.length+'':'';
+  $('asList').innerHTML=ra.map((a,i)=>`<li><button data-as="${i}"><span class="cls" style="background:${acol(a.cls)}">${esc(a.cls)}</span><span><b>${esc(a.name||'Zonder naam')}</b><small>${esc(a.lo)} – ${esc(a.hi)} · been ${a.leg}</small></span></button></li>`).join('');
+  routeAirCache=ra;
   const f=findFAI();
   $('sFai').className='chip '+(f?'ok':hint?(hint.ok?'maybe':'no'):'');
   $('sFai').hidden=!(f||hint);
   $('sFai').textContent=f?`FAI-driehoek ${km1(f.T)} km`:hint?(hint.ok?`FAI mogelijk ${km1(hint.T)} km`:'Geen FAI-driehoek'):'';
   $('srcNote').textContent=`Punten: ${wpSrc} (${wps.length}) · Luchtruim: ${air.length} gebieden${airKey?' + openAIP':''}`;
 }
+let routeAirCache=[];
+$('asList').addEventListener('click',e=>{const b=e.target.closest('[data-as]');if(!b)return;const a=routeAirCache[+b.dataset.as];
+  map.flyToBounds([[a.bb[0],a.bb[1]],[a.bb[2],a.bb[3]]],{padding:[40,40],maxZoom:12,duration:.6});if(mobile())setSheet(0);
+  const pl=L.polygon(a.pts.map(LL),{color:'#fff',weight:5,opacity:.9,fill:false,interactive:false}).addTo(map);setTimeout(()=>map.removeLayer(pl),2500)});
 $('plist').addEventListener('change',e=>{const t=e.target,i=+t.dataset.i,k=t.dataset.k;if(!k)return;const p=task.pts[i];snap();
   if(k==='t'){p.z={t:t.value,r:defR(t.value,p.role)}}else{const v=parseFloat(String(t.value).replace(',','.'));if(v>0)p.z.r=v}update()});
 $('plist').addEventListener('click',e=>{
@@ -705,7 +824,7 @@ const sheet=$('sheet'),sh=$('sh');let sIdx=0;
 function stops(){const H=sheet.offsetHeight,vh=innerHeight;return[H-sh.offsetHeight-8,Math.max(0,H-vh*.55),0]}
 function setSheet(i,anim=true){if(!mobile()){sheet.style.transform='';return}sIdx=i;sheet.classList.toggle('anim',anim);sheet.style.transform=`translateY(${stops()[i]}px)`}
 let drag=null;
-sh.addEventListener('pointerdown',e=>{if(!mobile())return;drag={y:e.clientY,t:stops()[sIdx],moved:false,time:Date.now()};sheet.classList.remove('anim');try{sh.setPointerCapture(e.pointerId)}catch(_){}});
+sh.addEventListener('pointerdown',e=>{if(!mobile()||e.target.closest('button'))return;drag={y:e.clientY,t:stops()[sIdx],moved:false,time:Date.now()};sheet.classList.remove('anim');try{sh.setPointerCapture(e.pointerId)}catch(_){}});
 sh.addEventListener('pointermove',e=>{if(!drag)return;const dy=e.clientY-drag.y;if(Math.abs(dy)>6)drag.moved=true;const st=stops();sheet.style.transform=`translateY(${Math.min(st[0],Math.max(0,drag.t+dy))}px)`});
 sh.addEventListener('pointerup',e=>{if(!drag)return;const dy=e.clientY-drag.y,v=dy/Math.max(1,Date.now()-drag.time);const st=stops();
   if(!drag.moved)setSheet(sIdx===0?1:sIdx===1?2:0);
@@ -713,7 +832,7 @@ sh.addEventListener('pointerup',e=>{if(!drag)return;const dy=e.clientY-drag.y,v=
   else{const y=drag.t+dy;let bi=0;st.forEach((s,i)=>{if(Math.abs(s-y)<Math.abs(st[bi]-y))bi=i});setSheet(bi)}
   drag=null});
 sh.addEventListener('pointercancel',()=>{if(drag){setSheet(sIdx);drag=null}});
-sh.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(sIdx===2?0:sIdx+1)}});
+sh.addEventListener('keydown',e=>{if(e.target!==sh)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(sIdx===2?0:sIdx+1)}});
 sh.tabIndex=0;sh.setAttribute('role','button');sh.setAttribute('aria-label','Taakpaneel openen of sluiten');
 $('q').addEventListener('focus',()=>{if(mobile()&&sIdx<2)setSheet(2)});
 addEventListener('resize',()=>{map.invalidateSize();setSheet(sIdx,false)});
@@ -747,6 +866,70 @@ map.on('locationerror',()=>toast('Locatie niet beschikbaar'));
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();undo()}if(e.key==='Escape')closeModal()});
 function saveTask(){if(task.pts.length<2)return toast('Taak heeft minstens 2 punten nodig');const all=LS.get('ts.tasks',[]);const i=all.findIndex(t=>t.id===task.id);const rec={id:task.id,name:task.name,saved:Date.now(),task};if(i>=0)all[i]=rec;else all.unshift(rec);LS.set('ts.tasks',all);toast('Taak opgeslagen')}
 $('bSave').onclick=saveTask;
+/* snelknoppen */
+const setQuick=v=>{quick=v;LS.set('ts.quick',v);$('qAdd').setAttribute('aria-pressed',v)};setQuick(quick);
+$('qAdd').onclick=()=>{setQuick(!quick);toast(quick?'Snel toevoegen aan: één tik zet een punt in de taak':'Snel toevoegen uit: tik toont eerst info')};
+$('qExp').onclick=exportDlg;
+$('qGen').onclick=()=>genDlg();
+$('qShare').onclick=shareTask;
+$('wDir').value=wind.d;$('wSpd').value=wind.s;
+for(const id of['wDir','wSpd'])$(id).addEventListener('input',()=>{wind={d:((+$('wDir').value||0)%360+360)%360,s:Math.max(0,+$('wSpd').value||0)};LS.set('ts.wind',wind);update()});
+
+/* ---------- deellink ---------- */
+const b64u={enc:s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),dec:s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))))};
+function taskCode(){return b64u.enc(JSON.stringify({n:task.name,y:task.type,a:task.aat,p:task.pts.map(p=>[p.name,+p.lat.toFixed(5),+p.lon.toFixed(5),p.z.t,p.z.r,p.style,p.code||'',Math.round(p.elev||0),p.rw??null])}))}
+function codeTask(c){const o=JSON.parse(b64u.dec(c));return{...newTask(),name:o.n||'Gedeelde taak',type:o.y||'RT',aat:o.a||180,pts:o.p.map(a=>({name:a[0],lat:a[1],lon:a[2],z:{t:a[3],r:a[4]},style:a[5]||1,code:a[6]||'',elev:a[7]||0,rw:a[8]??null,role:null}))}}
+async function shareTask(){
+  if(task.pts.length<2)return toast('Maak eerst een taak');
+  const url=location.origin+location.pathname+'?t='+taskCode();
+  try{if(navigator.share){await navigator.share({title:task.name,text:`Zweefvliegtaak ${task.name} · ${km1(nominal())} km`,url});return}}catch(e){if(e.name==='AbortError')return}
+  copyText(url);toast('Link gekopieerd');
+}
+
+/* ---------- taakgenerator ---------- */
+let gen=Object.assign({T:300,type:'fai',head:null,rot:'cw',start:null},LS.get('ts.gen',{}));
+function genRun(S,T,type,head,rot){
+  const heads=head==null?[0,45,90,135,180,225,270,315]:[head],R=Math.max(4,T*.07),res=[],seen=new Set();
+  const pool=wps.filter(w=>w.style!==3&&dist(w,S)>2);
+  const near=c=>{const out=[];for(const w of pool){const d=dist(w,c);if(d<R)out.push([d,w])}return out.sort((a,b)=>a[0]-b[0]).slice(0,14)};
+  for(const h of heads){
+    if(type==='oar'){for(const [dv,c] of near(dest(S,h,T/2))){const tot=2*dist(S,c),k=c.name;if(seen.has(k))continue;seen.add(k);res.push({pts:[S,c,S],T:tot,fai:false,score:Math.abs(tot-T)/T+dv/T})}}
+    else{const L1=T/3,turn=rot==='cw'?120:-120,A=dest(S,h,L1),B=dest(A,h+turn,L1),cA=near(A),cB=near(B);
+      for(const [da,a] of cA)for(const [db,b] of cB){if(a===b||dist(a,b)<2)continue;const x=dist(S,a),y=dist(a,b),z=dist(b,S),tot=x+y+z;
+        const fai=isFAI(x,y,z);if(type==='fai'&&!fai)continue;const k=a.name+'|'+b.name;if(seen.has(k))continue;seen.add(k);
+        res.push({pts:[S,a,b,S],T:tot,fai,score:Math.abs(tot-T)/T+(da+db)/T*.5+(fai?0:.05)})}}
+  }
+  return res.sort((a,b)=>a.score-b.score).slice(0,8);
+}
+function genDlg(){
+  const c=map.getCenter(),cc={lat:c.lat,lon:c.lng};
+  const afs=wps.filter(w=>isAF(w.style)).map(w=>[dist(w,cc),w]).sort((a,b)=>a[0]-b[0]).slice(0,80).map(x=>x[1]);
+  const P0=task.pts[0],nearP=w=>P0&&dist(w,P0)<1.5;if(P0&&!afs.some(nearP)){const m=wps.find(w=>isAF(w.style)&&nearP(w));if(m)afs.unshift(m)}
+  const sel=afs.find(nearP)||afs[0];
+  const H=[['NW',315],['N',0],['NO',45],['W',270],['Alle',null],['O',90],['ZW',225],['Z',180],['ZO',135]];
+  openModal('Taakgenerator',`<p class="lab" style="margin-top:0">Kies start, afstand en richting. De generator zoekt echte keerpunten die de taak zo dicht mogelijk benaderen.</p>
+   <h3>Start</h3><select id="gS" aria-label="Startveld">${afs.map((w,i)=>`<option value="${i}"${w===sel?' selected':''}>${esc(w.name)}${w.code?' · '+esc(w.code):''}</option>`).join('')}</select>
+   <h3>Soort taak</h3><div class="seg2" id="gTy"><button data-v="fai" aria-pressed="${gen.type==='fai'}">FAI-driehoek</button><button data-v="oar" aria-pressed="${gen.type==='oar'}">Heen en terug</button></div>
+   <h3>Afstand</h3><div class="rng"><input type="range" id="gT" min="50" max="1000" step="10" value="${gen.T}" aria-label="Afstand in km"><b id="gTv">${gen.T} km</b></div>
+   <div class="tabs" id="gPre">${[100,200,300,500,750].map(v=>`<button data-v="${v}">${v}</button>`).join('')}</div>
+   <h3>Eerste been richting</h3><div class="comp" id="gH">${H.map(([l,v])=>`<button data-v="${v}" aria-pressed="${String(gen.head)===String(v)}">${l}</button>`).join('')}</div>
+   <div id="gRotW"><h3>Draairichting</h3><div class="seg2" id="gRot"><button data-v="cw" aria-pressed="${gen.rot==='cw'}">Rechtsom</button><button data-v="ccw" aria-pressed="${gen.rot==='ccw'}">Linksom</button></div></div>
+   <div class="row"><button class="btn pri" id="gGo">Taken zoeken</button></div>
+   <ul class="gres" id="gRes"></ul>`,()=>{
+    const pick=(id,key,parse)=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;gen[key]=parse(b.dataset.v);$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('gRotW').hidden=gen.type==='oar'};
+    pick('gTy','type',v=>v);pick('gH','head',v=>v==='null'?null:+v);pick('gRot','rot',v=>v);$('gRotW').hidden=gen.type==='oar';
+    const setT=v=>{gen.T=+v;$('gT').value=v;$('gTv').textContent=v+' km'};
+    $('gT').oninput=e=>setT(e.target.value);$('gPre').onclick=e=>{const b=e.target.closest('button');if(b)setT(b.dataset.v)};
+    $('gGo').onclick=()=>{LS.set('ts.gen',gen);const S=afs[+$('gS').value];if(!S)return toast('Geen startveld gevonden');
+      $('gRes').innerHTML='<li class="lab">Zoeken…</li>';
+      setTimeout(()=>{const r=genRun(S,gen.T,gen.type,gen.head,gen.rot);genCache=r;
+        $('gRes').innerHTML=r.length?r.map((x,i)=>`<li><button data-g="${i}"><b>${km1(x.T)} km${x.fai?' · FAI':''}</b><span>${x.pts.slice(1,-1).map(p=>esc(p.name)).join(' → ')}</span><small>${esc(S.name)} → … → ${esc(S.name)} · ${x.pts.length-2} keerpunt${x.pts.length>3?'en':''}</small></button></li>`).join(''):'<li class="lab">Niets gevonden. Probeer een andere afstand of richting "Alle".</li>';
+        $('gRes').scrollIntoView({behavior:'smooth',block:'start'})},30)};
+    $('gRes').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const r=genCache[+b.dataset.g];snap();
+      if(task.type==='AAT')task.type='RT';task.pts=r.pts.map(toPt);task.name=`${r.pts[0].name} ${gen.type==='oar'?'H&T':'FAI'} ${Math.round(r.T)} km`;update();closeModal();fit(true);toast('Taak gemaakt · '+km1(r.T)+' km',['Ongedaan',undo])};
+  });
+}
+let genCache=[];
 
 /* ================= modale panelen ================= */
 const ov=$('ov'),mb=$('mb');let lastFocus=null;
@@ -907,7 +1090,9 @@ function fit(anim){if(!task.pts.length)return;const b=L.latLngBounds(task.pts.ma
 /* ================= start ================= */
 function start(d){
   sp('Taak laden…',6);
-  const saved=d?.task||LS.get('ts.cur',null);
+  let saved=d?.task||LS.get('ts.cur',null),shared=false;
+  try{const c=new URLSearchParams(location.search).get('t');if(c){saved=codeTask(c);shared=true;history.replaceState(null,'',location.pathname)}}catch(e){toast('Deellink kon niet worden gelezen')}
+  if(shared)setTimeout(()=>toast('Gedeelde taak geopend: '+task.name),1800);
   if(saved&&Array.isArray(saved.pts))task={...newTask(),...saved};
   else{const f=n=>SAMPLE.find(w=>w.name===n);[f('Terlet'),f('Zwolle'),f('Enschede'),f('Terlet')].forEach(w=>task.pts.push(toPt(w)));task.name='Voorbeeld: Terlet driehoek'}
   const at=LS.get('ts.airtxt',null);if(at)loadAirText(at,'',true);
