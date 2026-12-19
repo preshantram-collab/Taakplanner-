@@ -327,14 +327,18 @@ body.pOn #sheet{transform:translateY(105%)!important;transition:transform .35s v
 .ph{display:flex;align-items:center;gap:8px}
 .ph .pt1{flex:1;min-width:0}
 .ph b{display:block;font-size:17px;font-weight:600;color:var(--strong)}
-#pInfo{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+#pInfo{display:block;margin-top:4px;font-size:13.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 .pbtn{width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--ink);flex:none}
 .pbtn.on{background:var(--grad);color:#fff}
 .pbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
-#pChart{position:relative;margin-top:8px;height:190px;border-radius:12px;background:var(--soft);overflow:hidden}
+#pChart{position:relative;margin-top:10px;height:min(300px,38dvh);border-radius:14px;background:var(--soft);overflow:hidden;touch-action:none}
+#pOv{display:block;width:100%;height:34px;margin-top:8px;border-radius:10px;background:var(--soft);touch-action:none;cursor:pointer}
+.pz{display:flex;background:var(--soft);border-radius:999px;flex:none}
+.pz button{width:38px;height:40px;display:grid;place-items:center;color:var(--ink);font:700 20px var(--num)}
+.pz span{align-self:center;font:700 13px var(--num);color:var(--mute);min-width:38px;text-align:center}
 #pSvg{position:absolute;inset:0;width:100%;height:100%}
 #pSvg text{font-family:Barlow,sans-serif}
-#pR{width:100%;margin:12px 0 4px;accent-color:#3d7bff;height:28px}
+#pR{width:100%;margin:8px 0 2px;accent-color:#3d7bff;height:28px}
 .pas{display:flex;gap:6px;flex-wrap:wrap;min-height:28px}
 .pas span{font-size:13px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--ink);display:inline-flex;gap:6px;align-items:center;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .pas span i{width:9px;height:9px;border-radius:2px;flex:none}
@@ -344,10 +348,13 @@ body.pOn #sheet{transform:translateY(105%)!important;transition:transform .35s v
 .glider svg{width:100%;height:100%}
 </style>
 <section id="prof" hidden aria-label="Doorsnede">
-  <div class="ph"><div class="pt1"><b>Doorsnede</b><span id="pInfo">Laden…</span></div>
+  <div class="ph"><div class="pt1"><b>Doorsnede</b></div>
+    <div class="pz"><button id="pZo" aria-label="Uitzoomen">−</button><span id="pZv">20 km</span><button id="pZi" aria-label="Inzoomen">+</button></div>
     <button class="pbtn" id="pPlay" aria-label="Afspelen"><svg viewBox="0 0 24 24"><path d="M7 5v14l12-7Z" fill="currentColor"/></svg></button>
     <button class="pbtn" id="pX" aria-label="Doorsnede sluiten"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <span id="pInfo">Laden…</span>
   <div id="pChart"><svg id="pSvg" aria-hidden="true"></svg></div>
+  <svg id="pOv" aria-label="Overzicht van de hele route"></svg>
   <input type="range" id="pR" min="0" max="100" step="0.1" value="0" aria-label="Positie op de route">
   <div class="pas" id="pAs"></div>
 </section>
@@ -501,7 +508,7 @@ const ICON={
 const ico=k=>`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
 
 /* ================= automatisch bijwerken ================= */
-const APP_VERSION='2026.12.19-13';
+const APP_VERSION='2026.12.19-14';
 async function checkUpdate(){
   try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
     if(v&&v!==APP_VERSION&&ov.hidden&&!drag){LS.set('ts.updated',v);location.replace(location.pathname+'?v='+encodeURIComponent(v))}}catch(e){}
@@ -1036,13 +1043,16 @@ function altM(str,ter){
   if(/AGL|GND|SFC|ASFC/.test(u))v+=ter;
   return v;
 }
-let prof=null,glM=null,playing=0;
+let prof=null,glM=null,playing=0,hlLayer=L.layerGroup().addTo(map),hlKey='';
+const WINS=[5,10,20,40,80];let winI=LS.get('ts.pwin',2);
 function routeSamples(){
   const P=task.pts,legs=[];let tot=0;
   for(let i=1;i<P.length;i++){const d=dist(P[i-1],P[i]);legs.push({a:P[i-1],b:P[i],d,c:brg(P[i-1],P[i]),s:tot});tot+=d}
-  const N=Math.min(400,Math.max(60,Math.round(tot/1))),out=[];
-  for(let k=0;k<=N;k++){const d=tot*k/N;let L=legs.find(l=>d<=l.s+l.d+1e-9)||legs[legs.length-1];const q=dest(L.a,L.c,Math.min(L.d,d-L.s));out.push({d,lat:q.lat,lon:q.lon,leg:legs.indexOf(L)+1,c:L.c,ter:0})}
-  return{legs,tot,smp:out};
+  const legAt=d=>legs.find(l=>d<=l.s+l.d+1e-9)||legs[legs.length-1];
+  const pt=d=>{const l=legAt(d);const q=dest(l.a,l.c,Math.max(0,Math.min(l.d,d-l.s)));return{d,lat:q.lat,lon:q.lon,leg:legs.indexOf(l)+1,c:l.c}};
+  const step=Math.max(.2,tot/1500),smp=[];for(let d=0;d<=tot+1e-9;d+=step)smp.push(pt(Math.min(d,tot)));
+  const NT=Math.min(300,Math.max(40,Math.round(tot))),tsm=[];for(let k=0;k<=NT;k++)tsm.push(pt(tot*k/NT));
+  return{legs,tot,step,smp,tsm,ter:null,pt};
 }
 const terCache=new Map();
 async function terrain(smp){
@@ -1053,71 +1063,105 @@ async function terrain(smp){
     if(!r.ok)throw new Error('elev');const j=await r.json();res.push(...j.elevation)}
   terCache.set(key,res);return res;
 }
+function terAt(d){if(!prof||!prof.ter)return 0;const n=prof.ter.length-1,f=Math.max(0,Math.min(n,d/prof.tot*n)),i=Math.floor(f),k=f-i;return prof.ter[i]*(1-k)+(prof.ter[Math.min(n,i+1)]??0)*k}
 async function openProf(){
   if(task.pts.length<2)return toast('Maak eerst een taak');
+  const keep=prof?+$('pR').value:0;
   document.body.classList.add('pOn');$('prof').hidden=false;map.closePopup();
-  prof=routeSamples();$('pR').max=prof.tot.toFixed(1);$('pR').value=0;
-  prof.smp.forEach(p=>{p.air=airAt(p)});
-  drawProf();setCursor(0);
-  try{const t=await terrain(prof.smp);if(!prof)return;prof.smp.forEach((p,i)=>p.ter=t[i]||0);prof.terOk=true}catch(e){if(prof)prof.terOk=false}
-  if(prof){drawProf();setCursor(+$('pR').value)}
+  prof=routeSamples();prof.smp.forEach(p=>{p.air=airAt(p)});
+  $('pR').max=prof.tot.toFixed(1);const d=Math.min(keep,prof.tot);$('pR').value=d;$('pZv').textContent=WINS[winI]+' km';
+  if(!glM||!keep)map.setView([prof.smp[0].lat,prof.smp[0].lon],Math.max(map.getZoom(),10),{animate:false});
+  setCursor(d);
+  try{const t=await terrain(prof.tsm);if(!prof)return;prof.ter=t;prof.terOk=true}catch(e){if(prof)prof.terOk=false}
+  if(prof)setCursor(+$('pR').value);
 }
-function closeProf(){stopPlay();document.body.classList.remove('pOn');$('prof').hidden=true;prof=null;if(glM){map.removeLayer(glM);glM=null}setSheet(0,false)}
-function drawProf(){
-  const svg=$('pSvg'),W=svg.clientWidth||340,H=svg.clientHeight||190,pl=34,pr=8,pt=8,pb=18;
-  const S=prof.smp,tot=prof.tot||1,terMax=Math.max(0,...S.map(p=>p.ter));
-  const yMax=Math.max(2500,Math.ceil((terMax+1200)/500)*500);
-  const X=d=>pl+(W-pl-pr)*d/tot,Y=a=>pt+(H-pt-pb)*(1-Math.max(0,Math.min(a,yMax))/yMax);
-  prof.X=X;prof.Y=Y;prof.yMax=yMax;
-  let g='';
-  for(let a=500;a<=yMax;a+=500){const y=Y(a);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`;if(a%1000===0)g+=`<text x="${pl-4}" y="${y+4}" text-anchor="end" font-size="10" fill="var(--mute)">${a/1000}k</text>`}
-  /* luchtruim als banden langs de route */
+function closeProf(){stopPlay();document.body.classList.remove('pOn');$('prof').hidden=true;prof=null;hlLayer.clearLayers();hlKey='';if(glM){map.removeLayer(glM);glM=null}setSheet(0,false)}
+const fmtAlt=s=>String(s||'').toUpperCase().replace(/\s+/g,' ').replace(/^(SFC|SURFACE)$/,'GND').replace(/(\d+)\s*FT\s*MSL/,'$1 ft').replace(/(\d+)\s*FT\s*(AGL|GND|SFC)/,'$1 ft AGL').replace(/^FL\s*0*(\d+)/,'FL$1');
+function drawProf(d,here){
+  const svg=$('pSvg'),W=svg.clientWidth||340,H=svg.clientHeight||260,pl=38,pr=40,pt=10,pb=20;
+  const win=WINS[winI],d0=d-win/2,d1=d+win/2,S=prof.smp;
+  const yMax=3500,X=x=>pl+(W-pl-pr)*(x-d0)/win,Y=a=>pt+(H-pt-pb)*(1-Math.max(0,Math.min(a,yMax))/yMax);
+  const yTop=Y(yMax),yBot=Y(0);
+  let g=`<defs><clipPath id="pClip"><rect x="${pl}" y="${pt}" width="${W-pl-pr}" height="${H-pt-pb}"/></clipPath></defs>`;
+  for(let a=500;a<yMax;a+=500){const y=Y(a);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${pl-5}" y="${y+4}" text-anchor="end" font-size="10.5" fill="var(--mute)">${a}</text>`}
+  for(const fl of[20,40,60,80,100]){const y=Y(fl*100*FT);g+=`<text x="${W-pr+5}" y="${y+4}" font-size="10.5" fill="var(--mute)">FL${fl}</text><line x1="${W-pr}" x2="${W-pr+3}" y1="${y}" y2="${y}" stroke="var(--mute)"/>`}
+  g+=`<text x="${pl-5}" y="${pt+9}" text-anchor="end" font-size="10" fill="var(--mute)">m</text>`;
+  /* luchtruim in venster */
+  const i0=Math.max(0,Math.floor((d0-prof.step)/prof.step)),i1=Math.min(S.length-1,Math.ceil((d1+prof.step)/prof.step));
   const runs=new Map();
-  S.forEach((p,i)=>{for(const a of p.air){let r=runs.get(a);if(!r||r.last!==i-1){r={a,segs:[...(r?r.segs:[]),[i,i]],last:i};runs.set(a,r)}else{r.segs[r.segs.length-1][1]=i;r.last=i}}});
-  const order=[...runs.values()].sort((x,y)=>altM(y.a.lo,0)-altM(x.a.lo,0));
-  let air='',lab='';
-  for(const r of order){const a=r.a,c=acol(a.cls);
-    for(const [i0,i1] of r.segs){
-      const idx=[];for(let i=i0;i<=i1;i++)idx.push(i);
-      const half=tot/(S.length-1)/2,xs=i=>X(Math.max(0,Math.min(tot,S[i].d+(i===i0?-half:i===i1?half:0))));
-      const top=idx.map(i=>`${xs(i).toFixed(1)},${Y(altM(a.hi,S[i].ter)).toFixed(1)}`),bot=idx.slice().reverse().map(i=>`${xs(i).toFixed(1)},${Y(altM(a.lo,S[i].ter)).toFixed(1)}`);
-      air+=`<polygon points="${top.concat(bot).join(' ')}" fill="${c}" fill-opacity=".18" stroke="${c}" stroke-width="1.3"${/^[RPQ]$/i.test(a.cls)?' stroke-dasharray="4 3"':''}/>`;
-      const w=xs(i1)-xs(i0),lo=Y(altM(a.lo,S[i0].ter)),hi=Y(altM(a.hi,S[i0].ter));
-      if(w>54&&lo-hi>14)lab+=`<text x="${((xs(i0)+xs(i1))/2).toFixed(1)}" y="${(Math.max(hi,pt)+Math.min(lo,H-pb))/2+4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${c}">${esc((a.cls+' '+(a.name||'')).slice(0,Math.floor(w/6)))}</text>`;
+  for(let i=i0;i<=i1;i++)for(const a of S[i].air){let r=runs.get(a);if(!r||r.last!==i-1){r={a,segs:[...(r?r.segs:[]),[i,i]],last:i};runs.set(a,r)}else{r.segs[r.segs.length-1][1]=i;r.last=i}}
+  const order=[...runs.values()].sort((x,y)=>(altM(y.a.hi,0)-altM(y.a.lo,0))-(altM(x.a.hi,0)-altM(x.a.lo,0)));
+  let air='',lab='',caps='';const hs=new Set(here),placed=[];
+  const free=(x,y,w,h)=>{if(placed.some(b=>x<b[0]+b[2]&&x+w>b[0]&&y<b[1]+b[3]&&y+h>b[1]))return false;placed.push([x,y,w,h]);return true};
+  for(const r of order){const a=r.a,c=acol(a.cls),on=hs.has(a),dash=/^[RPQ]$/i.test(a.cls)?' stroke-dasharray="5 3"':'';
+    for(const [s0,s1] of r.segs){
+      const xa=X(S[s0].d-prof.step/2),xb=X(S[s1].d+prof.step/2),idx=[];for(let i=s0;i<=s1;i++)idx.push(i);
+      const xs=i=>i===s0?xa:i===s1?xb:X(S[i].d);
+      const top=idx.map(i=>`${xs(i).toFixed(1)},${Y(altM(a.hi,terAt(S[i].d))).toFixed(1)}`),bot=idx.slice().reverse().map(i=>`${xs(i).toFixed(1)},${Y(altM(a.lo,terAt(S[i].d))).toFixed(1)}`);
+      air+=`<polygon points="${top.concat(bot).join(' ')}" fill="${c}" fill-opacity="${on?.34:.12}" stroke="${c}" stroke-width="${on?2.6:1.2}" stroke-opacity="${on?1:.75}"${dash}/>`;
+      const vx0=Math.max(xa,pl),vx1=Math.min(xb,W-pr),w=vx1-vx0,ht=Y(altM(a.lo,terAt(S[s0].d))),hh=Y(altM(a.hi,terAt(S[s0].d))),yt=Math.max(hh,yTop),yb=Math.min(ht,yBot),h=yb-yt;
+      if(altM(a.hi,0)>yMax&&w>20)caps+=`<text x="${(vx0+vx1)/2}" y="${yTop+11}" text-anchor="middle" font-size="10" fill="${c}">▲ ${esc(fmtAlt(a.hi))}</text>`;
+      if(w>64&&h>30){const cx=(vx0+vx1)/2,cy=(yt+yb)/2,mx=Math.floor(w/6.4),t1=(a.cls+' '+(a.name||'')).slice(0,mx),tw=Math.max(t1.length,14)*6.6;
+        if(free(cx-tw/2,cy-14,tw,30))lab+=`<text x="${cx}" y="${cy-2}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${c}">${esc((a.cls+' '+(a.name||'')).slice(0,mx))}</text><text x="${cx}" y="${cy+13}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)" fill-opacity=".8">${esc((fmtAlt(a.lo)+' – '+fmtAlt(a.hi)).slice(0,mx))}</text>`}
+      else if(w>40&&h>15&&free((vx0+vx1)/2-w/2,(yt+yb)/2-8,w,16))lab+=`<text x="${(vx0+vx1)/2}" y="${(yt+yb)/2+4}" text-anchor="middle" font-size="11" font-weight="700" fill="${c}">${esc((a.cls+' '+(a.name||'')).slice(0,Math.floor(w/6.4)))}</text>`;
     }}
   /* terrein */
-  const ter=`<path d="M${X(0)},${Y(0)} ${S.map(p=>`L${X(p.d).toFixed(1)},${Y(p.ter).toFixed(1)}`).join(' ')} L${X(tot)},${Y(0)}Z" fill="var(--mute)" fill-opacity=".28" stroke="var(--mute)" stroke-opacity=".6" stroke-width="1"/>`;
-  /* benen */
-  let legs='';prof.legs.forEach((l,i)=>{if(i>0){const x=X(l.s);legs+=`<line x1="${x}" x2="${x}" y1="${pt}" y2="${H-pb}" stroke="var(--ink)" stroke-opacity=".35" stroke-dasharray="3 3"/>`}
-    legs+=`<text x="${X(l.s+l.d/2)}" y="${H-5}" text-anchor="middle" font-size="10" fill="var(--mute)">been ${i+1}</text>`});
-  svg.innerHTML=g+air+ter+lab+legs+`<g id="pCur"><line y1="${pt}" y2="${H-pb}" stroke="#3d7bff" stroke-width="2"/><circle r="4" fill="#3d7bff" stroke="#fff" stroke-width="1.5"/></g>`;
+  const tx=[];for(let k=0;k<=60;k++){const x=d0+win*k/60;if(x<0||x>prof.tot)continue;tx.push(`${X(x).toFixed(1)},${Y(terAt(x)).toFixed(1)}`)}
+  const ter=tx.length?`<polygon points="${X(Math.max(0,d0))},${yBot} ${tx.join(' ')} ${X(Math.min(prof.tot,d1))},${yBot}" fill="#8a7a5c" fill-opacity=".45" stroke="#8a7a5c" stroke-width="1.2"/>`:'';
+  /* route-einden en keerpunten */
+  let marks='';if(d0<0)marks+=`<rect x="${pl}" y="${pt}" width="${X(0)-pl}" height="${H-pt-pb}" fill="var(--card)" fill-opacity=".6"/>`;
+  if(d1>prof.tot)marks+=`<rect x="${X(prof.tot)}" y="${pt}" width="${W-pr-X(prof.tot)}" height="${H-pt-pb}" fill="var(--card)" fill-opacity=".6"/>`;
+  [{s:0,n:task.pts[0].name}].concat(prof.legs.map(l=>({s:l.s+l.d,n:l.b.name}))).forEach(m=>{if(m.s<d0||m.s>d1)return;const x=X(m.s);
+    marks+=`<line x1="${x}" x2="${x}" y1="${pt}" y2="${yBot}" stroke="var(--ink)" stroke-opacity=".45" stroke-dasharray="4 3"/><text x="${x+4}" y="${pt+12}" font-size="11.5" font-weight="700" fill="var(--ink)">${esc(m.n.slice(0,18))}</text>`});
+  /* km-as */
+  let ax='';const st=win<=10?1:win<=20?2:win<=40?5:10;for(let k=Math.ceil(d0/st)*st;k<=d1;k+=st){if(k<0||k>prof.tot)continue;const x=X(k);if(Math.abs(x-X(d))<34)continue;ax+=`<text x="${x}" y="${H-5}" text-anchor="middle" font-size="10.5" fill="var(--mute)">${k}</text>`}
+  /* cursor + vliegtuigje */
+  const cx=X(d),tg=terAt(d);
+  const cur=`<line x1="${cx}" x2="${cx}" y1="${pt}" y2="${yBot}" stroke="#3d7bff" stroke-width="2.2"/><circle cx="${cx}" cy="${Y(tg)}" r="4.5" fill="#3d7bff" stroke="#fff" stroke-width="1.5"/>
+   <g transform="translate(${cx},${H-9})"><rect x="-27" y="-9" width="54" height="18" rx="9" fill="#3d7bff"/><text y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${km1(d)} km</text></g>`;
+  svg.innerHTML=g+`<g clip-path="url(#pClip)">${air+ter+marks+lab+caps}</g>`+ax+cur;
+  /* overzicht */
+  const ov=$('pOv'),OW=ov.clientWidth||340,OH=34,OX=x=>6+(OW-12)*x/prof.tot;let o='';
+  prof.legs.forEach((l,i)=>{o+=`<rect x="${OX(l.s)}" y="13" width="${Math.max(1,OX(l.s+l.d)-OX(l.s)-2)}" height="8" rx="4" fill="${i%2?'#00c2ff':'#3d7bff'}" fill-opacity=".55"/>`});
+  o+=`<rect x="${Math.max(2,OX(d0))}" y="4" width="${Math.max(6,OX(Math.min(prof.tot,d1))-Math.max(2,OX(d0)))}" height="26" rx="7" fill="#3d7bff" fill-opacity=".14" stroke="#3d7bff" stroke-width="1.5"/><circle cx="${OX(d)}" cy="17" r="5" fill="#3d7bff" stroke="#fff" stroke-width="1.5"/>`;
+  ov.innerHTML=o;
 }
 function posAt(d){const L=prof.legs.find(l=>d<=l.s+l.d+1e-9)||prof.legs[prof.legs.length-1];const q=dest(L.a,L.c,Math.max(0,Math.min(L.d,d-L.s)));return{q,L,leg:prof.legs.indexOf(L)+1}}
 const GLIDER='<svg viewBox="0 0 48 48"><path d="M23 5.5c0-1.4 2-1.4 2 0l.6 33h-3.2Z" fill="#2200bd" stroke="#fff" stroke-width="1.2"/><path d="M2.5 19.5 24 18l21.5 1.5v2.4L24 21 2.5 21.9Z" fill="#2200bd" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><path d="M17.5 38.2h13v2.2h-13Z" fill="#2200bd" stroke="#fff" stroke-width="1.1"/></svg>';
 function setCursor(d){
   if(!prof)return;const {q,L:Lg,leg}=posAt(d);
-  const i=Math.round(d/prof.tot*(prof.smp.length-1)),p=prof.smp[Math.max(0,Math.min(prof.smp.length-1,i))];
-  const cur=$('pCur');if(cur){const x=prof.X(d);cur.setAttribute('transform',`translate(${x.toFixed(1)},0)`);cur.querySelector('circle').setAttribute('cy',prof.Y(p.ter))}
-  $('pInfo').textContent=`${km1(d)} km van ${km1(prof.tot)} · been ${leg}${prof.terOk?` · terrein ${Math.round(p.ter)} m`:prof.terOk===false?' · terrein niet beschikbaar':''}`;
-  const seen=new Set(),here=airAt(q).filter(a=>{const k=a.cls+a.name+a.lo+a.hi;if(seen.has(k))return false;seen.add(k);return true});
-  $('pAs').innerHTML=here.length?here.slice(0,6).map(a=>`<span title="${esc(a.name)}"><i style="background:${acol(a.cls)}"></i>${esc(a.cls)} ${esc(a.name||'')} · ${esc(a.lo)}–${esc(a.hi)}</span>`).join(''):'<span class="none">Geen luchtruim boven dit punt</span>';
+  const seen=new Set(),here=airAt(q).filter(a=>{const k=a.cls+a.name+a.lo+a.hi;if(seen.has(k))return false;seen.add(k);return true}).sort((x,y)=>altM(x.lo,0)-altM(y.lo,0));
+  drawProf(d,airAt(q));
+  const tg=terAt(d);
+  $('pInfo').textContent=`Been ${leg} · ${km1(d)} van ${km1(prof.tot)} km${prof.terOk?` · terrein ${Math.round(tg)} m`:prof.terOk===false?' · terrein niet beschikbaar':''}`;
+  $('pAs').innerHTML=here.length?here.slice(0,6).map(a=>`<span><i style="background:${acol(a.cls)}"></i>${esc(a.cls)} ${esc(a.name||'')} · ${esc(fmtAlt(a.lo))} – ${esc(fmtAlt(a.hi))}</span>`).join(''):'<span class="none">Geen luchtruim boven dit punt</span>';
   const ll=[q.lat,q.lon];
   if(!glM)glM=L.marker(ll,{interactive:false,keyboard:false,zIndexOffset:2000,icon:L.divIcon({className:'glider',html:`<div class="gi">${GLIDER}</div>`,iconSize:[46,46]})}).addTo(map);
   else glM.setLatLng(ll);
   const gi=glM.getElement()?.querySelector('.gi');if(gi)gi.style.transform=`rotate(${Lg.c.toFixed(0)}deg)`;
-  const h=$('prof').offsetHeight||330;
-  map.panInside(ll,{paddingTopLeft:[30,90],paddingBottomRight:[30,h+30],animate:!playing});
+  const key=here.map(a=>a.name+a.cls).join('|');
+  if(key!==hlKey){hlKey=key;hlLayer.clearLayers();for(const a of here)L.polygon(a.pts.map(LL),{color:acol(a.cls),weight:3,opacity:.9,fill:false,interactive:false}).addTo(hlLayer)}
+  const h=$('prof').offsetHeight||420;
+  map.panInside(ll,{paddingTopLeft:[40,100],paddingBottomRight:[60,h+40],animate:!playing});
 }
 function stopPlay(){if(playing){cancelAnimationFrame(playing);playing=0}$('pPlay').classList.remove('on');$('pPlay').innerHTML='<svg viewBox="0 0 24 24"><path d="M7 5v14l12-7Z" fill="currentColor"/></svg>'}
 $('pPlay').onclick=()=>{if(!prof)return;if(playing)return stopPlay();
-  let d=+$('pR').value;if(d>=prof.tot-.1)d=0;const v=prof.tot/14;let t0=performance.now();
+  let d=+$('pR').value;if(d>=prof.tot-.1)d=0;const v=Math.max(2,WINS[winI]/4);let t0=performance.now();
   $('pPlay').classList.add('on');$('pPlay').innerHTML='<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>';
   const step=t=>{d+=v*(t-t0)/1000;t0=t;if(d>=prof.tot){d=prof.tot;$('pR').value=d;setCursor(d);return stopPlay()}$('pR').value=d;setCursor(d);playing=requestAnimationFrame(step)};playing=requestAnimationFrame(step)};
 $('pR').addEventListener('input',e=>{stopPlay();setCursor(+e.target.value)});
 $('pX').onclick=closeProf;
 $('qProf').onclick=openProf;
-$('pChart').addEventListener('pointerdown',e=>{if(!prof)return;const r=$('pChart').getBoundingClientRect(),W=r.width,pl=34,pr=8;const f=Math.max(0,Math.min(1,(e.clientX-r.left-pl)/(W-pl-pr)));stopPlay();$('pR').value=(f*prof.tot).toFixed(1);setCursor(f*prof.tot)});
-addEventListener('resize',()=>{if(prof){drawProf();setCursor(+$('pR').value)}});
+const setZoom=i=>{winI=Math.max(0,Math.min(WINS.length-1,i));LS.set('ts.pwin',winI);$('pZv').textContent=WINS[winI]+' km';if(prof)setCursor(+$('pR').value)};
+$('pZi').onclick=()=>setZoom(winI-1);$('pZo').onclick=()=>setZoom(winI+1);
+/* slepen in de grafiek verschuift de route, tikken op het overzicht springt */
+let pdrag=null;
+$('pChart').addEventListener('pointerdown',e=>{if(!prof)return;stopPlay();pdrag={x:e.clientX,d:+$('pR').value};try{$('pChart').setPointerCapture(e.pointerId)}catch(_){}});
+$('pChart').addEventListener('pointermove',e=>{if(!pdrag)return;const w=$('pChart').clientWidth-78,dd=Math.max(0,Math.min(prof.tot,pdrag.d-(e.clientX-pdrag.x)/w*WINS[winI]));$('pR').value=dd;setCursor(dd)});
+$('pChart').addEventListener('pointerup',()=>pdrag=null);$('pChart').addEventListener('pointercancel',()=>pdrag=null);
+const ovJump=e=>{if(!prof)return;const r=$('pOv').getBoundingClientRect(),f=Math.max(0,Math.min(1,(e.clientX-r.left-6)/(r.width-12)));stopPlay();$('pR').value=(f*prof.tot).toFixed(1);setCursor(f*prof.tot)};
+let ovd=false;$('pOv').addEventListener('pointerdown',e=>{ovd=true;try{$('pOv').setPointerCapture(e.pointerId)}catch(_){}ovJump(e)});$('pOv').addEventListener('pointermove',e=>{if(ovd)ovJump(e)});$('pOv').addEventListener('pointerup',()=>ovd=false);
+addEventListener('resize',()=>{if(prof)setCursor(+$('pR').value)});
 
 /* ---------- deellink ---------- */
 const b64u={enc:s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),dec:s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))))};
