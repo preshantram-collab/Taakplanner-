@@ -12,7 +12,9 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#101316);--panel:light-dark(#f2f3f1,#171b1f);--ink:light-dark(#14181c,#e8ebee);--mute:light-dark(#5b646d,#9aa4ae);--line:light-dark(#d8dbd6,#2a3037);--task:#2200bd;--sec:#f9e400;--fai:#16a300;--apt:#e2001a;--tp:#1a73e8;--bad:#c23a1e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{height:100%}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:40px;padding:0 12px;font-weight:600}
@@ -34,11 +36,16 @@ header .tb{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
 header button{background:transparent;color:#fff;border-color:#ffffff40}
 header button:hover{border-color:#fff}
 header button.pri{background:var(--task);border-color:var(--task)}
-@media(max-width:600px){header .tb button{padding:0 9px;min-height:36px;font-size:15px}}
+#bMore{display:none}
+@media(max-width:860px){header{flex-wrap:nowrap;padding:6px 10px;gap:6px}header h1{font-size:20px;margin:0}header h1 span{display:none}header input{min-height:38px;max-width:none}
+#bMore{display:block;background:transparent;color:#fff;border-color:#ffffff40;min-height:38px}
+header .tb{display:none;position:absolute;top:52px;right:8px;z-index:1500;background:#14181c;border-radius:12px;padding:8px;flex-direction:column;box-shadow:0 4px 16px #0008;min-width:200px}
+header.menu .tb{display:flex}header .tb button{min-height:44px;text-align:left}}
 </style>
 <header>
-  <h1><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M1 9h32M15 9l2-6 2 6M15 9l1 8h2l1-8M12 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Taakplanner</h1>
+  <h1><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M1 9h32M15 9l2-6 2 6M15 9l1 8h2l1-8M12 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Taakplanner</span></h1>
   <input id="tname" aria-label="Taaknaam" value="Nieuwe taak">
+  <button id="bMore" aria-label="Menu">Menu</button>
   <div class="tb">
     <button id="bUndo" title="Ongedaan maken (Ctrl+Z)">Ongedaan</button>
     <button id="bNew">Nieuw</button>
@@ -50,14 +57,25 @@ header button.pri{background:var(--task);border-color:var(--task)}
 </header>
 
 <style>
-main{display:grid;grid-template-columns:400px minmax(0,1fr);height:calc(100% - 56px)}
+main{flex:1;display:grid;grid-template-columns:400px minmax(0,1fr);min-height:0;position:relative}
 #side{overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:14px 14px 30px}
 #mapwrap{position:relative}
 #map{position:absolute;inset:0;background:light-dark(#e9ece6,#1b2024)}
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);height:auto}#mapwrap{height:60vh;order:-1}#side{border-right:0}}
+.grab{display:none}
+@media(max-width:860px){main{display:block}
+#mapwrap{position:absolute;inset:0 0 calc(70px + env(safe-area-inset-bottom)) 0}
+#side{position:absolute;left:0;right:0;bottom:0;z-index:1200;max-height:82%;border:0;border-radius:18px 18px 0 0;box-shadow:0 -4px 18px #0004;padding:0 14px calc(24px + env(safe-area-inset-bottom));transform:translateY(calc(100% - 70px - env(safe-area-inset-bottom)));transition:transform .25s ease;overflow:hidden}
+#side.open{transform:none;overflow:auto}
+.grab{display:flex;position:sticky;top:0;z-index:2;background:var(--panel);width:100%;border:0;border-radius:0;min-height:70px;padding:8px 2px 6px;flex-direction:column;align-items:stretch;gap:4px;text-align:left}
+.grab::before{content:"";align-self:center;width:44px;height:5px;border-radius:3px;background:var(--line)}
+.grab .gs{display:flex;justify-content:space-between;align-items:baseline;gap:10px;white-space:nowrap}
+.grab #gDist{font:700 28px/1 "Barlow Condensed",sans-serif;flex:none}
+.grab .gf{color:var(--fai);font:700 18px/1.1 "Barlow Condensed",sans-serif;overflow:hidden;text-overflow:ellipsis}
+.grab .gf.no{color:var(--mute);font-weight:500}}
 </style>
 <main>
 <aside id="side">
+<button class="grab" id="grab" aria-expanded="false" aria-controls="side"><span class="gs"><span id="gDist">0 km</span><span class="gf" id="gFai"></span></span></button>
 
 <style>
 .stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
@@ -138,7 +156,7 @@ h2 span{font:500 14px Barlow,sans-serif;color:var(--mute)}
   <label class="chk"><input type="checkbox" id="faiZ" checked> FAI-hulp tijdens het plannen (sectoren bij 2–3 punten)</label>
   <label class="chk"><input type="checkbox" id="optL"> Geoptimaliseerde lijn tonen</label>
 </div>
-<p class="note">Tip: klik op de kaart voor luchtruiminfo of een vrij punt. Versleep een taakpunt; het springt naar een vliegveld of keerpunt als je dichtbij loslaat.</p>
+<p class="note">Tip: tik op de kaart voor luchtruiminfo. Lang drukken (of rechtsklikken) geeft de positie en een knop voor een vrij punt. Versleep een taakpunt; het springt naar een vliegveld of keerpunt als je dichtbij loslaat.</p>
 <p class="note" id="srcNote"></p>
 </aside>
 
@@ -153,7 +171,7 @@ h2 span{font:500 14px Barlow,sans-serif;color:var(--mute)}
 #layers .mini{min-height:30px;padding:0 8px;font-size:14px}
 #tilenote{position:absolute;z-index:500;left:50%;transform:translateX(-50%);bottom:28px;background:#14181c;color:#fff;padding:8px 12px;border-radius:8px;font-size:14px;max-width:90%;text-align:center}
 .leaflet-container{font:14px Barlow,sans-serif}
-.wpi{background:none;border:0}
+.wpi{background:none;border:0;display:grid!important;place-items:center}
 .wpi svg{display:block;filter:drop-shadow(0 1px 1.5px #0007)}
 .tpn{background:rgba(34,0,189,.85);color:#fff;border:2px solid #fff;border-radius:50%;display:grid!important;place-items:center;font:700 14px "Barlow Condensed",sans-serif;box-shadow:0 1px 3px #0006;cursor:grab}
 .legl{background:#fff;color:#2200bd;border:1px solid #2200bd;border-radius:6px;padding:0 5px;font:600 12px Barlow,sans-serif;white-space:nowrap;width:auto!important;height:auto!important}
@@ -253,6 +271,22 @@ let wps=LS.get('ts.wps',null)||SAMPLE;
 let wpSrc=LS.get('ts.wpsrc',SAMPLE_SRC);
 const isAF=s=>s===2||s===4||s===5,isOut=s=>s===3;
 const STYLE={1:'Keerpunt',2:'Vliegveld (gras)',3:'Buitenlandingsveld',4:'Zweefvliegveld',5:'Vliegveld (verhard)',6:'Bergpas',7:'Bergtop',8:'Zendmast',9:'VOR',10:'NDB',11:'Koeltoren',12:'Dam',13:'Tunnel',14:'Brug',15:'Centrale',16:'Kasteel',17:'Kruising'};
+
+/* ================= standaard data (XCSoar data-repository) ================= */
+let sets=LS.get('ts.sets',{wNL:true,wDE:true,aNL:true,aDE:true});
+const DATA={wNL:'data/nl.cup',wDE:'data/de.cup',aNL:'data/nl_air.txt',aDE:'data/de_air.txt'};
+const SETN={wNL:'Vliegvelden en keerpunten Nederland',wDE:'Vliegvelden en keerpunten Duitsland',aNL:'Luchtruim Nederland',aDE:'Luchtruim Duitsland'};
+async function getText(u){try{const r=await fetch(u);if(!r.ok)return null;const buf=await r.arrayBuffer();try{return new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){return new TextDecoder('windows-1252').decode(buf)}}catch(e){return null}}
+async function loadData(){
+  const own=LS.get('ts.wps',null);
+  if(own){wps=own;wpSrc=LS.get('ts.wpsrc','eigen bestand')}
+  else{const parts=[],names=[];
+    for(const k of['wNL','wDE'])if(sets[k]){const t=await getText(DATA[k]);if(t){parts.push(...parseCUP(t));names.push(k.slice(1))}}
+    if(parts.length){const seen=new Set();wps=parts.filter(w=>{const key=w.name+'|'+w.lat.toFixed(3)+w.lon.toFixed(3);if(seen.has(key))return false;seen.add(key);return true});wps.forEach((w,i)=>w.id='w'+i);wpSrc='XCSoar-data '+names.join(' + ')}
+    else{wps=SAMPLE;wpSrc=SAMPLE_SRC}}
+  baseAir=[];for(const k of['aNL','aDE'])if(sets[k]){const t=await getText(DATA[k]);if(t)baseAir.push(...parseOpenAir(t))}
+  air=[...baseAir,...userAir];buildAir();drawWps();update();
+}
 
 /* ================= taakmodel ================= */
 const ZT={line:'Startlijn',fline:'Finishlijn',cyl:'Cilinder',fai:'FAI-sector',keyhole:'DAeC keyhole',bgafixed:'BGA fixed course',faistart:'FAI-startsector',faifinish:'FAI-finishsector'};
@@ -363,7 +397,7 @@ function wpIcon(w){
     const glider=w.style===4?`<path d="M5 12.5h14M11 12.5l1-2.5 1 2.5" stroke="#fff" stroke-width="1.4" fill="none" transform="rotate(${rw??0} 12 12)"/>`:'';
     svg=`<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="${col}" stroke="#fff" stroke-width="1.5"/>${bar}${glider}</svg>`}
   else{s=18;svg=`<svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.8" fill="#1a73e8" stroke="#fff" stroke-width="1.4"/><path d="M5.4 5.6h7.2M9 5.6v7.4" stroke="#fff" stroke-width="2.1" fill="none" stroke-linecap="round"/></svg>`}
-  return icache[k]=L.divIcon({className:'wpi',html:svg,iconSize:[s,s],iconAnchor:[s/2,s/2],popupAnchor:[0,-s/2],tooltipAnchor:[s/2,0]});
+  const t=s+12;return icache[k]=L.divIcon({className:'wpi',html:svg,iconSize:[t,t],iconAnchor:[t/2,t/2],popupAnchor:[0,-s/2],tooltipAnchor:[s/2,0]});
 }
 function wpPopup(w){
   const inTask=task.pts.length;
@@ -382,9 +416,10 @@ function bindWp(m,w){
 function drawWps(){
   wpLayer.clearLayers();
   const showAF=$('lAF').checked,showTP=$('lTP').checked,b=map.getBounds().pad(.25);
-  let vis=wps.filter(w=>(isAF(w.style)||isOut(w.style)?showAF:showTP)&&b.contains([w.lat,w.lon]));
-  vis.sort((x,y)=>(isAF(y.style)?1:0)-(isAF(x.style)?1:0));
-  const icons=vis.slice(0,900),dots=vis.slice(900);
+  const z=map.getZoom(),cap=innerWidth<=860?350:700;
+  let vis=wps.filter(w=>(isAF(w.style)||isOut(w.style)?showAF:(showTP&&z>=9))&&b.contains([w.lat,w.lon]));
+  vis.sort((x,y)=>(isAF(y.style)?2:isOut(y.style)?1:0)-(isAF(x.style)?2:isOut(x.style)?1:0));
+  const nIcons=z<8?0:cap,icons=vis.slice(0,nIcons),dots=vis.slice(nIcons,nIcons+3000);
   for(const w of dots)bindWp(L.circleMarker([w.lat,w.lon],{renderer:cv,bubblingMouseEvents:false,radius:3,weight:1,color:'#fff',fillColor:isAF(w.style)?'#e2001a':'#1a73e8',fillOpacity:1}).addTo(wpLayer),w);
   for(const w of icons)bindWp(L.marker([w.lat,w.lon],{icon:wpIcon(w),riseOnHover:true,zIndexOffset:isAF(w.style)?200:0}).addTo(wpLayer),w);
   drawLabels(vis);
@@ -461,21 +496,24 @@ function insertOnLeg(ll){
 }
 
 /* ---------- klik op de kaart: positie + luchtruim + vrij punt ---------- */
-map.on('click',e=>{
+function posPopup(e,full){
   const q={lat:e.latlng.lat,lon:e.latlng.lng},hits=$('lAir').checked?airAt(q):[];
+  if(!full&&!hits.length){map.closePopup();if(innerWidth<=860)$('side').classList.remove('open'),$('grab').setAttribute('aria-expanded',false);return}
   const near=snapWp(e.latlng);
   const html=`<div class="pop"><h3>Positie</h3><div>${fmtLL(q)}</div>
     ${near?`<div style="margin-top:4px">Dichtbij: <b>${esc(near.name)}</b> · ${km1(dist(q,near))} km</div>`:''}
-    ${hits.length?'<h3 style="margin-top:8px">Luchtruim</h3>'+hits.map(a=>`<div class="as" style="border-color:${acol(a.cls)}"><b>${esc(a.name)}</b>Klasse ${esc(a.cls)} · ${esc(a.lo)} – ${esc(a.hi)}</div>`).join(''):($('lAir').checked&&air.length?'<div class="lab" style="margin-top:6px">Geen luchtruim uit je bestand op dit punt</div>':'')}
+    ${hits.length?'<h3 style="margin-top:8px">Luchtruim</h3>'+hits.map(a=>`<div class="as" style="border-color:${acol(a.cls)}"><b>${esc(a.name)}</b>Klasse ${esc(a.cls)} · ${esc(a.lo)} – ${esc(a.hi)}</div>`).join(''):($('lAir').checked&&air.length?'<div class="lab" style="margin-top:6px">Geen luchtruim op dit punt</div>':'')}
     <div class="acts"><button class="pri" data-x="free">Vrij punt toevoegen</button>${task.pts.length>=2?'<button data-x="ins">Invoegen in taak</button>':''}</div></div>`;
   const pop=L.popup({maxWidth:320}).setLatLng(e.latlng).setContent(html).openOn(map);
   pop.getElement().querySelector('.acts').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;map.closePopup();
     if(b.dataset.x==='ins')return insertOnLeg(e.latlng);
     const k=task.pts.filter(p=>p.free).length+1;addPoint({name:'Punt '+k,code:'P'+k,lat:q.lat,lon:q.lon,elev:0,style:1,free:true})};
-});
+}
+map.on('click',e=>posPopup(e,false));
+map.on('contextmenu',e=>posPopup(e,true));
 
 /* ================= luchtruim ================= */
-let air=[],airKey=LS.get('ts.aipkey',''),aipTiles=null;
+let air=[],baseAir=[],userAir=[],airKey=LS.get('ts.aipkey',''),aipTiles=null;
 const AC={R:'#e2001a',P:'#e2001a',Q:'#e2001a',CTR:'#e2001a',A:'#1f4fd1',B:'#1f4fd1',C:'#1f4fd1',D:'#1f4fd1',E:'#2b8a3e',F:'#2b8a3e',G:'#7a8a99',TMZ:'#7b3fd0',RMZ:'#7b3fd0',W:'#d97706',GP:'#d97706'};
 const acol=c=>AC[String(c).toUpperCase()]||'#d97706';
 function oaCoord(s){
@@ -523,8 +561,8 @@ function buildAir(){
 function setAir(on){$('lAir').checked=on;on?map.addLayer(airLayer):map.removeLayer(airLayer);LS.set('ts.airOn',on)}
 $('lAir').addEventListener('change',e=>{if(e.target.checked&&!airKey&&!air.length){e.target.checked=false;return airDialog()}setAir(e.target.checked)});
 $('airCfg').onclick=()=>airDialog();
-function loadAirText(t,name,quiet){air=parseOpenAir(t);buildAir();if(!quiet){if(!air.length)return toast('Geen luchtruim gevonden in '+name);
-  LS.set('ts.airname',name);if(!LS.set('ts.airtxt',t))toast('Bestand te groot om te bewaren; wordt alleen nu getoond');setAir(true);toast(air.length+' luchtruimen geladen')}}
+function loadAirText(t,name,quiet){userAir=parseOpenAir(t);air=[...baseAir,...userAir];buildAir();if(!quiet){if(!userAir.length)return toast('Geen luchtruim gevonden in '+name);
+  LS.set('ts.airname',name);if(!LS.set('ts.airtxt',t))toast('Bestand te groot om te bewaren; wordt alleen nu getoond');setAir(true);toast(userAir.length+' luchtruimen geladen')}}
 
 /* ================= paneel ================= */
 const roleTxt={start:'Start',tp:'Keerpunt',finish:'Finish'};
@@ -559,9 +597,12 @@ function renderPanel(opt,mx,hint){
     $('dSub').textContent=n>1?`${n-1} ${n-1===1?'been':'benen'} · ${TT[task.type]}`:'Klik een vliegveld of keerpunt op de kaart om te beginnen';
   }
   const f=findFAI();
+  $('gDist').textContent=task.type==='AAT'?`${km(opt.d)}–${km(mx.d)} km`:`${km1(nom)} km`;
+  $('gFai').className='gf'+(f||hint?.ok?'':' no');
+  $('gFai').textContent=f?`FAI-driehoek ${km1(f.T)} km`:hint?(hint.ok?`FAI mogelijk ${km1(hint.T)} km`:'Geen FAI'):(n?`${n} punten`:'Tik een vliegveld aan');
   $('faiBox').innerHTML=f?`<div class="fai ok">FAI-driehoek (${km1(f.T)} km)</div>`
     :hint?`<div class="fai ${hint.ok?'maybe':'no'}">${hint.ok?`FAI mogelijk (${km1(hint.T)} km) <small>sluit de taak naar de start</small>`:`Geen FAI-driehoek (${km1(hint.T)} km)`}</div>`:'';
-  $('srcNote').textContent='Keerpunten: '+wpSrc+' ('+wps.length+')'+(air.length?' · Luchtruim: '+LS.get('ts.airname','bestand')+' ('+air.length+')':'')+(airKey?' · openAIP aan':'');
+  $('srcNote').textContent='Keerpunten: '+wpSrc+' ('+wps.length+')'+(air.length?' · Luchtruim: '+air.length+' gebieden':'')+(airKey?' · openAIP aan':'');
 }
 $('plist').addEventListener('change',e=>{const t=e.target,i=+t.dataset.i,k=t.dataset.k;if(!k)return;const p=task.pts[i];snap();
   if(k==='t'){p.z={t:t.value,r:defR(t.value,p.role)}}else{const v=parseFloat(t.value);if(v>0)p.z.r=v}update()});
@@ -584,6 +625,11 @@ $('q').addEventListener('input',()=>{const q=$('q').value.trim().toLowerCase();
 $('res').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=wps.find(x=>x.id===b.dataset.id);if(!w)return;addPoint(w);map.panTo([w.lat,w.lon]);$('q').value='';$('res').innerHTML=''});
 
 /* ================= bediening ================= */
+$('grab').onclick=()=>{const o=$('side').classList.toggle('open');$('grab').setAttribute('aria-expanded',o);if(o)$('side').scrollTop=0};
+$('bMore').onclick=e=>{e.stopPropagation();document.querySelector('header').classList.toggle('menu')};
+document.querySelector('header .tb').addEventListener('click',()=>document.querySelector('header').classList.remove('menu'));
+addEventListener('click',e=>{if(!e.target.closest('header'))document.querySelector('header').classList.remove('menu')});
+addEventListener('resize',()=>map.invalidateSize());
 for(const k of['RT','AAT','FAI'])$('t'+k).onclick=()=>{if(task.type===k)return;snap();task.type=k;task.pts.forEach(p=>p.role=null);update()};
 $('aatMin').addEventListener('change',e=>{const v=+e.target.value;if(v>0){snap();task.aat=v;update()}});
 $('spd').value=LS.get('ts.spd',90);
@@ -683,10 +729,14 @@ $('bImp').onclick=()=>{
    <h3>Vliegvelden en keerpunten (SeeYou .cup)</h3>
    <p>Bijvoorbeeld van <a href="https://soaringweb.org/TP/" target="_blank" rel="noopener">soaringweb.org</a>. Het bestand blijft in je browser.</p>
    <div class="drop" id="drop1"><p>Sleep een .cup-bestand hierheen of</p><input type="file" accept=".cup,.CUP,.txt,text/plain"></div>
-   <p class="lab">Nu geladen: ${esc(wpSrc)} (${wps.length})</p><div class="row"><button id="rst">Voorbeeldpunten herstellen</button></div>
+   <p class="lab">Nu geladen: ${esc(wpSrc)} (${wps.length})</p>
+   <h3>Standaard meegeleverd</h3>
+   ${Object.keys(SETN).map(k=>`<label class="chk"><input type="checkbox" data-set="${k}"${sets[k]?' checked':''}> ${SETN[k]}</label>`).join('')}
+   <div class="row"><button id="rst" style="background:var(--task);color:#fff;border-color:var(--task)">Standaarddata gebruiken</button></div>
+   <p class="lab">Bron: XCSoar data-repository (NL/DE keerpunten), DFS (luchtruim DE, CC BY 4.0) en SoaringWeb (luchtruim NL). Alleen voor planning, niet voor navigatie.</p>
    <h3>Luchtruim</h3><div class="row" style="margin-top:0"><button id="toAir">Luchtruim instellen…</button></div>`);
   dropZone('drop1',readCUP);
-  $('rst').onclick=()=>{wps=SAMPLE;wpSrc=SAMPLE_SRC;LS.set('ts.wps',null);LS.set('ts.wpsrc',wpSrc);drawWps();update();closeDlg()};
+  $('rst').onclick=()=>{box.querySelectorAll('[data-set]').forEach(c=>sets[c.dataset.set]=c.checked);LS.set('ts.sets',sets);LS.set('ts.wps',null);LS.set('ts.wpsrc','');closeDlg();toast('Data laden…');loadData()};
   $('toAir').onclick=airDialog;
 };
 function airDialog(){
@@ -694,8 +744,8 @@ function airDialog(){
    <h3>OpenAir-bestand</h3>
    <p>Laad een luchtruimbestand in OpenAir-formaat (.txt), zoals de bestanden die XCSoar en SeeYou gebruiken. Klik daarna op de kaart om te zien welk luchtruim op dat punt ligt.</p>
    <div class="drop" id="drop2"><p>Sleep een OpenAir-bestand hierheen of</p><input type="file" accept=".txt,.air,.openair,text/plain"></div>
-   <p class="lab">${air.length?`Geladen: ${esc(LS.get('ts.airname','bestand'))} (${air.length} luchtruimen)`:'Nog geen bestand geladen'}</p>
-   ${air.length?'<div class="row"><button id="airClr">Bestand verwijderen</button></div>':''}
+   <p class="lab">${userAir.length?`Eigen bestand: ${esc(LS.get('ts.airname','bestand'))} (${userAir.length} luchtruimen)`:'Geen eigen bestand geladen'} · standaard: ${baseAir.length} luchtruimen (NL/DE)</p>
+   ${userAir.length?'<div class="row"><button id="airClr">Bestand verwijderen</button></div>':''}
    <h3>openAIP-kaartlaag</h3>
    <p>Met een gratis API-sleutel van <a href="https://www.openaip.net/" target="_blank" rel="noopener">openaip.net</a> verschijnt het luchtruim als kaartlaag. De sleutel blijft in deze browser.</p>
    <label class="lab" for="aipKey">API-sleutel</label><input type="text" id="aipKey" autocomplete="off" spellcheck="false" value="${esc(airKey)}">
@@ -703,7 +753,7 @@ function airDialog(){
   dropZone('drop2',readAir);
   $('aipSave').onclick=()=>{airKey=$('aipKey').value.trim();LS.set('ts.aipkey',airKey);buildAir();setAir(!!(airKey||air.length));closeDlg();update();toast(airKey?'openAIP-laag aan':'Geen sleutel ingevuld')};
   if($('aipDel'))$('aipDel').onclick=()=>{airKey='';LS.set('ts.aipkey','');buildAir();if(!air.length)setAir(false);closeDlg();update()};
-  if($('airClr'))$('airClr').onclick=()=>{air=[];LS.set('ts.airtxt',null);buildAir();if(!airKey)setAir(false);closeDlg();update()};
+  if($('airClr'))$('airClr').onclick=()=>{userAir=[];air=[...baseAir];LS.set('ts.airtxt',null);buildAir();if(!airKey)setAir(false);closeDlg();update()};
 }
 document.addEventListener('dragover',e=>e.preventDefault());
 document.addEventListener('drop',e=>{if(!dlg.hidden)return;e.preventDefault();const f=e.dataTransfer?.files?.[0];if(!f)return;if(/\.cup$/i.test(f.name))readCUP(f);else readAir(f)});
@@ -716,8 +766,8 @@ function start(d){
   if(saved&&Array.isArray(saved.pts))task={...newTask(),...saved};
   else{const f=n=>SAMPLE.find(w=>w.name===n);[f('Terlet'),f('Zwolle'),f('Enschede'),f('Terlet')].forEach(w=>task.pts.push(toPt(w)));task.name='Voorbeeld: Terlet driehoek'}
   const at=LS.get('ts.airtxt',null);if(at)loadAirText(at,'',true);else buildAir();
-  if(LS.get('ts.airOn',false)&&(airKey||air.length))setAir(true);
   update();fit();drawWps();
+  loadData().then(()=>{if(LS.get('ts.airOn',true)&&(airKey||air.length))setAir(true)});
 }
 window.claude?.hot?.snapshot?.(()=>({task}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});

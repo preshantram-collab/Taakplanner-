@@ -18,3 +18,12 @@ Webbased taakplanner voor zweefvliegtaken, geïnspireerd op proSoar. Eén statis
 3. Na een minuut staat de planner op `https://preshantram-collab.github.io/taakplanner-/`.
 
 Let op: de meegeleverde voorbeeld-keerpunten hebben posities bij benadering. Gebruik voor echte vluchten een officieel keerpuntbestand.
+
+## Meegeleverde data
+- `data/nl.cup`, `data/de.cup`: vliegvelden en keerpunten uit de XCSoar data-repository
+- `data/de_air.txt`: luchtruim Duitsland (DFS, CC BY 4.0, via XCSoar data-repository)
+- `data/nl_air.txt`: luchtruim Nederland (SoaringWeb), wordt opgehaald door de workflow *Data bijwerken*
+
+De workflow `.github/workflows/update-data.yml` ververst deze bestanden elke maandag. Je kunt hem ook handmatig starten onder Actions → Data bijwerken → Run workflow.
+
+Alleen bedoeld voor planning, niet voor navigatie. Controleer altijd de actuele AIP en NOTAMs.
