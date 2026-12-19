@@ -583,6 +583,17 @@ body.pOn #sheet{transform:translateY(105%)!important;transition:transform .35s v
 .qt button+button{border-left:1px solid var(--line)}
 .qt button:active{background:var(--soft2);transform:none}
 .qt .q0{color:var(--accink)}
+.fsum{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:14px;padding:8px 12px;margin-bottom:8px;flex:none}
+.fsum svg{width:46px;height:34px;flex:none;overflow:visible}
+.fsum .fs1{flex:1;min-width:0;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.fsum b{font:700 24px var(--num);color:var(--strong);white-space:nowrap}
+.fsum b small{font:500 12.5px Barlow,sans-serif;color:var(--mute);margin-left:2px}
+.fsum .fl2{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.fsum .fai{font:700 13.5px var(--num);padding:2px 8px;border-radius:999px;white-space:nowrap;align-self:center}
+.fsum .fai.ok{color:var(--fai);background:color-mix(in srgb,var(--fai) 14%,transparent)}
+.fsum .fai.maybe{color:var(--warn);background:color-mix(in srgb,var(--warn) 16%,transparent)}
+.fsum .fai.no{color:var(--mute);background:var(--soft2)}
+.tstrip .lk{flex:none;font:700 12px var(--num);color:var(--mute);white-space:nowrap}
 .tstrip{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:0 2px 6px;flex:none;scrollbar-width:none;min-height:34px}
 .tstrip::-webkit-scrollbar{display:none}
 .tstrip .tc{flex:none;display:inline-flex;align-items:center;gap:5px;background:var(--soft);border-radius:999px;padding:3px 10px 3px 4px;font-size:13px;font-weight:600;color:var(--strong)}
@@ -653,7 +664,7 @@ const ICON={
 const ico=k=>`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
 
 /* ================= automatisch bijwerken ================= */
-const APP_VERSION='1.0.23';
+const APP_VERSION='1.0.24';
 async function checkUpdate(){
   try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
     if(v&&v!==APP_VERSION&&ov.hidden&&!drag){LS.set('ts.updated',v);location.replace(location.pathname+'?v='+encodeURIComponent(v))}}catch(e){}
@@ -1269,7 +1280,7 @@ function findDlg(mode='add'){
   buildSearchIdx();
   const ccs=[...new Set(wps.map(w=>(w.country||'').toUpperCase()).filter(Boolean))].sort((a,b)=>ccName(a).localeCompare(ccName(b)));
   const rows=['1234567890','QWERTYUIOP','ASDFGHJKL','ZXCVBNM'];
-  openModal(mode==='map'?'Zoeken op de kaart':'Punten toevoegen',`${mode==='add'?'<div class="tstrip" id="fStrip"></div>':''}<div class="fq"><b id="fQ"></b></div>
+  openModal(mode==='map'?'Zoeken op de kaart':'Punten toevoegen',`${mode==='add'?'<div class="fsum" id="fSum"></div><div class="tstrip" id="fStrip"></div>':''}<div class="fq"><b id="fQ"></b></div>
    <div class="fch" id="fType">${FTYPES.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('')}<span class="sep"></span><button data-s="near">Dichtbij</button><button data-s="az">A–Z</button><button data-r="1">Recent</button>${ccs.length>1?`<span class="sep"></span><button data-c="">Alle landen</button>${ccs.map(c=>`<button data-c="${esc(c)}">${esc(ccName(c))}</button>`).join('')}`:''}</div>
    <ul class="fres" id="fRes"></ul>
    <div class="qt" id="fQt"></div>
@@ -1307,7 +1318,14 @@ function findDlg(mode='add'){
       LS.set('ts.find',{type:fState.type,sort:fState.sort,cc:fState.cc});
     };
     let lastAdd=-1;
-    const strip=()=>{const P=task.pts;$('fStrip').innerHTML=P.length?P.map((p,i)=>`${i?'<span class="ar">›</span>':''}<span class="tc${i===lastAdd?' new':''}"><i>${i===0?'S':i===P.length-1&&P.length>1?'F':i}</i>${esc(p.name)}</span>`).join('')+(P.length?'<button class="tu" id="fUndo">Ongedaan</button>':''):'<span class="te">Kies het startpunt</span>';
+    const shape=P=>{if(P.length<2)return'<svg viewBox="0 0 46 34"></svg>';const k=Math.cos(rad(P[0].lat)),xs=P.map(p=>p.lon*k),ys=P.map(p=>-p.lat),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),sc=Math.min(40/Math.max(1e-6,x1-x0),28/Math.max(1e-6,y1-y0)),ox=(46-(x1-x0)*sc)/2,oy=(34-(y1-y0)*sc)/2;
+      const pt=P.map(p=>[((p.lon*k-x0)*sc+ox).toFixed(1),((-p.lat-y0)*sc+oy).toFixed(1)]);
+      return`<svg viewBox="0 0 46 34"><polyline points="${pt.map(q=>q.join(',')).join(' ')}" fill="none" stroke="#2a5bff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>${pt.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="${i===0?3.2:2.4}" fill="${i===0?'#3d7bff':'#2200bd'}" stroke="#fff" stroke-width="1"/>`).join('')}</svg>`};
+    const summary=()=>{const P=task.pts,n=P.length;if(!n){$('fSum').innerHTML=`${shape(P)}<div class="fs1"><span class="fl2">Nog geen punten · kies een startveld</span></div>`;return}
+      const nom=nominal(),opt=optimize('min'),spd=+$('spd').value||90;let t=0;for(let i=1;i<n;i++)t+=legTime(opt.pos[i-1],opt.pos[i],spd).t;
+      const f=findFAI();let fai='';if(f)fai=`<span class="fai ok">FAI ${km1(f.T)}</span>`;else if(n===3&&!same(P[0],P[2])){const a=dist(P[0],P[1]),b=dist(P[1],P[2]),c=dist(P[2],P[0]);fai=isFAI(a,b,c)?`<span class="fai maybe">FAI mogelijk</span>`:`<span class="fai no">geen FAI</span>`}
+      $('fSum').innerHTML=`${shape(P)}<div class="fs1"><b>${km1(nom)}<small>km</small></b><b>${hm(t)}<small>u</small></b><span class="fl2">${n-1} been${n-1===1?'':'en'}${isClosed()?' · gesloten':''}</span></div>${fai}`};
+    const strip=()=>{const P=task.pts;summary();$('fStrip').innerHTML=P.length?P.map((p,i)=>`${i?`<span class="lk">${km(dist(P[i-1],p))} km</span>`:''}<span class="tc${i===lastAdd?' new':''}"><i>${i===0?'S':i===P.length-1&&P.length>1?'F':i}</i>${esc(p.name)}</span>`).join('')+(P.length?'<button class="tu" id="fUndo">Ongedaan</button>':''):'<span class="te">Kies het startpunt</span>';
       const u=$('fUndo');if(u)u.onclick=()=>{undo();lastAdd=-1;render()};const el=$('fStrip');el.scrollLeft=el.scrollWidth};
     const pick=w=>{pushRecent(w);
       if(mode==='map'){closeModal();map.flyTo([w.lat,w.lon],Math.max(map.getZoom(),11),{duration:.6});setTimeout(()=>wpDetail(w),350);return}
