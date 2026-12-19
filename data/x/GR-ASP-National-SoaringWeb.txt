@@ -1,0 +1,1226 @@
+********************************************************************************
+*
+*                     Airspace for Greece
+*                 Courtesy of Kostas Kiapekos
+*                    <k_kiapekos@yahoo.com>
+*                      Dated  9 April 2016
+*
+*           >>>>>>>>>> UNOFFICIAL, USE AT YOUR OWN RISK <<<<<<<<<<
+*
+*         Do not use for navigation, for flight verification only.
+*
+*                  The data appeat to date rom 2003
+*
+*                  Always consult the relevant publications
+*                  for current and correct information. This
+*                   service is provided free of charge with
+*                    no warrantees, expressed or implied.
+*                        User assumes all risk of use.
+*############################################################################
+*                                                                           #
+*    Created with EUROSPACE Version 1.3 on 1/20/2003  01:11                 #
+*                                                                           #
+*    CORNERS: Upper Left 70.0000 -12.0000 Lower Right 35.0000 50.0000       #
+*                                                                           #
+*                                                                           #
+*    SOURCE: Digital Aeronautical Flight Information Files (DAFIF)          #
+*                                                                           #
+*    SUAS.TXT DATED 12/9/2002                                               #
+*    SUAS_PAR.TXT DATED 12/9/2002                                           #
+*    BDRY.TXT DATED 12/9/2002                                               #
+*    BDRY_PAR.TXT DATED 12/9/2002                                           #
+*                                                                           #
+*  This file contains SUA Types P,R,A,M,D,W,T,                              #
+*  & Control Zone types A,B,C,D,E,F,G,CTA,CTLZ,TCA,MTCA                     #
+* (Edit BASE= and TOPS= lines to agree with current aeronautical chart)     #
+*                                                                           #
+*(Edit TITLE= line Effective Times to agree with current aeronautical chart)#
+*                                                                           #
+*                                                                           #
+*################# UNOFFICIAL, USE AT YOUR OWN RISK #########################
+*                                                                           #
+* This file was developed using DAFIF, a product of the National            #
+* Imagery and Mapping Agency,and has not been endorsed or otherwise         #
+* approved by the National Imagery and Mapping Agency,                      #
+* or the United States Department of Defense (10 U.S.C. 425).               #
+*                                                                           #
+* NOT to be used as a primary navigational aid.                             #
+* ALWAYS refer to current sectional charts for definitive information.      #
+*                                                                           #
+* This file is provided free of charge with no warrantees,                  #
+* expressed or implied. USER ASSUMES ALL RISK OF USE.                       #
+*                                                                           #
+*                                                                           #
+*############################################################################
+*
+*####### BEGIN SPECIAL USE (P, R, A, MOA) AIRSPACE ###################
+*^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+*
+*
+*##     SITHONIA   ###
+AC Q
+SB 255,150,40
+AN (LGD5): INTMT       
+AL SFC
+AH UNLTD
+DP 40:20:56 N   023:27:57 E 
+DP 40:23:56 N   023:56:57 E 
+DP 40:04:56 N   024:34:57 E 
+DP 39:50:56 N   023:39:57 E 
+*
+*##     TRIPOLIS   ###
+AC R
+SB 255,0,0
+AN (LGR11): INTMT       
+AL 12000 MSL
+AH 17000 MSL
+DP 37:27:00 N   021:59:00 E 
+DP 37:35:00 N   022:12:00 E 
+DP 37:25:00 N   022:46:00 E 
+DP 36:56:00 N   023:05:00 E 
+DP 37:06:00 N   022:30:00 E 
+*
+*##     SIDARI   ###
+AC R
+SB 255,0,0
+AN (LGR125): CONT        
+AL SFC
+AH 4500 MSL
+DP 39:50:00 N   019:51:00 E 
+DP 39:49:00 N   019:52:00 E 
+DP 39:43:00 N   019:44:00 E 
+DP 39:46:00 N   019:38:00 E 
+*
+*##     AGRINIO   ###
+AC R
+SB 255,0,0
+AN (LGR127): INTMT       
+AL SFC
+AH 6000 MSL
+DP 38:35:56 N   021:33:57 E 
+DP 38:37:56 N   021:25:57 E 
+DP 38:41:56 N   021:28:57 E 
+DP 38:42:56 N   021:33:57 E 
+*
+*##     SERRAI   ###
+AC R
+SB 255,0,0
+AN (LGR6): MON-THU     
+AL 9000 MSL
+AH 24500 MSL
+DP 40:46:56 N   023:50:57 E 
+DP 41:01:56 N   023:22:57 E 
+DP 41:11:56 N   023:26:57 E 
+DP 41:29:56 N   023:56:57 E 
+*
+*##     VELOPOULA   ###
+AC R
+SB 255,0,0
+AN (LGR7): INTMT       
+AL 1000 MSL
+AH 15000 MSL
+DP 37:16:00 N   023:09:00 E 
+DP 37:11:00 N   023:42:00 E 
+DP 36:25:00 N   024:04:00 E 
+DP 36:10:00 N   023:43:00 E 
+DP 36:44:00 N   023:19:00 E 
+*
+*##     ASSIMI   ###
+AC R
+SB 255,0,0
+AN (LGR9): CONT        
+AL SFC
+AH 6000 MSL
+DP 35:06:00 N   025:00:00 E 
+DP 35:17:00 N   025:00:00 E 
+DP 35:13:00 N   025:11:00 E 
+DP 35:06:00 N   025:11:00 E 
+*
+*##     CRETAN SEA   ###
+AC Q
+SB 255,150,40
+AN LG(D)C101A: INTMT       
+AL SFC
+AH UNLTD
+DP 35:36:00 N   024:07:00 E 
+DP 36:18:00 N   024:07:00 E 
+DP 36:18:00 N   024:47:00 E 
+DP 35:34:00 N   025:08:00 E 
+DP 35:31:00 N   024:11:00 E 
+*
+*##     CRETAN SEA   ###
+AC Q
+SB 255,150,40
+AN LG(D)C101A1: MON-FRI     
+AL SFC
+AH 22000 MSL
+DP 35:31:56 N   024:09:57 E 
+DP 35:36:56 N   024:09:57 E 
+DP 35:36:56 N   024:14:57 E 
+DP 35:31:56 N   024:14:57 E 
+*
+*##     CRETAN SEA   ###
+AC Q
+SB 255,150,40
+AN LG(D)C101A2: BY NOTAM    
+AL SFC
+AH 25000 MSL
+DP 35:36:00 N   024:07:00 E 
+DP 35:48:00 N   024:07:00 E 
+DP 35:48:00 N   024:28:00 E 
+DP 35:31:00 N   024:28:00 E 
+DP 35:31:00 N   024:11:00 E 
+*
+*##     CRETAN SEA   ###
+AC Q
+SB 255,150,40
+AN LG(D)C101B: INTMT       
+AL SFC
+AH UNLTD
+DP 35:36:00 N   024:07:00 E 
+DP 36:18:00 N   024:07:00 E 
+DP 36:18:00 N   025:59:00 E 
+DP 35:35:00 N   025:58:00 E 
+DP 35:31:00 N   024:11:00 E 
+*
+*##     CRETAN SEA   ###
+AC Q
+SB 255,150,40
+AN LG(D)C101C: INTMT       
+AL SFC
+AH UNLTD
+DP 35:36:00 N   024:07:00 E 
+DP 36:18:00 N   024:07:00 E 
+DP 36:18:00 N   025:59:00 E 
+DP 36:25:00 N   026:12:00 E 
+DP 36:16:00 N   026:40:00 E 
+DP 35:36:00 N   026:41:00 E 
+*
+*##     ZAKINTHOS   ###
+AC Q
+SB 255,150,40
+AN LGD61: BY NOTAM    
+AL SFC
+AH 40000 MSL
+DP 37:56:00 N   020:00:00 E 
+DP 37:56:00 N   020:28:00 E 
+DP 37:15:00 N   020:49:00 E 
+DP 37:12:00 N   020:18:00 E 
+*
+*##     NEA ANGHIALOS   ###
+AC Q
+SB 255,150,40
+AN LGD71: CONT        
+AL SFC
+AH 90 00 MSL
+V X=39:13:11 N   022:48:27 E 
+DC 5.00        
+*
+*##     WEST PELOPONISOS   ###
+AC Q
+SB 255,150,40
+AN LGD72: MON-THU     
+AL 8000 MSL
+AH UNLTD
+DP 38:00:00 N   019:40:00 E 
+DP 38:07:00 N   019:45:00 E 
+DP 38:02:00 N   020:32:00 E 
+DP 37:34:00 N   020:32:00 E 
+DP 37:05:00 N   021:29:00 E 
+DP 36:43:00 N   021:19:00 E 
+DP 37:17:00 N   020:19:00 E 
+DP 37:30:00 N   019:50:00 E 
+*
+*##     PETROKARAVO   ###
+AC Q
+SB 255,150,40
+AN LGD85: BY NOTAM    
+AL SFC
+AH 1000 MSL
+DP 37:37:00 N   023:35:00 E 
+DP 37:37:00 N   023:44:00 E 
+DP 37:22:00 N   023:44:00 E 
+DP 37:22:00 N   023:35:00 E 
+*
+*##     PLATIA   ###
+AC Q
+SB 255,150,40
+AN LGD86: MON-FRI     
+AL SFC
+AH 1000 MSL
+DP 37:52:00 N   023:22:00 E 
+DP 37:50:00 N   023:26:00 E 
+DP 37:44:00 N   023:22:00 E 
+DP 37:47:00 N   023:17:00 E 
+*
+*##     POTIDEA   ###
+AC Q
+SB 255,150,40
+AN LGD92A: MON-THU     
+AL SFC
+AH 3000 MSL
+DP 40:13:26 N   022:57:57 E 
+DP 40:20:26 N   023:14:27 E 
+DP 40:16:11 N   023:31:27 E 
+DP 40:04:26 N   023:22:57 E 
+*
+*##     POTIDEA   ###
+AC Q
+SB 255,150,40
+AN LGD92B: MON-THU     
+AL SFC
+AH 6000 MSL
+DP 40:15:56 N   023:22:57 E 
+DP 40:12:46 N   023:25:57 E 
+DP 40:09:36 N   023:23:57 E 
+DP 40:09:26 N   023:19:57 E 
+DP 40:12:26 N   023:19:27 E 
+*
+*##     ANDRAVIDA   ###
+AC Q
+SB 255,150,40
+AN LGD93: CONT        
+AL SFC
+AH 15000 MSL
+DP 37:50:56 N   021:14:57 E 
+DP 37:49:56 N   021:18:57 E 
+DP 37:45:56 N   021:19:57 E 
+DP 37:45:56 N   021:13:57 E 
+*
+*##     AMALIAS   ###
+AC Q
+SB 255,150,40
+AN LGD94: MON-THU     
+AL SFC
+AH 5000 MSL
+DP 37:48:00 N   021:05:00 E 
+DP 37:48:00 N   021:17:00 E 
+DP 37:31:00 N   021:20:00 E 
+DP 37:31:50 N   021:08:00 E 
+*
+*##     KOSKINA   ###
+AC Q
+SB 255,150,40
+AN LGD97: BY NOTAM    
+AL SFC
+AH 24000 MSL
+DP 38:23:25 N   024:11:30 E 
+DP 38:32:50 N   024:14:50 E 
+DP 38:32:55 N   024:17:50 E 
+DP 38:24:50 N   024:17:45 E 
+DP 38:23:00 N   024:12:30 E 
+DP 38:22:30 N   024:12:00 E 
+DP 38:23:05 N   024:10:40 E 
+*
+*##     KITRINOPETRA EVROS   ###
+AC Q
+SB 255,150,40
+AN LGD98: MON-FRI     
+AL SFC
+AH 10000 MSL
+DP 41:00:26 N   026:08:27 E 
+DP 41:01:41 N   026:05:37 E 
+DP 41:03:06 N   026:06:42 E 
+DP 41:01:21 N   026:09:57 E 
+*
+*##     REVYTHOUSSA(FLARE STACK REVYTHOUSSA I)   ###
+AC P
+SB 255,0,0
+AN LGP7: CONT        
+AL SFC
+AH 1000AGL
+DP 37:57:56 N   023:23:47 E 
+DP 37:57:56 N   023:24:27 E 
+DP 37:57:26 N   023:24:27 E 
+DP 37:57:26 N   023:23:47 E 
+*
+*##     VIKOS   ###
+AC P
+SB 255,0,0
+AN LGP8: CONT        
+AL SFC
+AH 3000 MSL
+DP 40:01:56 N   020:39:57 E 
+DP 40:03:56 N   020:53:57 E 
+DP 39:50:56 N   020:53:57 E 
+DP 39:53:56 N   020:39:57 E 
+*
+*##     PAPAGOS   ###
+AC P
+SB 255,0,0
+AN LGP9: CONT        
+AL SFC
+AH 2000 MSL
+V X=38:00:03 N   023:46:59 E 
+DC 1.50        
+*
+*##     DHIAPORI   ###
+AC R
+SB 255,0,0
+AN LGR21: CONT        
+AL SFC
+AH 1000 MSL
+DP 37:50:00 N   023:10:00 E 
+DP 37:56:30 N   023:10:00 E 
+DP 37:56:30 N   023:22:00 E 
+DP 37:50:00 N   023:22:00 E 
+*
+*##     SKOYRTA   ###
+AC R
+SB 255,0,0
+AN LGR22: CONT        
+AL SFC
+AH 5000 MSL
+DP 38:10:00 N   023:43:00 E 
+DP 38:10:00 N   023:30:00 E 
+DP 38:14:00 N   023:30:00 E 
+DP 38:14:00 N   023:43:00 E 
+*
+*##     MARATHONAS   ###
+AC R
+SB 255,0,0
+AN LGR23A: CONT        
+AL SFC
+AH 5000 MSL
+DP 38:10:00 N   024:02:00 E 
+DP 38:14:00 N   024:02:00 E 
+DP 38:14:00 N   024:04:00 E 
+DP 38:18:00 N   024:04:00 E 
+DP 38:18:00 N   024:18:00 E 
+DP 38:13:00 N   024:16:00 E 
+DP 38:10:00 N   024:11:00 E 
+*
+*##     MARATHONAS   ###
+AC R
+SB 255,0,0
+AN LGR23B: CONT        
+AL SFC
+AH 2000 MSL
+DP 38:10:00 N   024:02:00 E 
+DP 38:10:00 N   023:50:00 E 
+DP 38:11:00 N   023:50:00 E 
+DP 38:11:00 N   024:02:00 E 
+*
+*##     MENIDI   ###
+AC R
+SB 255,0,0
+AN LGR24: CONT        
+AL 3500 MSL
+AH 5000 MSL
+DP 38:03:00 N   023:37:00 E 
+DP 38:07:00 N   023:37:00 E 
+DP 38:07:00 N   023:40:00 E 
+DP 38:03:00 N   023:41:00 E 
+*
+*##     LEFKTRA   ###
+AC R
+SB 255,0,0
+AN LGR25: BY NOTAM    
+AL SFC
+AH 5000 MSL
+DP 38:15:00 N   023:00:00 E 
+DP 38:15:00 N   023:15:00 E 
+DP 38:10:00 N   023:15:00 E 
+DP 38:09:00 N   023:01:00 E 
+*
+*##     PLATEAI   ###
+AC R
+SB 255,0,0
+AN LGR26: BY NOTAM    
+AL SFC
+AH 5000 MSL
+DP 38:15:00 N   023:15:00 E 
+DP 38:15:00 N   023:24:00 E 
+DP 38:10:00 N   023:24:00 E 
+DP 38:10:00 N   023:15:00 E 
+*
+*##     LITHINON   ###
+AC R
+SB 255,0,0
+AN LGR27: MON-FRI     
+AL SFC
+AH 24000 MSL
+DP 35:00:00 N   024:28:00 E 
+DP 35:00:00 N   024:48:00 E 
+DP 35:07:00 N   024:47:00 E 
+DP 35:05:00 N   024:55:00 E 
+DP 35:00:00 N   024:55:00 E 
+DP 35:00:00 N   025:19:00 E 
+DP 34:49:00 N   025:19:00 E 
+DP 34:46:00 N   024:54:00 E 
+*
+*##     SOUDA   ###
+AC R
+SB 255,0,0
+AN LGR28: CONT        
+AL SFC
+AH 1000 MSL
+DP 35:30:04 N   024:10:00 E 
+DP 35:28:05 N   024:10:00 E 
+DP 35:28:05 N   024:03:59 E 
+DP 35:30:04 N   024:03:59 E 
+*
+*##     KOTRONI   ###
+AC R
+SB 255,0,0
+AN LGR58A: CONT        
+AL SFC
+AH 1000 MSL
+DP 38:10:10 N   023:57:00 E 
+DP 38:10:10 N   024:10:50 E 
+DP 38:07:40 N   024:10:50 E 
+DP 38:07:20 N   024:03:30 E 
+DP 38:07:17 N   023:59:30 E 
+*
+*##     KOTRONI   ###
+AC R
+SB 255,0,0
+AN LGR58B: CONT        
+AL SFC
+AH 2000 MSL
+DP 38:10:10 N   024:10:50 E 
+DP 38:09:30 N   024:22:00 E 
+DP 38:07:40 N   024:10:50 E 
+*
+*##     MANTILI   ###
+AC R
+SB 255,0,0
+AN LGR59: CONT        
+AL SFC
+AH 1000 MSL
+DP 37:58:00 N   024:14:00 E 
+DP 37:58:00 N   024:38:00 E 
+DP 37:46:00 N   024:38:00 E 
+DP 37:46:00 N   024:14:00 E 
+*
+*##    (CLASS -) AKTIO MTCA   ###
+AC CTR
+SB 0,255,0
+AN GPZ: 120.45      
+AL 1000 AGL    
+AH 16000 MSL   
+DP 38:35:00 N   019:48:00 E 
+DP 39:28:00 N   020:30:00 E 
+DP 39:16:00 N   021:16:00 E 
+DP 38:48:00 N   021:46:00 E 
+DP 38:21:00 N   021:45:00 E 
+DP 38:23:00 N   020:45:00 E 
+DP 38:26:00 N   020:30:00 E 
+*
+*##    (CLASS -) AKTIO CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GPZ: 120.45      
+AL SFC         
+AH 10000 MSL   
+V X=38:55:30 N   020:45:57 E 
+DC 10.00       
+*
+*##    (CLASS -) ALEXANDROUPOLIS TCA   ###
+AC CTR
+SB 0,255,0
+AN GAL: 123.8       
+AL 1000 AGL    
+AH 24500 MSL   
+DP 41:04:33 N   026:17:33 E 
+DP 40:57:30 N   026:17:00 E 
+DP 40:37:00 N   025:52:30 E 
+V D=+
+V X=40:50:52 N   025:58:17 E 
+DB 40:31:15 N   025:53:03 E , 41:04:33 N   026:17:33 E 
+*
+*##    (CLASS -) ALEXANDROUPOLIS CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GAL: 123.8       
+AL SFC         
+AH 4000 MSL    
+V X=40:53:32 N   025:54:44 E 
+DC 9.94        
+*
+*##    (CLASS -) ALMIROS CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GBL: 120.35      
+AL SFC         
+AH 5000 MSL    
+V X=39:13:10 N   022:47:40 E 
+DC 10.00       
+*
+*##    (CLASS B) ANDRAVIDA MTCA   ###
+AC B
+SB 0,150,255
+AN GGG: 124.9       
+AL 8500 MSL    
+AH 10500 MSL   
+DP 37:27:56 N   022:09:57 E 
+DP 37:27:26 N   021:58:57 E 
+DP 37:55:56 N   021:16:27 E 
+DP 38:08:56 N   019:41:27 E 
+DP 38:34:56 N   019:47:57 E 
+DP 38:25:56 N   020:29:57 E 
+DP 38:22:56 N   020:44:57 E 
+DP 38:20:56 N   021:44:57 E 
+*
+*##    (CLASS B) ANDRAVIDA MTCA   ###
+AC B
+SB 0,150,255
+AN GGG: 120.65      
+AL 1000 MSL    
+AH 8500 MSL    
+DP 37:27:56 N   022:09:57 E 
+DP 37:27:26 N   021:58:57 E 
+DP 37:55:56 N   021:16:27 E 
+DP 38:08:56 N   019:41:27 E 
+DP 38:34:56 N   019:47:57 E 
+DP 38:25:56 N   020:29:57 E 
+DP 38:22:56 N   020:44:57 E 
+DP 38:20:56 N   021:44:57 E 
+*
+*##    (CLASS Y) ANDRAVIDA MTCA   ###
+AC CTR
+SB 0,255,0
+AN GGG: 120.65      
+AL 1000 AGL    
+AH UNLTD       
+DP 38:08:56 N   019:40:57 E 
+DP 37:55:56 N   021:16:27 E 
+DP 37:27:26 N   021:58:57 E 
+DP 37:24:56 N   021:37:57 E 
+DP 36:40:56 N   021:18:57 E 
+DP 37:29:56 N   019:39:57 E 
+DP 37:59:56 N   019:39:57 E 
+*
+*##    (CLASS -) ANDRAVIDA CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GAD: 120.65      
+AL SFC         
+AH 5000 MSL    
+V X=37:55:27 N   021:17:26 E 
+DC 20.00       
+*
+*##    (CLASS Y) DIAGORAS TCA   ###
+AC CTR
+SB 0,255,0
+AN GGG: 120.6       
+AL 1000 AGL    
+AH 46000 MSL   
+V D=+
+V X=36:25:59 N   028:08:27 E 
+DB 36:22:56 N   027:43:58 E , 36:42:21 N   027:54:08 E 
+DP 36:42:21 N   027:54:08 E 
+DP 36:41:56 N   027:55:58 E 
+DP 36:30:56 N   027:57:58 E 
+DP 36:33:56 N   028:17:58 E 
+V D=+
+V X=36:22:46 N   028:07:17 E 
+DB 36:25:41 N   028:31:48 E , 36:16:56 N   028:30:58 E 
+DP 36:16:56 N   028:30:58 E 
+DP 35:33:56 N   028:09:58 E 
+DP 35:48:56 N   027:22:58 E 
+DP 36:09:56 N   027:35:58 E 
+*
+*##    (CLASS -) DIAGORAS CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GRD: 120.6       
+AL SFC         
+AH 10000 MSL   
+V D=+
+V X=36:23:02 N   028:07:04 E 
+DB 36:33:02 N   028:07:42 E , 36:32:07 N   028:01:51 E 
+DP 36:32:07 N   028:01:51 E 
+*
+*##    (CLASS -) ELEFSIS CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GGG: 120.15      
+AL SFC         
+AH 3000 MSL    
+V D=+
+V X=38:04:12 N   023:32:37 E 
+DB 38:02:10 N   023:26:50 E , 38:03:15 N   023:38:50 E 
+DP 38:03:15 N   023:38:50 E 
+DP 37:52:42 N   023:37:30 E 
+DP 37:52:42 N   023:23:40 E 
+*
+*##    (CLASS B) ELEFTHERIOS VENIZELOS TCA (LOWER)   ###
+AC B
+SB 0,150,255
+AN GLG: 119.1       
+AL 1000 MSL    
+AH 24500 MSL   
+DP 38:10:00 N   022:44:00 E 
+DP 38:10:00 N   024:45:00 E 
+DP 38:00:00 N   024:52:00 E 
+DP 37:37:00 N   025:02:00 E 
+DP 37:15:24 N   025:02:00 E 
+DP 37:00:00 N   024:04:00 E 
+DP 37:17:00 N   022:32:00 E 
+DP 37:34:00 N   022:32:00 E 
+*
+*##    (CLASS -) ELEFTHERIOS VENIZELOS CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GLG: 136.275     
+AL SFC         
+AH 3000 MSL    
+DP 37:45:00 N   023:38:00 E 
+DP 38:10:00 N   024:02:00 E 
+DP 38:10:00 N   024:18:00 E 
+DP 37:40:00 N   023:49:00 E 
+*
+*##    (CLASS -) IOANNINA CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GIO: 124.9       
+AL SFC         
+AH 19500 MSL   
+V X=39:41:50 N   020:49:18 E 
+DC 15.00       
+*
+*##    (CLASS -) IRAKLION TCA   ###
+AC CTR
+SB 0,255,0
+AN GIR: 119.85      
+AL 1000 AGL    
+AH 24500 MSL   
+DP 35:41:56 N   024:41:37 E 
+V D=+
+V X=35:20:28 N   025:10:52 E 
+DB 35:41:56 N   025:46:17 E , 34:59:56 N   025:46:58 E 
+DP 34:59:56 N   025:46:58 E 
+DP 34:59:56 N   025:44:58 E 
+DP 34:52:56 N   025:33:58 E 
+DP 34:52:56 N   024:46:57 E 
+DP 35:06:56 N   024:46:57 E 
+*
+*##    (CLASS -) IRAKLION TCA   ###
+AC CTR
+SB 0,255,0
+AN GIR: 119.85      
+AL 5500 AGL    
+AH 15500 MSL   
+DP 34:52:56 N   025:33:58 E 
+DP 34:23:56 N   025:14:27 E 
+DP 34:23:56 N   024:59:57 E 
+DP 34:34:56 N   024:46:57 E 
+DP 34:52:56 N   024:46:57 E 
+*
+*##    (CLASS -) IRAKLION CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GIR: 119.85      
+AL SFC         
+AH 10000 MSL   
+V D=+
+V X=35:20:27 N   025:11:06 E 
+DB 35:12:25 N   025:03:48 E , 35:24:26 N   025:22:18 E 
+DP 35:24:26 N   025:22:18 E 
+DP 35:11:36 N   025:28:57 E 
+DP 35:04:06 N   025:17:37 E 
+*
+*##    (CLASS -) KALAMATA MTCA   ###
+AC CTR
+SB 0,255,0
+AN GKL: 120.75      
+AL 1000 MSL    
+AH 8500 MSL    
+DP 36:55:56 N   023:04:57 E 
+DP 36:33:56 N   023:29:57 E 
+DP 35:39:56 N   023:16:57 E 
+*
+*##    (CLASS B) KALAMATA MTCA   ###
+AC B
+SB 0,150,255
+AN GKL: 120.75      
+AL 1000 AGL    
+AH 24500 MSL   
+DP 37:27:56 N   022:09:57 E 
+DP 37:05:56 N   022:29:57 E 
+DP 36:55:56 N   023:04:57 E 
+DP 35:39:56 N   023:16:57 E 
+DP 36:40:56 N   021:18:57 E 
+DP 37:24:56 N   021:37:57 E 
+DP 37:27:26 N   021:58:57 E 
+*
+*##    (CLASS -) KALAMATA CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GKL: 120.75      
+AL SFC         
+AH 5000 MSL    
+V X=37:04:08 N   022:01:30 E 
+DC 10.00       
+*
+*##    (CLASS -) KARPATHOS CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GKP: 124.475     
+AL SFC         
+AH 7000 MSL    
+V X=35:24:56 N   027:08:58 E 
+DC 15.00       
+*
+*##    (CLASS -) KASTORIA CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GKA: 125.9       
+AL SFC         
+AH 14000 MSL   
+V D=+
+V X=40:26:56 N   021:16:57 E 
+DB 40:37:51 N   021:03:26 E , 40:29:02 N   020:57:29 E 
+DP 40:29:02 N   020:57:29 E 
+DP 40:28:56 N   020:55:57 E 
+DP 40:38:56 N   021:01:57 E 
+*
+*##    (CLASS -) KAVALA/ MEGAS ALEXANDROS TCA   ###
+AC CTR
+SB 0,255,0
+AN GKV: 125.9       
+AL 1000 AGL    
+AH 20500 MSL   
+DP 40:37:49 N   024:16:49 E 
+DP 40:48:56 N   023:52:57 E 
+DP 41:09:56 N   024:08:57 E 
+DP 41:14:56 N   024:57:57 E 
+DP 41:09:56 N   025:11:57 E 
+DP 40:55:56 N   025:11:57 E 
+V D=+
+V X=40:54:56 N   024:37:03 E 
+DB 40:52:55 N   025:07:16 E , 40:37:49 N   024:16:49 E 
+*
+*##    (CLASS -) KAVALA/MEGAS ALEXANDROS CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GKV: 118.4       
+AL SFC         
+AH 8000 MSL    
+V X=40:54:41 N   024:37:10 E 
+DC 12.00       
+*
+*##    (CLASS -) KEFALLINIA CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GKF: 120.65      
+AL SFC         
+AH 2000 MSL    
+V X=38:07:12 N   020:30:01 E 
+DC 5.00        
+*
+*##    (CLASS -) KERKIRA/IOANNIS KAPODISTRIAS CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GLG: 122.35      
+AL SFC         
+AH 10000 MSL   
+V D=+
+V X=39:36:09 N   019:54:45 E 
+DB 39:38:43 N   020:07:15 E , 39:45:40 N   019:58:45 E 
+DP 39:45:40 N   019:58:45 E 
+DP 39:42:25 N   019:59:12 E 
+DP 39:41:31 N   020:02:00 E 
+DP 39:38:48 N   020:06:48 E 
+*
+*##    (CLASS -) KITHIRA CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GKC: 120.75      
+AL SFC         
+AH 2000 MSL    
+V X=36:17:30 N   023:01:30 E 
+DC 5.00        
+*
+*##    (CLASS -) KOS CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GKO: 119.95      
+AL SFC         
+AH 5000 MSL    
+DP 36:45:32 N   027:17:49 E 
+DP 36:44:00 N   027:14:00 E 
+V D=+
+V X=36:47:31 N   027:05:28 E 
+DB 36:42:18 N   027:16:15 E , 36:45:32 N   027:17:49 E 
+*
+*##    (CLASS -) KOZANI CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GKZ: 125.9       
+AL SFC         
+AH 14000 MSL   
+V X=40:17:08 N   021:50:30 E 
+DC 13.00       
+*
+*##    (CLASS -) LARISA MTCA   ###
+AC CTR
+SB 0,255,0
+AN GLR: 122.1       
+AL 1000 AGL    
+AH 24500 MSL   
+DP 39:40:56 N   021:06:57 E 
+DP 40:29:56 N   021:39:57 E 
+DP 40:31:56 N   022:11:57 E 
+DP 40:27:56 N   022:24:57 E 
+DP 40:10:56 N   022:32:57 E 
+DP 40:07:56 N   022:39:57 E 
+*
+*##    (CLASS Y) LARISA MTCA   ###
+AC CTR
+SB 0,255,0
+AN GGG: 122.1       
+AL 1000 AGL    
+AH UNLTD       
+DP 39:40:56 N   021:06:57 E 
+DP 40:07:56 N   022:39:57 E 
+DP 39:36:56 N   023:14:57 E 
+DP 39:35:56 N   022:45:57 E 
+DP 39:34:56 N   022:42:57 E 
+DP 39:19:26 N   022:27:57 E 
+DP 39:13:56 N   022:15:57 E 
+*
+*##    (CLASS -) LARISA CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GLR: 122.1       
+AL SFC         
+AH 5000 MSL    
+V X=39:38:51 N   022:26:52 E 
+DC 10.00       
+*
+*##    (CLASS -) LIMNOS TCA   ###
+AC CTR
+SB 0,255,0
+AN GLM: 128.5       
+AL 1000 AGL    
+AH 24500 MSL   
+DP 40:19:00 N   024:54:00 E 
+DP 40:19:00 N   025:03:00 E 
+DP 40:08:00 N   025:28:30 E 
+DP 39:45:00 N   025:28:30 E 
+DP 39:30:00 N   024:54:00 E 
+DP 39:42:00 N   024:35:00 E 
+DP 39:49:00 N   024:35:00 E 
+*
+*##    (CLASS -) LIMNOS CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GLM: 128.5       
+AL SFC         
+AH 3000 MSL    
+V X=39:55:01 N   025:14:10 E 
+DC 10.00       
+*
+*##    (CLASS -) MAKEDONIA TCA   ###
+AC CTR
+SB 0,255,0
+AN GGG: 122.1       
+AL 1000 AGL    
+AH 24500 MSL   
+V D=+
+V X=40:35:33 N   022:56:52 E 
+DB 40:28:05 N   022:25:34 E , 40:27:54 N   023:28:04 E 
+DP 40:27:54 N   023:28:04 E 
+V D=+
+V X=40:35:33 N   022:56:52 E 
+DB 40:11:10 N   023:19:45 E , 40:11:27 N   022:33:27 E 
+DP 40:11:27 N   022:33:27 E 
+*
+*##    (CLASS -) MAKEDONIA CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GTS: 122.1       
+AL SFC         
+AH 10000 MSL   
+V X=40:31:06 N   022:58:22 E 
+DC 10.00       
+*
+*##    (CLASS -) MIKONOS TCA   ###
+AC CTR
+SB 0,255,0
+AN GMK: 118.75      
+AL 1000 AGL    
+AH 8500 MSL    
+DP 37:34:09 N   025:04:30 E 
+V D=+
+V X=37:26:25 N   025:20:39 E 
+DB 37:33:56 N   025:36:58 E , 37:34:09 N   025:04:30 E 
+*
+*##    (CLASS -) MIKONOS CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GMM: 128.75      
+AL SFC         
+AH 4000 MSL    
+V X=37:26:25 N   025:20:39 E 
+DC 8.00        
+*
+*##    (CLASS -) MILOS CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GGG: 134.075     
+AL SFC         
+AH 7000 MSL    
+V X=36:41:42 N   024:28:27 E 
+DC 10.00       
+*
+*##    (CLASS -) MITILINI TCA   ###
+AC CTR
+SB 0,255,0
+AN GMT: 123.85      
+AL 1000 AGL    
+AH 14500 MSL   
+DP 39:20:45 N   025:57:11 E 
+DP 39:24:56 N   026:25:57 E 
+V D=+
+V X=39:13:53 N   026:25:27 E 
+DB 38:53:01 N   026:37:55 E , 39:20:45 N   025:57:11 E 
+*
+*##    (CLASS -) MITILINI TCA   ###
+AC CTR
+SB 0,255,0
+AN GMT: 125.9       
+AL 14500 MSL   
+AH 24500 MSL   
+DP 39:20:45 N   025:57:11 E 
+DP 39:24:56 N   026:25:57 E 
+V D=+
+V X=39:13:53 N   026:25:27 E 
+DB 38:53:01 N   026:37:55 E , 39:20:45 N   025:57:11 E 
+*
+*##    (CLASS B) NEA ANCHIALOS MTCA   ###
+AC B
+SB 0,150,255
+AN GGG: 120.35      
+AL 1000 AGL    
+AH 14500 MSL   
+DP 39:36:56 N   023:14:57 E 
+DP 39:10:56 N   023:25:57 E 
+DP 38:54:56 N   023:16:57 E 
+DP 38:47:56 N   021:45:57 E 
+DP 39:15:56 N   021:15:57 E 
+DP 39:27:56 N   020:29:57 E 
+DP 39:40:56 N   021:06:57 E 
+DP 39:13:56 N   022:15:57 E 
+DP 39:19:26 N   022:27:57 E 
+DP 39:34:56 N   022:42:57 E 
+DP 39:35:56 N   022:45:57 E 
+*
+*##    (CLASS Y) NEA ANCHIALOS MTCA (UPPER)   ###
+AC CTR
+SB 0,255,0
+AN GGG: 120.35      
+AL 14500 MSL   
+AH UNLTD       
+DP 39:36:56 N   023:14:57 E 
+DP 38:55:56 N   023:32:57 E 
+DP 38:47:56 N   021:45:57 E 
+DP 39:15:56 N   021:15:57 E 
+DP 39:27:56 N   020:29:57 E 
+DP 39:40:56 N   021:06:57 E 
+DP 39:13:56 N   022:15:57 E 
+DP 39:19:26 N   022:27:57 E 
+DP 39:34:56 N   022:42:57 E 
+DP 39:35:56 N   022:45:57 E 
+*
+*##    (CLASS -) PAROS CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GLG: 134.075     
+AL SFC         
+AH 8500 MSL    
+DP 36:53:56 N   024:53:57 E 
+DP 36:59:56 N   024:48:57 E 
+DP 37:17:56 N   024:48:57 E 
+V D=+
+V X=37:00:44 N   025:07:43 E 
+DB 37:13:26 N   025:10:57 E , 36:53:56 N   024:53:57 E 
+*
+*##    (CLASS -) SAMOS TCA   ###
+AC CTR
+SB 0,255,0
+AN GGG: 124.1       
+AL 1000 AGL    
+AH 14500 MSL   
+DP 37:52:57 N   027:05:09 E 
+DP 37:50:00 N   027:09:00 E 
+DP 37:43:00 N   027:06:00 E 
+DP 37:40:00 N   026:59:00 E 
+DP 37:34:00 N   026:59:00 E 
+DP 37:33:00 N   027:03:00 E 
+V D=+
+V X=37:41:12 N   026:54:25 E 
+DB 37:25:51 N   027:06:14 E , 37:52:51 N   026:37:07 E 
+DP 37:52:51 N   026:37:07 E 
+*
+*##    (CLASS -) SAMOS CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GSM: 124.1       
+AL SFC         
+AH 5000 MSL    
+DP 37:43:00 N   027:06:00 E 
+DP 37:40:00 N   026:59:00 E 
+DP 37:34:00 N   026:59:00 E 
+V D=+
+V X=37:41:22 N   026:54:12 E 
+DB 37:33:17 N   027:01:38 E , 37:43:57 N   027:06:22 E 
+DP 37:43:57 N   027:06:22 E 
+*
+*##    (CLASS -) SANTORINI TCA   ###
+AC CTR
+SB 0,255,0
+AN GSR: 118.05      
+AL 1000 AGL    
+AH 16500 MSL   
+DP 36:45:00 N   024:58:00 E 
+DP 36:49:00 N   025:24:00 E 
+DP 36:44:00 N   025:46:00 E 
+DP 36:24:00 N   025:56:00 E 
+DP 36:16:00 N   025:51:00 E 
+DP 36:10:00 N   025:21:00 E 
+DP 36:25:00 N   025:06:00 E 
+*
+*##    (CLASS -) SANTORINI CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GSR: 118.05      
+AL SFC         
+AH 1000 MSL    
+V X=36:24:08 N   025:27:57 E 
+DC 12.00       
+*
+*##    (CLASS -) SKIATHOS TCA   ###
+AC CTR
+SB 0,255,0
+AN GLG: 125.9       
+AL 1000 AGL    
+AH 14500 MSL   
+DP 39:24:56 N   023:19:57 E 
+DP 39:24:56 N   024:01:57 E 
+DP 38:57:56 N   023:59:57 E 
+DP 38:54:56 N   023:16:57 E 
+DP 39:10:56 N   023:25:57 E 
+*
+*##    (CLASS -) SKIATHOS CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GSK: 125.9       
+AL SFC         
+AH 5000 MSL    
+V D=+
+V X=39:10:46 N   023:30:17 E 
+DB 39:23:55 N   023:20:58 E , 38:55:54 N   023:32:58 E 
+DP 38:55:54 N   023:32:58 E 
+*
+*##    (CLASS Y) SKYROS MTCA   ###
+AC CTR
+SB 0,255,0
+AN GGG: 123.2       
+AL 1000 MSL    
+AH UNLTD       
+DP 38:36:56 N   024:30:57 E 
+DP 38:36:56 N   024:17:57 E 
+DP 38:57:56 N   023:59:57 E 
+DP 39:05:56 N   024:39:57 E 
+*
+*##    (CLASS Y) SKYROS MTCA   ###
+AC CTR
+SB 0,255,0
+AN GGG: 125.9       
+AL 7500 MSL    
+AH UNLTD       
+DP 39:05:56 N   024:39:57 E 
+DP 38:53:56 N   024:50:57 E 
+DP 38:36:56 N   024:40:57 E 
+DP 38:36:56 N   024:30:57 E 
+*
+*##    (CLASS -) SKYROS MTCA   ###
+AC CTR
+SB 0,255,0
+AN GGG: 123.2       
+AL 1000 MSL    
+AH 7500 MSL    
+DP 39:05:56 N   024:39:57 E 
+DP 38:53:56 N   024:50:57 E 
+DP 38:36:56 N   024:40:57 E 
+DP 38:36:56 N   024:30:57 E 
+*
+*##    (CLASS -) SKYROS CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GSY: 123.2       
+AL SFC         
+AH 4000 MSL    
+V X=38:58:02 N   024:29:14 E 
+DC 10.00       
+*
+*##    (CLASS Y) SOUDA MTCA   ###
+AC CTR
+SB 0,255,0
+AN GGG: 118.125     
+AL 1000 AGL    
+AH UNLTD       
+DP 36:00:00 N   023:37:30 E 
+DP 36:00:00 N   024:39:00 E 
+DP 35:00:00 N   024:48:00 E 
+DP 35:00:00 N   024:28:00 E 
+DP 35:22:00 N   023:49:30 E 
+DP 35:44:00 N   023:28:00 E 
+*
+*##    (CLASS -) SOUDA CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GSA: 118.125     
+AL SFC         
+AH 5000 MSL    
+V X=35:31:52 N   024:09:03 E 
+DC 10.00       
+*
+*##    (CLASS -) SYROS CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GSO: 119.1       
+AL SFC         
+AH 6500 MSL    
+DP 37:36:56 N   024:47:57 E 
+DP 37:36:56 N   025:01:57 E 
+DP 37:15:20 N   025:01:57 E 
+DP 37:18:41 N   024:47:57 E 
+*
+*##    (CLASS Y) TANAGRA MTCA   ###
+AC CTR
+SB 0,255,0
+AN GGG: 122.1       
+AL 1000 AGL    
+AH UNLTD       
+DP 38:12:56 N   024:15:57 E 
+DP 38:09:56 N   024:10:57 E 
+DP 38:09:56 N   022:55:57 E 
+DP 38:47:56 N   021:45:57 E 
+DP 38:54:56 N   023:16:57 E 
+DP 38:55:56 N   023:32:57 E 
+DP 38:57:56 N   023:59:57 E 
+DP 38:36:56 N   024:17:57 E 
+DP 38:36:56 N   024:22:57 E 
+*
+*##    (CLASS -) TANAGRA CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GTC: 122.1       
+AL SFC         
+AH 5000 MSL    
+V X=38:19:56 N   023:32:57 E 
+DC 10.00       
+*
+*##    (CLASS -) ZAKINTHOS CTLZ   ###
+AC CTR
+SB 0,255,0
+AN GZA: 120.65      
+AL SFC         
+AH 2000 MSL    
+V X=37:45:04 N   020:53:02 E 
+DC 5.00        
+*

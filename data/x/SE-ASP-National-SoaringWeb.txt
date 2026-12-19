@@ -1,0 +1,6818 @@
+*                             Airspace for Sweden                              *
+*   Courtesy of SELKO working group. Christer Engdahl has reviewed the files   *
+*                            Dated 26-November-2026                            *
+*                        File created 21 November 2026                         *
+********************************************************************************
+*                                                                              *
+* DISCLAIMER: USE THIS FILE AT YOUR OWN DISCRETION.                            *
+*                                                                              *
+* THE AUTHORS CAN NOT BE HELD RESPONSIBLE FOR ANY NAVIGATIONAL ERRORS          *
+* DUE TO THE USAGE OF THIS FILE.                                               *
+*                                                                              *
+* PROCEDURES ACCORDING TO AGREEMENTS WITH ATCC OR LOCAL ATS/ACR                *
+* MUST BE OBSERVED.                                                            *
+*                                                                              *
+* IT IS THE RESPONSIBILITY OF THE USER TO OBTAIN CURRENT INFORMATION           *
+* REGARDING THESE PROCEDURES.                                                  *
+*                                                                              *
+* This is a file in OpenAir format.                                            *
+*                                                                              *
+* The file is updated on an annual basis with an updated release in march.     *
+* Updated releases during the active season may occur but it is the            *
+* responsibility of the user to verify that the information is correct.        *
+*                                                                              *
+* It includes Airspace (except Danger Areas) according to AIP Sweden plus      *
+* Soaring Sectors and Temporary Restricted Areas for soaring according to      *
+* special agreements but not published in AIP Sweden.                          *
+*                                                                              *
+* Airspace Classes do not always conform with Airspace Classes according to    *
+* AIP Sweden but are assigned to attain an acceptable display on the screen.   *
+*                                                                              *
+* If you wish to make the file available on your web page, make a link to the  *
+* original download location to ensure that the file is current:               *
+*                                                                              *
+* https://segelflyget.se/grenar/segelflyg/segelflyget/verksamhet/luftrum       *
+*                                                                              *
+********************************************************************************
+*
+* Change log (from previous release):
+*
+* 2026-03-01 > Other Regulated Airspace - Area Koster and Area Orje1
+*              Areas established below FL95 along the Swedish/Norwegian Border
+*
+* 2026-03-19 > Vilhelmina TIA/TIZ - amended
+*
+* 2026-03-19 > R46B - established
+*
+* 2026-05-01 > Other Regulated Airspace - Area L2
+*              Area substituting for Copenhagen TMA d (bordering Malmö TMA)
+*
+* 2026-05-01 > Area Koster, Area Orje1 and Area L2 - amended
+*              Coordinates (border) via eCharts
+*
+* 2026-05-01 > Malmö TMA e, Sälen TMA/CTR, R1, R57, R115 - amended
+*              Coordinates (border) via eCharts
+*
+* 2026-05-14 > R7 - amended
+*
+* 2026-05-14 > R7 - split into R7A, R7B, R7C
+*
+* 2026-05-14 > R129, R130 - established
+*
+* 2026-05-14 > R125, R204, R208, R208A, R208B, R209A, R209B - withdrawn
+*
+* 2026-06-11 > Säve CTR - withdrawn
+*
+* 2026-06-11 > R111 - withdrawn
+*
+* 2026-06-11 > R94 - established
+*
+* 2026-06-11 > Stockholm TMA - Soaring Sector Långtora Närsektor - established
+*
+* 2026-06-11 > Stockholm TMA - Soaring Sectors - various editorial
+*
+* 2026-08-06 > Gällivare TIA - split into TIA a and TIA b
+*
+* 2026-08-06 > Gällivare TIZ - amended
+*
+* 2026-08-06 > Hagfors TIA/TIZ - amended
+*
+* 2026-08-06 > R50 - split into R50A and R50B
+*
+* 2026-10-29 > R30 and its sectors - amended
+*
+* 2026-11-26 > Umeå TMA - extension of sector C and new sector D
+*
+*                                                                              *
+*                          End of header information                           *
+*^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^*
+*                                                                              *
+********************************************************************************
+*                                                                              *
+* Arvidsjaur TMA                                                               *
+*                                                                              *
+********************************************************************************
+*
+* Arvidsjaur TMA a
+AC C
+AN Arvidsjaur TMA a
+AL 980m MSL
+AH FL95
+DP 65:52:44 N 018:51:23 E
+DP 65:41:07 N 019:27:19 E
+DP 65:28:18 N 019:03:08 E
+DP 65:39:52 N 018:27:10 E
+DP 65:52:44 N 018:51:23 E
+*
+* Arvidsjaur TMA b
+AC C
+AN Arvidsjaur TMA b
+AL 820m MSL
+AH FL95
+DP 65:41:07 N 019:27:19 E
+DP 65:28:58 N 020:03:59 E
+DP 65:15:02 N 019:43:16 E
+DP 65:28:18 N 019:03:08 E
+DP 65:41:07 N 019:27:19 E
+*
+* Arvidsjaur TMA c
+AC C
+AN Arvidsjaur TMA c
+AL 1370m MSL
+AH FL95
+DP 65:39:52 N 018:27:10 E
+DP 65:28:18 N 019:03:08 E
+DP 65:15:02 N 019:43:16 E
+DP 65:02:58 N 019:26:03 E
+DP 65:21:39 N 018:29:07 E
+DP 65:39:52 N 018:27:10 E
+*
+* Arvidsjaur CTR
+AC CTR
+AN Arvidsjaur CTR
+AL GND
+AH 980m MSL
+DP 65:43:59 N 018:57:31 E
+DP 65:42:22 N 019:18:38 E
+DP 65:39:58 N 019:25:07 E
+DP 65:35:54 N 019:33:36 E
+DP 65:29:35 N 019:42:51 E
+DP 65:26:16 N 019:36:29 E
+DP 65:27:19 N 019:23:21 E
+DP 65:31:02 N 019:08:14 E
+DP 65:41:02 N 018:51:57 E
+DP 65:43:59 N 018:57:31 E
+*
+********************************************************************************
+*                                                                              *
+* Borlänge TMA                                                                 *
+*                                                                              *
+********************************************************************************
+*
+* Borlänge TMA a
+AC C
+AN Borlänge TMA a
+AL 760m MSL
+AH FL95
+DP 60:41:01 N 015:08:36 E
+DP 60:40:40 N 015:28:01 E
+DP 60:32:42 N 015:48:47 E
+DP 60:18:58 N 016:12:25 E
+DP 60:07:30 N 015:52:54 E
+DP 60:13:13 N 015:07:47 E
+DP 60:30:48 N 015:00:19 E
+DP 60:36:43 N 015:00:03 E
+DP 60:41:01 N 015:08:36 E
+*
+* Borlänge TMA b
+AC C
+AN Borlänge TMA b
+AL 1370m MSL
+AH FL95
+DP 60:13:13 N 015:07:47 E
+DP 60:07:30 N 015:52:54 E
+DP 59:53:08 N 015:09:37 E
+DP 59:56:39 N 015:02:33 E
+DP 60:13:13 N 015:07:47 E
+*
+* Borlänge CTR
+AC CTR
+AN Borlänge CTR
+AL GND
+AH 760m MSL
+DP 60:35:40 N 015:15:21 E
+DP 60:29:28 N 015:37:54 E
+DP 60:18:42 N 015:55:26 E
+DP 60:14:09 N 015:47:17 E
+DP 60:20:58 N 015:22:54 E
+DP 60:31:35 N 015:07:44 E
+DP 60:35:40 N 015:15:21 E
+*
+********************************************************************************
+*                                                                              *
+* Borlänge TMA soaring sectors                                                 *
+*                                                                              *
+********************************************************************************
+*
+* Eagle
+AC W
+AN Eagle
+AL 1370m MSL
+AH FL90
+DP 60:11:13 N 015:23:53 E
+DP 60:07:30 N 015:52:54 E
+DP 59:55:41 N 015:17:11 E
+DP 60:08:55 N 015:21:40 E
+DP 60:11:13 N 015:23:53 E
+*
+* Sparrow
+AC W
+AN Sparrow
+AL 1370m MSL
+AH FL90
+DP 60:11:13 N 015:23:53 E
+DP 60:08:55 N 015:21:40 E
+DP 59:55:41 N 015:17:11 E
+DP 59:53:08 N 015:09:37 E
+DP 59:56:39 N 015:02:33 E
+DP 60:13:13 N 015:07:47 E
+DP 60:11:13 N 015:23:53 E
+*
+* Blackbird
+AC W
+AN Blackbird
+AL 760m MSL
+AH FL90
+DP 60:20:57 N 015:22:53 E
+DP 60:18:24 N 015:32:06 E
+DP 60:17:25 N 015:30:30 E
+DP 60:13:30 N 015:26:00 E
+DP 60:11:13 N 015:23:53 E
+DP 60:13:13 N 015:07:47 E
+DP 60:14:04 N 015:08:13 E
+DP 60:20:57 N 015:22:53 E
+*
+* Nutcracker
+AC W
+AN Nutcracker
+AL 760m MSL
+AH FL90
+DP 60:41:01 N 015:08:36 E
+DP 60:40:44 N 015:24:51 E
+DP 60:29:48 N 015:04:26 E
+DP 60:30:48 N 015:00:19 E
+DP 60:36:43 N 015:00:03 E
+DP 60:41:01 N 015:08:36 E
+*
+* Woodpecker
+AC W
+AN Woodpecker
+AL 760m MSL
+AH FL90
+DP 60:30:48 N 015:00:19 E
+DP 60:27:39 N 015:13:21 E
+DP 60:20:57 N 015:22:53 E
+DP 60:14:04 N 015:08:13 E
+DP 60:13:13 N 015:07:47 E
+DP 60:30:48 N 015:00:19 E
+*
+********************************************************************************
+*                                                                              *
+* Göteborg TMA                                                                 *
+*                                                                              *
+********************************************************************************
+*
+* Göteborg TMA
+AC C
+AN Göteborg TMA
+AL 1370m MSL
+AH FL95
+DP 58:45:58 N 012:29:51 E
+DP 58:43:58 N 013:09:50 E
+DP 58:31:01 N 013:19:28 E
+DP 58:17:43 N 013:19:28 E
+DP 58:05:49 N 013:16:37 E
+DP 57:46:02 N 013:11:57 E
+DP 57:13:39 N 012:41:45 E
+DP 56:59:08 N 011:45:58 E
+DP 57:12:49 N 011:34:58 E
+DP 57:45:05 N 011:08:26 E
+DP 58:07:40 N 011:27:01 E
+DP 58:27:55 N 011:59:51 E
+DP 58:38:44 N 012:17:44 E
+DP 58:45:58 N 012:29:51 E
+*
+* Göteborg TMA a
+AC C
+AN Göteborg TMA a
+AL 760m MSL
+AH 1370m MSL
+DP 58:15:11 N 012:05:19 E
+DP 58:06:59 N 012:21:14 E
+DP 58:06:29 N 012:47:06 E
+DP 57:27:10 N 012:45:50 E
+DP 57:20:09 N 012:32:39 E
+DP 57:12:49 N 011:34:58 E
+DP 57:45:05 N 011:08:26 E
+DP 58:07:40 N 011:27:01 E
+DP 58:15:11 N 012:05:19 E
+*
+* Göteborg TMA b
+AC C
+AN Göteborg TMA b
+AL 460m MSL
+AH 760m MSL
+DP 58:04:14 N 011:47:06 E
+DP 57:50:54 N 012:36:41 E
+DP 57:41:49 N 012:31:11 E
+DP 57:28:29 N 012:29:51 E
+DP 57:26:59 N 012:04:51 E
+DP 57:31:13 N 011:39:24 E
+DP 57:46:29 N 011:31:21 E
+DP 57:55:59 N 011:33:51 E
+DP 58:04:14 N 011:47:06 E
+*
+* Sector Såtenäs
+AC C
+AN Sector Såtenäs
+AL 460m MSL
+AH 1370m MSL
+DP 58:45:58 N 012:29:51 E
+DP 58:43:58 N 013:09:50 E
+DP 58:31:01 N 013:19:28 E
+DP 58:17:43 N 013:19:28 E
+DP 58:05:49 N 013:16:37 E
+DP 58:06:01 N 013:07:45 E
+DP 58:38:44 N 012:17:44 E
+DP 58:45:58 N 012:29:51 E
+*
+* Sector Trollhättan
+AC C
+AN Sector Trollhättan
+AL 460m MSL
+AH 1370m MSL
+DP 58:38:44 N 012:17:44 E
+DP 58:06:01 N 013:07:45 E
+DP 58:06:29 N 012:47:06 E
+DP 58:06:59 N 012:21:14 E
+DP 58:15:11 N 012:05:19 E
+DP 58:17:59 N 011:59:51 E
+DP 58:27:55 N 011:59:51 E
+DP 58:38:44 N 012:17:44 E
+*
+* Landvetter CTR
+AC CTR
+AN Landvetter CTR
+AL GND
+AH 460m MSL
+DP 57:49:59 N 012:19:51 E
+DP 57:47:16 N 012:30:08 E
+DP 57:37:49 N 012:27:51 E
+DP 57:29:59 N 012:12:51 E
+DP 57:32:14 N 012:04:36 E
+DP 57:42:29 N 012:06:11 E
+DP 57:49:59 N 012:19:51 E
+*
+* Såtenäs CTR
+AC CTR
+AN Såtenäs CTR
+AL GND
+AH 460m MSL
+DP 58:38:18 N 012:40:00 E
+DP 58:37:45 N 012:50:14 E
+DP 58:22:48 N 012:58:25 E
+DP 58:11:15 N 012:43:50 E
+DP 58:11:36 N 012:37:11 E
+DP 58:22:25 N 012:28:29 E
+DP 58:24:40 N 012:23:19 E
+DP 58:29:16 N 012:28:30 E
+DP 58:38:18 N 012:40:00 E
+*
+* Stallbacka CTR
+AC CTR
+AN Stallbacka CTR
+AL GND
+AH 460m MSL
+DP 58:28:49 N 012:13:44 E
+DP 58:24:40 N 012:23:19 E
+DP 58:22:25 N 012:28:29 E
+DP 58:11:36 N 012:37:11 E
+DP 58:08:28 N 012:28:06 E
+DP 58:16:31 N 012:12:06 E
+DP 58:26:04 N 012:06:08 E
+DP 58:28:49 N 012:13:44 E
+*
+********************************************************************************
+*                                                                              *
+* Göteborg TMA soaring sectors                                                 *
+*                                                                              *
+********************************************************************************
+*
+* Cirus E
+AC Q
+AN Cirrus E
+AL 1370m MSL
+AH FL 95
+V X=58:02:22 N 012:47:08 E
+DA 2,359,183
+*
+* Cirrus W
+AC Q
+AN Cirrus W
+AL 760m MSL
+AH FL 95
+V X=58:02:22 N 012:47:08 E
+DA 2,183,359
+*
+* Alingsås
+AC W
+AN Alingsås
+AL 760m MSL
+AH 1220m MSL
+DP 58:06:29 N 012:47:06 E
+DP 58:06:50 N 012:29:50 E
+DP 58:02:21 N 012:24:35 E
+DP 57:58:20 N 012:30:49 E
+DP 57:55:05 N 012:41:30 E
+DP 57:53:34 N 012:46:41 E
+V X=58:02:22 N 012:47:08 E
+DA 2,183,359
+DP 58:06:29 N 012:47:06 E
+*
+* Östad
+AC W
+AN Östad
+AL 1220m MSL
+AH FL60
+DP 58:06:29 N 012:47:06 E
+DP 58:06:50 N 012:29:50 E
+DP 58:04:07 N 012:26:24 E
+DP 57:59:55 N 012:43:18 E
+DP 57:53:34 N 012:46:41 E
+V X=58:02:22 N 012:47:08 E
+DA 2,183,359
+DP 58:06:29 N 012:47:06 E
+*
+* Herrljunga
+AC W
+AN Herrljunga
+AL 1370m MSL
+AH FL60
+DP 58:06:29 N 012:47:06 E
+V X=58:02:22 N 012:47:08 E
+DA 2,359,183
+DP 57:53:34 N 012:46:41 E
+DP 57:52:37 N 013:13:29 E
+DP 58:05:49 N 013:16:37 E
+DP 58:06:29 N 012:47:06 E
+*
+* Borås
+AC W
+AN Borås
+AL 1370m MSL
+AH FL60
+DP 57:27:58 N 012:54:58 E
+DP 57:36:36 N 012:49:57 E
+DP 57:53:26 N 012:50:26 E
+DP 57:52:37 N 013:13:29 E
+DP 57:46:02 N 013:11:57 E
+DP 57:27:58 N 012:54:58 E
+*
+* Floby
+AC W
+AN Floby
+AL 460m MSL
+AH FL60
+DP 58:17:43 N 013:19:28 E
+DP 58:05:49 N 013:16:37 E
+DP 58:06:29 N 012:47:06 E
+DP 58:17:43 N 013:19:28 E
+*
+* Öresjö
+AC W
+AN Öresjö
+AL GND
+AH FL60
+DP 58:21:58 N 011:59:51 E
+DP 58:19:26 N 012:20:07 E
+DP 58:18:46 N 012:21:00 E
+DP 58:12:56 N 012:09:43 E
+DP 58:17:59 N 011:59:51 E
+DP 58:21:58 N 011:59:51 E
+*
+* Sjuntorp
+AC W
+AN Sjuntorp
+AL GND
+AH FL60
+DP 58:18:46 N 012:21:00 E
+DP 58:08:24 N 012:18:34 E
+DP 58:12:56 N 012:09:43 E
+DP 58:18:46 N 012:21:00 E
+*
+* Hovby
+AC W
+AN Hovby
+AL 460m MSL
+AH FL60
+DP 58:31:01 N 013:19:28 E
+DP 58:30:33 N 013:09:40 E
+DP 58:27:02 N 013:05:22 E
+DP 58:22:48 N 013:08:48 E
+DP 58:25:54 N 013:19:24 E
+DP 58:31:01 N 013:19:28 E
+*
+* Kvänum
+AC W
+AN Kvänum
+AL 460m MSL
+AH FL60
+DP 58:22:48 N 013:08:48 E
+DP 58:25:54 N 013:19:24 E
+DP 58:17:43 N 013:19:28 E
+DP 58:10:04 N 013:17:40 E
+DP 58:19:41 N 013:07:00 E
+DP 58:22:48 N 013:08:48 E
+*
+********************************************************************************
+*                                                                              *
+* Hagshult TMA                                                                 *
+*                                                                              *
+********************************************************************************
+*
+* Hagshult TMA a
+AC C
+AN Hagshult TMA a
+AL 610m MSL
+AH FL95
+DP 57:39:01 N 014:25:13 E
+DP 57:28:15 N 014:47:59 E
+DP 56:55:20 N 013:50:39 E
+DP 57:06:29 N 013:28:37 E
+DP 57:39:01 N 014:25:13 E
+*
+* Hagshult TMA b
+AC C
+AN Hagshult TMA b
+AL 1370m MSL
+AH FL95
+DP 57:28:54 N 014:51:34 E
+DP 57:13:39 N 014:37:43 E
+DP 56:59:59 N 014:25:29 E
+DP 56:52:41 N 014:04:38 E
+DP 56:55:20 N 013:50:39 E
+DP 57:28:15 N 014:47:59 E
+DP 57:28:54 N 014:51:34 E
+*
+* Hagshult CTR
+AC CTR
+AN Hagshult CTR
+AL GND
+AH 610m MSL
+DP 57:25:32 N 014:11:14 E
+DP 57:19:43 N 014:22:42 E
+DP 57:09:26 N 014:05:08 E
+DP 57:15:17 N 013:53:27 E
+DP 57:23:14 N 014:01:38 E
+DP 57:25:32 N 014:11:14 E
+*
+********************************************************************************
+*                                                                              *
+* Halmstad TMA                                                                 *
+*                                                                              *
+********************************************************************************
+*
+* Halmstad TMA a
+AC C
+AN Halmstad TMA a
+AL 610m MSL
+AH FL95
+DP 57:03:15 N 013:07:46 E
+DP 56:40:13 N 013:09:08 E
+DP 56:37:04 N 012:33:14 E
+DP 56:39:04 N 012:32:49 E
+DP 56:56:42 N 012:38:55 E
+DP 57:03:15 N 013:07:46 E
+*
+* Halmstad TMA b
+AC C
+AN Halmstad TMA b
+AL 1370m MSL
+AH FL95
+DP 57:07:18 N 013:25:56 E
+DP 57:00:27 N 013:30:48 E
+DP 56:45:35 N 013:14:50 E
+DP 56:40:13 N 013:09:08 E
+DP 57:03:15 N 013:07:46 E
+DP 57:07:18 N 013:25:56 E
+*
+* Halmstad TMA c
+AC C
+AN Halmstad TMA c
+AL 460m MSL
+AH FL95
+DP 56:40:13 N 013:09:08 E
+DP 56:35:20 N 013:04:14 E
+DP 56:32:21 N 012:44:53 E
+DP 56:33:03 N 012:34:06 E
+DP 56:37:04 N 012:33:14 E
+DP 56:40:13 N 013:09:08 E
+*
+* Halmstad CTR
+AC CTR
+AN Halmstad CTR
+AL GND
+AH 610m MSL
+DP 56:54:51 N 012:44:11 E
+DP 56:54:26 N 012:57:05 E
+DP 56:41:30 N 012:58:22 E
+DP 56:39:24 N 012:57:55 E
+DP 56:33:25 N 012:52:12 E
+DP 56:33:40 N 012:44:32 E
+DP 56:40:13 N 012:39:45 E
+DP 56:42:25 N 012:40:17 E
+DP 56:54:51 N 012:44:11 E
+*
+********************************************************************************
+*                                                                              *
+* Halmstad TMA soaring sectors                                                 *
+*                                                                              *
+********************************************************************************
+*
+* Mitt
+AC W
+AN Mitt
+AL GND
+AH 1370m MSL
+DP 56:43:13 N 012:46:08 E
+DP 56:43:04 N 012:54:15 E
+DP 56:41:26 N 012:52:42 E
+DP 56:40:22 N 012:53:34 E
+DP 56:38:26 N 012:43:47 E
+DP 56:40:41 N 012:45:34 E
+DP 56:43:13 N 012:46:08 E
+*
+* West
+AC W
+AN West
+AL GND
+AH 1370m MSL
+DP 56:46:28 N 012:41:33 E
+DP 56:43:13 N 012:46:08 E
+DP 56:40:41 N 012:45:34 E
+DP 56:38:26 N 012:43:47 E
+DP 56:43:40 N 012:40:40 E
+DP 56:46:28 N 012:41:33 E
+*
+* East
+AC W
+AN East
+AL GND
+AH 1370m MSL
+DP 56:47:40 N 012:58:37 E
+DP 56:47:47 N 013:08:41 E
+DP 56:41:47 N 013:09:03 E
+DP 56:41:25 N 012:57:57 E
+DP 56:40:22 N 012:53:34 E
+DP 56:41:26 N 012:52:42 E
+DP 56:43:04 N 012:54:15 E
+DP 56:47:40 N 012:58:37 E
+*
+* Mahult
+AC W
+AN Mahult
+AL 1370m MSL
+AH FL90
+DP 56:47:47 N 013:08:41 E
+DP 56:54:12 N 013:24:06 E
+DP 56:42:54 N 013:12:00 E
+DP 56:41:47 N 013:09:03 E
+DP 56:47:47 N 013:08:41 E
+*
+********************************************************************************
+*                                                                              *
+* Jönköping TMA                                                                *
+*                                                                              *
+********************************************************************************
+*
+* Jönköping TMA a
+AC C
+AN Jönköping TMA a
+AL 670m MSL
+AH FL95
+DP 58:03:51 N 014:19:18 E
+DP 57:53:13 N 014:27:11 E
+DP 57:39:47 N 014:28:41 E
+DP 57:39:01 N 014:25:13 E
+DP 57:25:51 N 014:06:19 E
+DP 57:32:12 N 013:36:26 E
+DP 58:02:02 N 013:58:04 E
+DP 58:03:51 N 014:19:18 E
+*
+* Jönköping TMA b
+AC C
+AN Jönköping TMA b
+AL 1370m MSL
+AH FL95
+DP 58:06:28 N 014:50:53 E
+DP 57:58:05 N 014:56:16 E
+DP 57:42:51 N 014:42:34 E
+DP 57:39:47 N 014:28:41 E
+DP 57:53:13 N 014:27:11 E
+DP 58:03:51 N 014:19:18 E
+DP 58:06:28 N 014:50:53 E
+*
+* Jönköping TMA c
+AC C
+AN Jönköping TMA c
+AL 1370m MSL
+AH FL95
+DP 57:32:12 N 013:36:26 E
+DP 57:25:51 N 014:06:19 E
+DP 57:12:43 N 014:03:12 E
+DP 57:13:16 N 013:48:01 E
+DP 57:32:12 N 013:36:26 E
+*
+* Jönköping CTR
+AC CTR
+AN Jönköping CTR
+AL GND
+AH 670m MSL
+DP 57:56:47 N 014:04:56 E
+DP 57:54:59 N 014:15:48 E
+DP 57:51:07 N 014:17:18 E
+DP 57:40:25 N 014:10:20 E
+DP 57:34:34 N 014:03:22 E
+DP 57:36:21 N 013:53:04 E
+DP 57:41:56 N 013:52:09 E
+DP 57:51:46 N 013:58:01 E
+DP 57:56:47 N 014:04:56 E
+*
+********************************************************************************
+*                                                                              *
+* Jönköping TMA soaring sectors                                                *
+*                                                                              *
+********************************************************************************
+*
+* Ödestugu
+AC W
+AN Ödestugu
+AL 670m MSL
+AH FL90
+DP 57:25:51 N 014:06:19 E
+DP 57:32:58 N 014:07:49 E
+DP 57:37:26 N 014:11:05 E
+DP 57:40:52 N 014:28:36 E
+DP 57:39:47 N 014:28:41 E
+DP 57:39:01 N 014:25:13 E
+DP 57:25:51 N 014:06:19 E
+*
+* Aneby
+AC W
+AN Aneby
+AL 1370m MSL
+AH FL90
+DP 57:40:52 N 014:28:36 E
+DP 57:49:19 N 014:48:24 E
+DP 57:42:51 N 014:42:34 E
+DP 57:39:47 N 014:28:41 E
+DP 57:40:52 N 014:28:36 E
+*
+********************************************************************************
+*                                                                              *
+* Kalmar TMA                                                                   *
+*                                                                              *
+********************************************************************************
+*
+* Kalmar TMA a
+AC C
+AN Kalmar TMA a
+AL 460m MSL
+AH FL95
+DP 56:58:44 N 015:55:39 E
+DP 56:57:48 N 016:34:14 E
+DP 56:42:02 N 016:40:30 E
+DP 56:29:59 N 016:39:49 E
+DP 56:24:12 N 016:19:32 E
+DP 56:23:09 N 016:05:29 E
+DP 56:39:30 N 015:50:30 E
+DP 56:58:44 N 015:55:39 E
+*
+* Kalmar TMA b
+AC C
+AN Kalmar TMA b
+AL 1370m MSL
+AH FL95
+DP 57:13:24 N 016:11:29 E
+DP 57:12:58 N 016:28:07 E
+DP 56:57:48 N 016:34:14 E
+DP 56:58:44 N 015:55:39 E
+DP 57:13:24 N 016:11:29 E
+*
+* Kalmar CTR
+AC CTR
+AN Kalmar CTR
+AL GND
+AH 460m MSL
+DP 56:52:21 N 016:12:28 E
+DP 56:42:48 N 016:26:17 E
+DP 56:34:58 N 016:29:34 E
+DP 56:32:22 N 016:20:28 E
+DP 56:38:19 N 016:08:49 E
+DP 56:49:39 N 016:02:51 E
+DP 56:52:21 N 016:12:28 E
+*
+********************************************************************************
+*                                                                              *
+* Karlsborg TMA                                                                *
+*                                                                              *
+********************************************************************************
+*
+* Karlsborg TMA
+AC C
+AN Karlsborg TMA
+AL 520m MSL
+AH FL95
+DP 58:49:42 N 014:47:48 E
+DP 58:44:48 N 014:58:58 E
+DP 58:40:28 N 015:14:39 E
+DP 58:25:39 N 015:02:25 E
+DP 58:14:35 N 014:09:50 E
+DP 58:30:56 N 013:53:33 E
+DP 58:43:17 N 014:32:46 E
+DP 58:49:42 N 014:47:48 E
+*
+* Karlsborg CTR
+AC CTR
+AN Karlsborg CTR
+AL GND
+AH 520m MSL
+DP 58:37:23 N 014:39:13 E
+DP 58:30:43 N 014:45:44 E
+DP 58:25:24 N 014:36:43 E
+DP 58:23:36 N 014:13:10 E
+DP 58:28:17 N 014:09:05 E
+DP 58:37:00 N 014:27:08 E
+DP 58:37:23 N 014:39:13 E
+*
+********************************************************************************
+*                                                                              *
+* Karlsborg TMA soaring sectors                                                *
+*                                                                              *
+********************************************************************************
+*
+* Motala Väst
+AC W
+AN Motala Väst
+AL 520m MSL
+AH FL65
+DP 58:44:48 N 014:58:58 E
+DP 58:40:28 N 015:14:39 E
+DP 58:25:39 N 015:02:25 E
+DP 58:20:49 N 014:39:11 E
+DP 58:25:42 N 014:46:06 E
+DP 58:28:35 N 014:49:34 E
+DP 58:32:32 N 014:58:39 E
+DP 58:44:48 N 014:58:58 E
+*
+* Skärstad Väst
+AC W
+AN Skärstad Väst
+AL 520m MSL
+AH FL65
+DP 58:34:00 N 015:06:00 E
+DP 58:33:35 N 015:08:57 E
+DP 58:25:39 N 015:02:25 E
+DP 58:24:56 N 014:59:00 E
+DP 58:32:32 N 014:58:39 E
+DP 58:34:00 N 015:06:00 E
+*
+********************************************************************************
+*                                                                              *
+* Karlstad TMA                                                                 *
+*                                                                              *
+********************************************************************************
+*
+* Karlstad TMA a
+AC C
+AN Karlstad TMA a
+AL 610m MSL
+AH FL95
+DP 59:46:44 N 013:35:37 E
+DP 59:25:42 N 013:57:50 E
+DP 59:07:02 N 013:19:30 E
+DP 59:13:28 N 012:54:33 E
+DP 59:31:17 N 013:01:25 E
+DP 59:46:34 N 013:25:32 E
+DP 59:46:44 N 013:35:37 E
+*
+* Karlstad TMA b
+AC C
+AN Karlstad TMA b
+AL 1370m MSL
+AH FL95
+DP 59:47:12 N 014:12:05 E
+DP 59:39:15 N 014:17:36 E
+DP 59:25:42 N 013:57:50 E
+DP 59:46:44 N 013:35:37 E
+DP 59:47:12 N 014:12:05 E
+*
+* Karlstad TMA c
+AC C
+AN Karlstad TMA c
+AL 1370m MSL
+AH FL95
+DP 59:13:28 N 012:54:33 E
+DP 59:07:02 N 013:19:30 E
+DP 58:54:35 N 013:05:05 E
+DP 58:56:17 N 012:49:50 E
+DP 59:13:28 N 012:54:33 E
+*
+* Karlstad CTR
+AC CTR
+AN Karlstad CTR
+AL GND
+AH 610m MSL
+DP 59:38:58 N 013:24:00 E
+DP 59:36:19 N 013:35:58 E
+DP 59:29:58 N 013:33:50 E
+DP 59:23:15 N 013:27:47 E
+DP 59:15:17 N 013:16:59 E
+DP 59:17:40 N 013:06:25 E
+DP 59:26:33 N 013:09:50 E
+DP 59:29:58 N 013:12:22 E
+DP 59:38:58 N 013:24:00 E
+*
+********************************************************************************
+*                                                                              *
+* Karlstad TMA soaring sectors                                                 *
+*                                                                              *
+********************************************************************************
+*
+* Närsektorn
+AC W
+AN Närsektorn
+AL GND
+AH FL90
+DP 59:27:28 N 013:20:34 E
+DP 59:26:37 N 013:19:45 E
+DP 59:26:56 N 013:16:37 E
+DP 59:27:37 N 013:17:33 E
+DP 59:28:07 N 013:17:28 E
+DP 59:28:03 N 013:19:44 E
+DP 59:27:28 N 013:20:34 E
+*
+* Yttersektorn
+AC W
+AN Yttersektorn
+AL GND
+AH FL90
+DP 59:38:08 N 013:12:14 E
+DP 59:30:27 N 013:17:33 E
+DP 59:29:21 N 013:16:35 E
+DP 59:28:07 N 013:17:28 E
+DP 59:27:37 N 013:17:33 E
+DP 59:26:56 N 013:16:37 E
+DP 59:26:34 N 013:14:44 E
+DP 59:26:36 N 013:12:08 E
+DP 59:24:00 N 012:58:37 E
+DP 59:31:17 N 013:01:25 E
+DP 59:38:08 N 013:12:14 E
+*
+********************************************************************************
+*                                                                              *
+* Kiruna TMA                                                                   *
+*                                                                              *
+********************************************************************************
+*
+* Kiruna TMA a
+AC C
+AN Kiruna TMA a
+AL 940m MSL
+AH FL95
+DP 68:09:43 N 020:23:56 E
+DP 67:59:24 N 020:48:44 E
+DP 67:47:25 N 020:54:44 E
+DP 67:30:55 N 020:55:04 E
+DP 67:32:24 N 019:55:06 E
+DP 67:44:55 N 019:49:45 E
+DP 67:51:25 N 020:02:20 E
+DP 67:59:06 N 020:04:47 E
+DP 68:09:43 N 020:23:56 E
+*
+* Kiruna TMA b
+AC C
+AN Kiruna TMA b
+AL 1370m MSL
+AH FL95
+DP 67:32:24 N 019:55:06 E
+DP 67:30:55 N 020:55:04 E
+DP 67:23:55 N 020:55:04 E
+DP 67:19:55 N 020:29:44 E
+DP 67:21:25 N 019:59:45 E
+DP 67:32:24 N 019:55:06 E
+*
+* Kiruna CTR
+AC CTR
+AN Kiruna CTR
+AL GND
+AH 940m MSL
+DP 68:00:54 N 020:27:44 E
+DP 67:57:54 N 020:42:44 E
+DP 67:46:25 N 020:33:44 E
+DP 67:37:25 N 020:14:44 E
+DP 67:40:25 N 019:58:44 E
+DP 67:51:54 N 020:07:04 E
+DP 68:00:54 N 020:27:44 E
+*
+********************************************************************************
+*                                                                              *
+* Kristianstad TMA                                                             *
+*                                                                              *
+********************************************************************************
+*
+* Kristianstad TMA a
+AC C
+AN Kristianstad TMA a
+AL 520m MSL
+AH FL95
+DP 56:13:16 N 013:54:44 E
+DP 56:12:55 N 014:23:49 E
+DP 55:40:39 N 014:17:41 E
+DP 56:13:16 N 013:54:44 E
+*
+* Kristianstad TMA b
+AC C
+AN Kristianstad TMA b
+AL 520m MSL
+AH FL65
+DP 56:13:16 N 013:54:44 E
+DP 55:40:39 N 014:17:41 E
+DP 55:37:34 N 014:01:07 E
+DP 55:42:16 N 013:48:06 E
+DP 55:51:23 N 013:50:02 E
+DP 56:00:00 N 013:51:52 E
+DP 56:13:16 N 013:54:44 E
+*
+* Kristianstad TMA c
+AC C
+AN Kristianstad TMA c
+AL 1370m MSL
+AH FL95
+DP 56:28:38 N 014:19:15 E
+DP 56:12:55 N 014:23:49 E
+DP 56:13:16 N 013:54:44 E
+DP 56:28:37 N 013:56:03 E
+DP 56:28:38 N 014:19:15 E
+*
+* Kristianstad CTR
+AC CTR
+AN Kristianstad CTR
+AL GND
+AH 520m MSL
+DP 56:08:00 N 014:01:50 E
+DP 56:07:30 N 014:14:35 E
+DP 55:54:38 N 014:16:00 E
+DP 55:43:50 N 014:08:30 E
+DP 55:44:18 N 013:57:20 E
+DP 55:56:16 N 013:55:36 E
+DP 56:08:00 N 014:01:50 E
+*
+********************************************************************************
+*                                                                              *
+* Kristianstad TMA soaring sectors                                             *
+*                                                                              *
+********************************************************************************
+*
+* Kristianstad Nord
+AC W
+AN Kristianstad Nord
+AL 520m MSL
+AH FL60
+DP 56:13:16 N 013:54:44 E
+DP 56:05:15 N 014:00:22 E
+DP 55:59:36 N 013:57:22 E
+DP 56:00:00 N 013:51:52 E
+DP 56:13:16 N 013:54:44 E
+*
+* Kristianstad Väst
+AC W
+AN Kristianstad Väst
+AL 520m MSL
+AH FL60
+DP 56:00:00 N 013:51:52 E
+DP 55:59:36 N 013:57:22 E
+DP 55:56:16 N 013:55:36 E
+DP 55:44:18 N 013:57:20 E
+DP 55:42:16 N 013:48:06 E
+DP 55:51:23 N 013:50:02 E
+DP 56:00:00 N 013:51:52 E
+*
+* Kristianstad Syd
+AC W
+AN Kristianstad Syd
+AL 520m MSL
+AH FL60
+DP 55:42:16 N 013:48:06 E
+DP 55:44:18 N 013:57:20 E
+DP 55:43:50 N 014:08:30 E
+DP 55:40:39 N 014:17:41 E
+DP 55:37:34 N 014:01:07 E
+DP 55:42:16 N 013:48:06 E
+*
+********************************************************************************
+*                                                                              *
+* Kronoberg TMA                                                                *
+*                                                                              *
+********************************************************************************
+*
+* Kronoberg TMA a
+AC C
+AN Kronoberg TMA a
+AL 610m MSL
+AH FL95
+DP 57:13:39 N 014:37:43 E
+DP 57:10:09 N 015:04:27 E
+DP 57:07:04 N 015:00:09 E
+DP 56:41:26 N 014:47:50 E
+DP 56:38:03 N 014:32:01 E
+DP 56:49:17 N 014:24:26 E
+DP 56:59:59 N 014:25:29 E
+DP 57:13:39 N 014:37:43 E
+*
+* Kronoberg TMA b
+AC C
+AN Kronoberg TMA b
+AL 1370m MSL
+AH FL95
+DP 57:28:54 N 014:51:34 E
+DP 57:26:54 N 015:06:07 E
+DP 57:14:16 N 015:10:11 E
+DP 57:10:09 N 015:04:27 E
+DP 57:13:39 N 014:37:43 E
+DP 57:28:54 N 014:51:34 E
+*
+* Kronoberg TMA c
+AC C
+AN Kronoberg TMA c
+AL 1370m MSL
+AH FL95
+DP 56:59:59 N 014:25:29 E
+DP 56:49:17 N 014:24:26 E
+DP 56:38:03 N 014:32:01 E
+DP 56:35:44 N 014:21:20 E
+DP 56:30:27 N 014:09:50 E
+DP 56:36:41 N 013:55:31 E
+DP 56:52:41 N 014:04:38 E
+DP 56:59:59 N 014:25:29 E
+*
+* Kronoberg CTR
+AC CTR
+AN Kronoberg CTR
+AL GND
+AH 610m MSL
+DP 57:06:57 N 014:43:12 E
+DP 57:05:36 N 014:53:45 E
+DP 56:54:12 N 014:52:53 E
+DP 56:44:06 N 014:43:59 E
+DP 56:45:23 N 014:33:25 E
+DP 56:56:08 N 014:34:41 E
+DP 57:06:57 N 014:43:12 E
+*
+********************************************************************************
+*                                                                              *
+* Kronoberg TMA soaring sectors                                                *
+*                                                                              *
+********************************************************************************
+*
+* Kronobergshed
+AC W
+AN Kronobergshed
+AL 610m MSL
+AH FL90
+DP 57:03:35 N 014:28:50 E
+DP 57:02:10 N 014:31:20 E
+DP 57:02:10 N 014:35:00 E
+DP 56:57:00 N 014:35:20 E
+DP 56:53:25 N 014:33:40 E
+DP 56:54:00 N 014:26:30 E
+DP 56:55:40 N 014:22:15 E
+DP 56:58:03 N 014:20:03 E
+DP 57:00:00 N 014:25:39 E
+DP 57:03:35 N 014:28:50 E
+*
+* Lammhult
+AC W
+AN Lammhult
+AL 610m MSL
+AH FL90
+DP 57:10:50 N 014:35:20 E
+DP 57:05:20 N 014:37:00 E
+DP 57:02:10 N 014:35:00 E
+DP 57:02:10 N 014:31:20 E
+DP 57:03:35 N 014:28:50 E
+DP 57:10:50 N 014:35:20 E
+*
+* Ryssby
+AC W
+AN Ryssby
+AL 610m MSL
+AH FL90
+DP 56:58:03 N 014:20:03 E
+DP 56:55:40 N 014:22:15 E
+DP 56:54:00 N 014:26:30 E
+DP 56:51:00 N 014:03:50 E
+DP 56:52:42 N 014:04:48 E
+DP 56:58:03 N 014:20:03 E
+*
+********************************************************************************
+*                                                                              *
+* Ljungbyhed TMA                                                               *
+*                                                                              *
+********************************************************************************
+*
+* Ljungbyhed TMA a
+AC C
+AN Ljungbyhed TMA a
+AL 460m MSL
+AH FL65
+DP 56:19:20 N 013:24:44 E
+DP 56:00:36 N 013:43:27 E
+DP 56:03:37 N 013:02:46 E
+DP 56:07:22 N 013:10:30 E
+DP 56:19:20 N 013:24:44 E
+*
+* Ljungbyhed TMA b
+AC C
+AN Ljungbyhed TMA b
+AL 460m MSL
+AH FL65
+DP 56:11:48 N 012:48:28 E
+DP 56:05:14 N 012:58:57 E
+DP 56:03:37 N 013:02:46 E
+DP 55:58:34 N 012:51:56 E
+DP 56:11:48 N 012:48:28 E
+*
+* Ljungbyhed TMA c
+AC C
+AN Ljungbyhed TMA c
+AL 460m MSL
+AH 1370m MSL
+DP 56:03:37 N 013:02:46 E
+DP 56:00:36 N 013:43:27 E
+DP 55:54:52 N 013:31:15 E
+DP 55:55:30 N 013:27:50 E
+DP 55:56:08 N 013:06:26 E
+DP 55:58:34 N 012:51:56 E
+DP 56:03:37 N 013:02:46 E
+*
+* Ljungbyhed CTR
+AC CTR
+AN Ljungbyhed CTR
+AL GND
+AH 460m MSL
+DP 56:09:18 N 013:01:32 E
+DP 56:07:30 N 013:18:50 E
+DP 56:05:03 N 013:27:09 E
+DP 55:59:03 N 013:21:30 E
+DP 56:01:30 N 013:07:50 E
+DP 56:05:14 N 012:58:57 E
+DP 56:09:18 N 013:01:32 E
+*
+********************************************************************************
+*                                                                              *
+* Ljungbyhed TMA soaring sectors                                               *
+*                                                                              *
+********************************************************************************
+*
+* Simmelsberga / 1220m MSL or higher after coordination with ATS Ljungbyhed
+AC W
+AN Simmelsberga
+AL 460m MSL
+AH 1220m MSL
+DP 56:03:00 N 012:50:46 E
+DP 55:58:18 N 013:21:09 E
+DP 55:55:44 N 013:19:58 E
+DP 55:56:08 N 013:06:26 E
+DP 55:58:34 N 012:51:56 E
+DP 56:03:00 N 012:50:46 E
+*
+********************************************************************************
+*                                                                              *
+* Luleå TMA                                                                    *
+*                                                                              *
+********************************************************************************
+*
+* Luleå TMA a
+AC C
+AN Luleå TMA a
+AL 370m MSL
+AH FL95
+DP 65:46:36 N 022:27:06 E
+DP 65:26:26 N 023:01:43 E
+DP 65:06:18 N 022:34:11 E
+DP 65:04:11 N 022:22:45 E
+DP 65:21:52 N 021:40:33 E
+DP 65:28:08 N 021:57:44 E
+DP 65:35:44 N 022:18:54 E
+DP 65:46:36 N 022:27:06 E
+*
+* Luleå TMA b
+AC C
+AN Luleå TMA b
+AL 490m MSL
+AH FL95
+DP 65:57:31 N 022:07:54 E
+DP 65:46:36 N 022:27:06 E
+DP 65:35:44 N 022:18:54 E
+DP 65:28:08 N 021:57:44 E
+DP 65:21:52 N 021:40:33 E
+DP 65:33:33 N 021:11:55 E
+DP 65:36:22 N 021:12:17 E
+DP 65:57:31 N 022:07:54 E
+*
+* Luleå TMA c
+AC C
+AN Luleå TMA c
+AL 610m MSL
+AH FL95
+DP 66:00:25 N 022:02:44 E
+DP 65:57:31 N 022:07:54 E
+DP 65:36:22 N 021:12:17 E
+DP 65:53:55 N 021:14:44 E
+DP 65:56:55 N 021:29:44 E
+DP 66:00:25 N 022:02:44 E
+*
+* Luleå TMA d
+AC C
+AN Luleå TMA d
+AL 610m MSL
+AH FL95
+DP 65:33:33 N 021:11:55 E
+DP 65:21:52 N 021:40:33 E
+DP 65:04:11 N 022:22:45 E
+DP 65:01:37 N 022:09:19 E
+DP 65:14:13 N 021:09:18 E
+DP 65:33:33 N 021:11:55 E
+*
+* Luleå TMA e
+AC C
+AN Luleå TMA e
+AL 1370m MSL
+AH FL95
+DP 65:14:13 N 021:09:18 E
+DP 65:01:37 N 022:09:19 E
+DP 64:52:27 N 021:51:58 E
+DP 65:04:54 N 020:56:53 E
+DP 65:14:13 N 021:09:18 E
+*
+* Kallax CTR
+AC CTR
+AN Kallax CTR
+AL GND
+AH 490m MSL
+DP 65:43:21 N 021:53:14 E
+DP 65:35:44 N 022:18:54 E
+DP 65:25:56 N 022:32:11 E
+DP 65:21:46 N 022:21:13 E
+DP 65:28:08 N 021:57:44 E
+DP 65:39:08 N 021:42:14 E
+DP 65:43:21 N 021:53:14 E
+*
+********************************************************************************
+*                                                                              *
+* Luleå TMA soaring sectors                                                    *
+*                                                                              *
+********************************************************************************
+*
+* Heden
+AC W
+AN Heden
+AL 610m MSL
+AH FL65
+DP 65:56:55 N 021:29:44 E
+DP 65:45:31 N 021:41:55 E
+DP 65:42:13 N 021:13:07 E
+DP 65:53:55 N 021:14:44 E
+DP 65:56:55 N 021:29:44 E
+*
+* Klöverträsk
+AC W
+AN Klöverträsk
+AL 460m MSL
+AH FL65
+DP 65:45:32 N 021:41:55 E
+DP 65:31:57 N 021:11:41 E
+DP 65:42:13 N 021:13:07 E
+DP 65:45:32 N 021:41:55 E
+*
+* Långnäs
+AC W
+AN Långnäs
+AL 460m MSL
+AH FL65
+DP 65:40:13 N 021:30:02 E
+DP 65:09:57 N 021:29:59 E
+DP 65:14:13 N 021:09:18 E
+DP 65:31:57 N 021:11:41 E
+DP 65:40:13 N 021:30:02 E
+*
+********************************************************************************
+*                                                                              *
+* Malmö TMA                                                                    *
+*                                                                              *
+********************************************************************************
+*
+* Malmö TMA a
+AC C
+AN Malmö TMA a
+AL 460m MSL
+AH FL65
+DP 55:49:37 N 013:36:36 E
+DP 55:35:00 N 013:38:50 E
+DP 55:26:20 N 013:47:20 E
+DP 55:07:15 N 013:47:20 E
+DP 55:05:40 N 012:59:58 E
+DP 55:14:58 N 012:59:56 E
+DP 55:43:58 N 013:06:56 E
+DP 55:48:57 N 013:06:36 E
+DP 55:49:37 N 013:36:36 E
+*
+* Malmö TMA b
+AC C
+AN Malmö TMA b
+AL 1370m MSL
+AH FL65
+DP 56:03:37 N 013:02:46 E
+DP 56:00:36 N 013:43:27 E
+DP 56:00:00 N 013:51:52 E
+DP 55:51:23 N 013:50:02 E
+DP 55:54:52 N 013:31:15 E
+DP 55:55:30 N 013:27:50 E
+DP 55:56:08 N 013:06:26 E
+DP 55:58:34 N 012:51:56 E
+DP 56:03:37 N 013:02:46 E
+*
+* Malmö TMA c
+AC C
+AN Malmö TMA c
+AL 760m MSL
+AH FL65
+DP 55:58:34 N 012:51:56 E
+DP 55:56:08 N 013:06:26 E
+DP 55:55:30 N 013:27:50 E
+DP 55:54:52 N 013:31:15 E
+DP 55:51:23 N 013:50:02 E
+DP 55:42:16 N 013:48:06 E
+DP 55:26:20 N 013:47:20 E
+DP 55:35:00 N 013:38:50 E
+DP 55:49:37 N 013:36:36 E
+DP 55:48:57 N 013:06:36 E
+DP 55:43:58 N 013:06:56 E
+DP 55:58:34 N 012:51:56 E
+*
+* Malmö TMA d
+AC C
+AN Malmö TMA d
+AL 1070m MSL
+AH FL65
+DP 55:26:20 N 013:47:20 E
+DP 55:17:26 N 014:18:28 E
+DP 55:10:33 N 014:10:00 E
+DP 54:55:00 N 014:10:00 E
+DP 54:55:00 N 013:00:00 E
+DP 55:05:40 N 012:59:58 E
+DP 55:07:15 N 013:47:20 E
+DP 55:26:20 N 013:47:20 E
+*
+* Malmö TMA e - Coordinates (border) via eCharts
+AC C
+AN Malmö TMA e
+AL FL65
+AH FL95
+DP 56:23:12 N 012:26:34 E
+DP 56:19:20 N 013:24:44 E
+DP 56:13:16 N 013:54:44 E
+DP 55:40:39 N 014:17:41 E
+DP 55:17:26 N 014:18:28 E
+DP 55:10:33 N 014:10:00 E
+DP 54:55:00 N 014:10:00 E
+DP 54:55:00 N 013:00:00 E
+DP 55:14:58 N 012:59:56 E
+DP 55:43:58 N 013:06:56 E
+DP 55:58:34 N 012:51:56 E
+DP 55:59:58 N 012:43:56 E
+DP 56:01:58 N 012:40:46 E
+DP 56:01:58 N 012:39:25 E
+DP 56:02:26 N 012:39:18 E
+DP 56:02:45 N 012:39:09 E
+DP 56:03:12 N 012:38:47 E
+DP 56:03:22 N 012:38:38 E
+DP 56:03:30 N 012:38:25 E
+DP 56:03:48 N 012:37:49 E
+DP 56:04:20 N 012:36:54 E
+DP 56:05:06 N 012:35:41 E
+DP 56:05:30 N 012:35:01 E
+DP 56:06:18 N 012:33:33 E
+DP 56:06:31 N 012:33:06 E
+DP 56:07:00 N 012:32:08 E
+DP 56:08:01 N 012:29:46 E
+DP 56:08:32 N 012:28:47 E
+DP 56:08:47 N 012:28:12 E
+DP 56:09:30 N 012:27:07 E
+DP 56:09:47 N 012:26:43 E
+DP 56:09:54 N 012:26:32 E
+DP 56:23:12 N 012:26:34 E
+*
+* Malmö TMA f
+AC C
+AN Malmö TMA f
+AL 1370m MSL
+AH FL65
+DP 55:42:16 N 013:48:06 E
+DP 55:37:34 N 014:01:07 E
+DP 55:40:39 N 014:17:41 E
+DP 55:17:26 N 014:18:28 E
+DP 55:26:20 N 013:47:20 E
+DP 55:42:16 N 013:48:06 E
+*
+* Sturup CTR
+AC CTR
+AN Sturup CTR
+AL GND
+AH 610m MSL
+DP 55:40:24 N 013:27:11 E
+DP 55:33:10 N 013:32:15 E
+DP 55:24:36 N 013:31:19 E
+DP 55:23:44 N 013:18:20 E
+DP 55:31:01 N 013:12:55 E
+DP 55:39:31 N 013:13:47 E
+DP 55:40:24 N 013:27:11 E
+*
+********************************************************************************
+*                                                                              *
+* Malmö TMA soaring sectors                                                    *
+*                                                                              *
+********************************************************************************
+*
+* Viarp / 910m MSL or higher after coordination with ATCC Malmö
+AC W
+AN Viarp
+AL 760m MSL
+AH 910m MSL
+DP 55:59:58 N 012:43:56 E
+DP 55:58:34 N 012:51:56 E
+DP 55:55:28 N 012:55:08 E
+DP 55:56:19 N 012:46:17 E
+DP 55:59:58 N 012:43:56 E
+*
+* Svalöv / 910m MSL or higher after coordination with ATCC Malmö
+AC W
+AN Svalöv
+AL 760m MSL
+AH 910m MSL
+DP 55:58:34 N 012:51:56 E
+DP 55:56:08 N 013:06:26 E
+DP 55:55:44 N 013:19:58 E
+DP 55:53:50 N 013:11:39 E
+DP 55:55:28 N 012:55:08 E
+DP 55:58:34 N 012:51:56 E
+*
+* Röstånga
+AC W
+AN Röstånga
+AL 1370m MSL
+AH FL60
+DP 56:03:37 N 013:02:46 E
+DP 56:00:36 N 013:43:27 E
+DP 55:58:30 N 013:38:59 E
+DP 55:55:44 N 013:19:58 E
+DP 55:56:08 N 013:06:26 E
+DP 55:58:34 N 012:51:56 E
+DP 56:03:37 N 013:02:46 E
+*
+* Hörby Nord
+AC W
+AN Hörby Nord
+AL 1370m MSL
+AH FL60
+DP 56:00:36 N 013:43:27 E
+DP 56:00:00 N 013:51:52 E
+DP 55:51:23 N 013:50:02 E
+DP 55:53:08 N 013:40:38 E
+DP 55:58:30 N 013:38:59 E
+DP 56:00:36 N 013:43:27 E
+*
+* Hörby Syd
+AC W
+AN Hörby Syd
+AL 760m MSL
+AH FL60
+DP 55:53:08 N 013:40:38 E
+DP 55:51:23 N 013:50:02 E
+DP 55:47:22 N 013:42:25 E
+DP 55:53:08 N 013:40:38 E
+*
+* Sövde
+AC W
+AN Sövde
+AL 760m MSL
+AH FL60
+DP 55:47:44 N 013:43:06 E
+DP 55:51:23 N 013:50:02 E
+DP 55:42:16 N 013:48:06 E
+DP 55:26:20 N 013:47:20 E
+DP 55:35:00 N 013:38:50 E
+DP 55:35:18 N 013:38:47 E
+DP 55:37:38 N 013:41:11 E
+DP 55:47:44 N 013:43:06 E
+*
+* Sövde Väst
+AC W
+AN Sövde Väst
+AL 460m MSL
+AH 910m MSL
+DP 55:35:18 N 013:38:47 E
+DP 55:35:00 N 013:38:50 E
+DP 55:26:20 N 013:47:20 E
+DP 55:27:36 N 013:43:42 E
+DP 55:33:59 N 013:37:26 E
+DP 55:35:18 N 013:38:47 E
+*
+* Björka
+AC W
+AN Björka
+AL 760m MSL
+AH 910m MSL
+DP 55:47:22 N 013:42:25 E
+DP 55:47:44 N 013:43:06 E
+DP 55:37:38 N 013:41:11 E
+DP 55:35:18 N 013:38:47 E
+DP 55:38:20 N 013:38:19 E
+DP 55:39:01 N 013:38:13 E
+DP 55:47:22 N 013:42:25 E
+*
+* Blentarp
+AC W
+AN Blentarp
+AL 460m MSL
+AH 760m MSL
+DP 55:35:18 N 013:38:47 E
+DP 55:33:59 N 013:37:26 E
+DP 55:34:50 N 013:36:36 E
+DP 55:38:15 N 013:35:51 E
+DP 55:38:27 N 013:36:32 E
+DP 55:39:01 N 013:38:13 E
+DP 55:38:20 N 013:38:19 E
+DP 55:35:18 N 013:38:47 E
+*
+* Blentarp Syd
+AC W
+AN Blentarp Syd
+AL 460m MSL
+AH 760m MSL
+DP 55:38:27 N 013:36:32 E
+DP 55:38:20 N 013:38:19 E
+DP 55:35:18 N 013:38:47 E
+DP 55:33:59 N 013:37:26 E
+DP 55:34:50 N 013:36:36 E
+DP 55:38:15 N 013:35:51 E
+DP 55:38:27 N 013:36:32 E
+*
+* Österlén
+AC W
+AN Österlén
+AL 1370m MSL
+AH FL60
+DP 55:42:16 N 013:48:06 E
+DP 55:37:34 N 014:01:07 E
+DP 55:40:39 N 014:17:41 E
+DP 55:17:26 N 014:18:28 E
+DP 55:26:20 N 013:47:20 E
+DP 55:42:16 N 013:48:06 E
+*
+********************************************************************************
+*                                                                              *
+* Ronneby TMA                                                                  *
+*                                                                              *
+********************************************************************************
+*
+* Ronneby TMA
+AC C
+AN Ronneby TMA
+AL 460m MSL
+AH FL95
+DP 56:41:20 N 015:06:58 E
+DP 56:39:30 N 015:50:30 E
+DP 56:23:09 N 016:05:29 E
+DP 56:11:40 N 015:38:39 E
+DP 55:54:30 N 015:33:49 E
+DP 55:58:10 N 014:48:50 E
+DP 56:33:33 N 014:53:50 E
+DP 56:41:20 N 015:06:58 E
+*
+* Ronneby CTR
+AC CTR
+AN Ronneby CTR
+AL GND
+AH 460m MSL
+DP 56:28:27 N 015:09:15 E
+DP 56:27:01 N 015:28:30 E
+DP 56:12:08 N 015:24:53 E
+DP 56:06:17 N 015:19:55 E
+DP 56:07:16 N 015:06:54 E
+DP 56:13:32 N 015:05:52 E
+DP 56:28:27 N 015:09:15 E
+*
+********************************************************************************
+*                                                                              *
+* Skellefteå TMA                                                               *
+*                                                                              *
+********************************************************************************
+*
+* Skellefteå TMA a
+AC C
+AN Skellefteå TMA a
+AL 610m MSL
+AH FL95
+DP 64:50:46 N 020:38:22 E
+DP 64:42:33 N 021:47:26 E
+DP 64:38:42 N 021:46:47 E
+DP 64:20:41 N 021:31:12 E
+DP 64:28:52 N 020:20:28 E
+DP 64:47:20 N 020:33:56 E
+DP 64:50:46 N 020:38:22 E
+*
+* Skellefteå TMA b
+AC C
+AN Skellefteå TMA b
+AL 1370m MSL
+AH FL95
+DP 64:28:52 N 020:20:28 E
+DP 64:20:41 N 021:31:12 E
+DP 64:11:12 N 021:21:20 E
+DP 64:16:28 N 020:11:37 E
+DP 64:28:52 N 020:20:28 E
+*
+* Skellefteå TMA c
+AC C
+AN Skellefteå TMA c
+AL 1370m MSL
+AH FL95
+DP 65:04:54 N 020:56:53 E
+DP 64:52:27 N 021:51:58 E
+DP 64:50:12 N 021:47:45 E
+DP 64:42:33 N 021:47:26 E
+DP 64:50:46 N 020:38:22 E
+DP 65:04:54 N 020:56:53 E
+*
+* Skellefteå CTR
+AC CTR
+AN Skellefteå CTR
+AL GND
+AH 610m MSL
+DP 64:43:18 N 021:04:45 E
+DP 64:37:44 N 021:31:34 E
+DP 64:31:36 N 021:27:45 E
+DP 64:31:56 N 020:57:05 E
+DP 64:37:44 N 020:46:04 E
+DP 64:41:21 N 020:48:20 E
+DP 64:43:18 N 021:04:45 E
+*
+********************************************************************************
+*                                                                              *
+* Stockholm TMA                                                                *
+*                                                                              *
+********************************************************************************
+*
+* Stockholm TMA a
+AC C
+AN Stockholm TMA a
+AL 370m MSL
+AH FL95
+DP 60:17:58 N 018:12:47 E
+DP 60:05:43 N 018:14:47 E
+DP 59:54:48 N 018:06:47 E
+DP 59:51:56 N 017:38:55 E
+DP 60:17:58 N 018:12:47 E
+*
+* Stockholm TMA b
+AC C
+AN Stockholm TMA b
+AL 610m MSL
+AH FL95
+DP 60:17:58 N 018:12:47 E
+DP 60:15:58 N 018:33:17 E
+DP 59:40:58 N 018:59:47 E
+DP 59:24:22 N 018:41:24 E
+DP 59:22:58 N 018:09:48 E
+DP 59:14:58 N 018:09:48 E
+DP 59:14:58 N 017:44:48 E
+DP 59:19:28 N 017:44:48 E
+DP 59:19:28 N 017:41:48 E
+DP 59:21:58 N 017:41:48 E
+DP 59:21:58 N 017:44:48 E
+DP 59:26:28 N 017:44:48 E
+DP 59:26:28 N 017:57:18 E
+DP 59:29:28 N 017:57:48 E
+DP 59:30:28 N 017:46:48 E
+DP 59:33:28 N 017:41:48 E
+DP 59:48:58 N 017:46:48 E
+DP 59:48:58 N 018:10:47 E
+DP 59:54:48 N 018:06:47 E
+DP 60:05:43 N 018:14:47 E
+DP 60:17:58 N 018:12:47 E
+*
+* Stockholm TMA c
+AC C
+AN Stockholm TMA c
+AL 460m MSL
+AH FL95
+DP 59:24:22 N 018:41:24 E
+DP 59:12:48 N 018:28:47 E
+DP 59:02:15 N 018:10:25 E
+DP 59:04:58 N 018:01:48 E
+DP 59:14:58 N 017:54:48 E
+DP 59:14:58 N 018:09:48 E
+DP 59:22:58 N 018:09:48 E
+DP 59:24:22 N 018:41:24 E
+*
+* Stockholm TMA d
+AC C
+AN Stockholm TMA d
+AL 610m MSL
+AH FL95
+DP 59:41:58 N 017:05:48 E
+DP 59:38:28 N 017:21:48 E
+DP 59:14:58 N 017:21:48 E
+DP 59:14:58 N 017:54:48 E
+DP 59:04:58 N 018:01:48 E
+DP 59:02:15 N 018:10:25 E
+DP 58:55:30 N 017:58:46 E
+DP 59:03:45 N 017:21:48 E
+DP 59:24:31 N 016:55:45 E
+DP 59:41:58 N 017:05:48 E
+*
+* Stockholm TMA e
+AC C
+AN Stockholm TMA e
+AL 370m MSL
+AH FL95
+DP 59:45:52 N 017:31:10 E
+DP 59:38:28 N 017:21:48 E
+DP 59:41:58 N 017:05:48 E
+DP 59:45:52 N 017:31:10 E
+*
+* Stockholm TMA f
+AC C
+AN Stockholm TMA f
+AL 460m MSL
+AH FL95
+DP 59:54:48 N 018:06:47 E
+DP 59:48:58 N 018:10:47 E
+DP 59:48:58 N 017:46:48 E
+DP 59:39:58 N 017:34:48 E
+DP 59:24:28 N 017:34:48 E
+DP 59:22:58 N 017:44:48 E
+DP 59:21:58 N 017:44:48 E
+DP 59:21:58 N 017:41:48 E
+DP 59:19:28 N 017:41:48 E
+DP 59:19:28 N 017:44:48 E
+DP 59:14:58 N 017:44:48 E
+DP 59:14:58 N 017:21:48 E
+DP 59:38:28 N 017:21:48 E
+DP 59:51:56 N 017:38:55 E
+DP 59:54:48 N 018:06:47 E
+*
+* Stockholm TMA g
+AC C
+AN Stockholm TMA g
+AL 370m MSL
+AH FL95
+DP 59:48:58 N 017:46:48 E
+DP 59:33:28 N 017:41:48 E
+DP 59:30:28 N 017:46:48 E
+DP 59:29:28 N 017:57:48 E
+DP 59:26:28 N 017:57:18 E
+DP 59:26:28 N 017:44:48 E
+DP 59:22:58 N 017:44:48 E
+DP 59:24:28 N 017:34:48 E
+DP 59:39:58 N 017:34:48 E
+DP 59:48:58 N 017:46:48 E
+*
+* Stockholm TMA h
+AC C
+AN Stockholm TMA h
+AL 1370m MSL
+AH FL95
+DP 60:17:58 N 018:12:47 E
+DP 59:45:52 N 017:31:10 E
+DP 59:41:58 N 017:05:48 E
+DP 59:24:31 N 016:55:45 E
+DP 59:03:45 N 017:21:48 E
+DP 58:58:43 N 017:13:24 E
+DP 59:00:43 N 016:42:28 E
+DP 59:02:58 N 016:16:04 E
+DP 59:19:26 N 016:19:06 E
+DP 59:44:58 N 016:26:48 E
+DP 60:13:58 N 017:35:48 E
+DP 60:17:58 N 018:12:47 E
+*
+* Stockholm TMA i
+AC C
+AN Stockholm TMA i
+AL 910m MSL
+AH FL95
+DP 59:03:45 N 017:21:48 E
+DP 58:55:30 N 017:58:46 E
+DP 58:48:10 N 017:46:18 E
+DP 58:36:59 N 017:27:25 E
+DP 58:57:58 N 017:24:28 E
+DP 58:58:43 N 017:13:24 E
+DP 59:03:45 N 017:21:48 E
+*
+* Stockholm TMA k
+AC C
+AN Stockholm TMA k
+AL FL65
+AH FL95
+DP 60:02:07 N 019:18:49 E
+DP 59:40:25 N 019:49:41 E
+DP 59:35:58 N 019:16:25 E
+DP 59:32:20 N 018:50:10 E
+DP 59:40:58 N 018:59:47 E
+DP 59:52:58 N 018:50:49 E
+DP 60:02:07 N 019:18:49 E
+*
+* Stockholm TMA l
+AC C
+AN Stockholm TMA l
+AL 1370m MSL
+AH FL95
+DP 59:35:58 N 019:16:25 E
+DP 59:15:18 N 018:58:06 E
+DP 59:02:31 N 018:45:17 E
+DP 58:49:57 N 018:32:22 E
+DP 58:45:09 N 018:27:26 E
+DP 58:34:59 N 017:55:58 E
+DP 58:36:59 N 017:27:25 E
+DP 58:48:10 N 017:46:18 E
+DP 58:55:30 N 017:58:46 E
+DP 59:02:15 N 018:10:25 E
+DP 59:12:48 N 018:28:47 E
+DP 59:24:22 N 018:41:24 E
+DP 59:32:20 N 018:50:10 E
+DP 59:35:58 N 019:16:25 E
+*
+* Sector Uppsala
+AC C
+AN Sector Uppsala
+AL 370m MSL
+AH 1370m MSL
+DP 60:17:58 N 018:12:47 E
+DP 59:45:52 N 017:31:10 E
+DP 59:41:58 N 017:05:48 E
+DP 59:56:20 N 016:53:28 E
+DP 60:13:58 N 017:35:48 E
+DP 60:17:58 N 018:12:47 E
+*
+* Sector Västerås
+AC C
+AN Sector Västerås
+AL 460m MSL
+AH 1370m MSL
+DP 59:56:20 N 016:53:28 E
+DP 59:41:58 N 017:05:48 E
+DP 59:09:43 N 016:47:22 E
+DP 59:09:33 N 016:39:41 E
+DP 59:19:26 N 016:19:06 E
+DP 59:44:58 N 016:26:48 E
+DP 59:56:20 N 016:53:28 E
+*
+* Arlanda CTR W
+AC CTR
+AN Arlanda CTR W
+AL GND
+AH 610m MSL
+DP 59:48:58 N 017:46:48 E
+DP 59:48:58 N 017:59:56 E
+DP 59:29:54 N 017:53:02 E
+DP 59:30:28 N 017:46:48 E
+DP 59:33:28 N 017:41:48 E
+DP 59:48:58 N 017:46:48 E
+*
+* Arlanda CTR E
+AC CTR
+AN Arlanda CTR E
+AL GND
+AH 610m MSL
+DP 59:48:58 N 017:59:56 E
+DP 59:48:58 N 018:10:47 E
+DP 59:46:28 N 018:15:17 E
+DP 59:37:58 N 018:19:17 E
+DP 59:29:28 N 017:57:48 E
+DP 59:29:54 N 017:53:02 E
+DP 59:48:58 N 017:59:56 E
+*
+* Bromma CTR
+AC CTR
+AN Bromma CTR
+AL GND
+AH 610m MSL
+DP 59:26:28 N 017:44:48 E
+DP 59:26:29 N 017:57:17 E
+DP 59:22:58 N 018:09:48 E
+DP 59:14:58 N 018:09:48 E
+DP 59:14:58 N 017:44:48 E
+DP 59:19:28 N 017:44:48 E
+DP 59:19:28 N 017:41:48 E
+DP 59:21:58 N 017:41:48 E
+DP 59:21:58 N 017:44:48 E
+DP 59:26:28 N 017:44:48 E
+*
+* Uppsala CTR
+AC CTR
+AN Uppsala CTR
+AL GND
+AH 610m MSL
+DP 60:02:58 N 017:39:48 E
+DP 59:58:58 N 017:49:48 E
+DP 59:51:58 N 017:47:48 E
+DP 59:47:58 N 017:34:48 E
+DP 59:47:58 N 017:21:48 E
+DP 59:54:58 N 017:17:48 E
+DP 60:02:58 N 017:39:48 E
+*
+* Västerås CTR
+AC CTR
+AN Västerås CTR
+AL GND
+AH 460m MSL
+DP 59:47:04 N 016:36:15 E
+DP 59:45:56 N 016:48:05 E
+DP 59:34:06 N 016:47:49 E
+DP 59:23:48 N 016:39:44 E
+DP 59:24:54 N 016:28:10 E
+DP 59:36:33 N 016:27:52 E
+DP 59:47:04 N 016:36:15 E
+*
+********************************************************************************
+*                                                                              *
+* Stockholm TMA soaring sectors                                                *
+*                                                                              *
+********************************************************************************
+*
+* Dragman
+AC W
+AN Dragman
+AL 460m MSL
+AH FL60
+DP 59:53:53 N 016:47:42 E
+DP 59:50:16 N 016:50:48 E
+DP 59:51:29 N 016:42:04 E
+DP 59:53:53 N 016:47:42 E
+*
+* Långtora Nord / FL60 when Rwy 01L, 01R or 08 ARN in use, otherwise FL80
+AC W
+AN Långtora Nord
+AL 370m MSL
+AH FL80
+DP 59:53:53 N 016:47:42 E
+DP 59:58:40 N 016:58:59 E
+DP 59:50:55 N 017:06:30 E
+DP 59:49:37 N 017:09:36 E
+DP 59:47:22 N 016:58:18 E
+DP 59:49:00 N 016:55:48 E
+DP 59:49:48 N 016:54:12 E
+DP 59:50:16 N 016:50:48 E
+DP 59:53:53 N 016:47:42 E
+*
+* Långtora Syd / 1220m MSL when Rwy 08 ARN in use and EoR 19L/19R, otherwise FL60
+AC W
+AN Långtora Syd
+AL 370m MSL
+AH FL60
+DP 59:47:22 N 016:58:18 E
+DP 59:49:37 N 017:09:36 E
+DP 59:45:00 N 017:20:30 E
+DP 59:44:03 N 017:19:20 E
+DP 59:41:58 N 017:05:48 E
+DP 59:41:30 N 017:01:00 E
+DP 59:47:22 N 016:58:18 E
+*
+* Långtora Närsektor
+AC W
+AN Långtora Närsektor
+AL 370m MSL
+AH 610m MSL
+DP 59:45:41 N 017:02:37 E
+DP 59:47:00 N 017:12:00 E
+DP 59:43:14 N 017:14:01 E
+DP 59:41:58 N 017:05:48 E
+DP 59:45:41 N 017:02:37 E
+*
+* Enköping Nord / 1220m MSL when Rwy 01L, 01R ARN in use and EoR 19L/19R, otherwise FL60
+AC W
+AN Enköping Nord
+AL 370m MSL
+AH FL60
+DP 59:44:03 N 017:19:20 E
+DP 59:39:42 N 017:15:55 E
+DP 59:38:08 N 017:10:09 E
+DP 59:38:16 N 017:03:42 E
+DP 59:41:30 N 017:01:00 E
+DP 59:41:58 N 017:05:48 E
+DP 59:44:03 N 017:19:20 E
+*
+* Sundbro 1
+AC W
+AN Sundbro 1
+AL 370m MSL
+AH FL80
+DP 60:07:37 N 017:20:24 E
+DP 60:00:24 N 017:32:42 E
+DP 59:57:08 N 017:23:45 E
+DP 60:03:29 N 017:10:29 E
+DP 60:07:37 N 017:20:24 E
+*
+* Sundbro 2 / 1370m MSL when Rwy 08 ARN in use and EoR 19L/19R, otherwise FL60
+AC W
+AN Sundbro 2
+AL GND
+AH FL60
+DP 60:03:29 N 017:10:29 E
+DP 59:57:08 N 017:23:45 E
+DP 59:54:46 N 017:31:29 E
+DP 59:54:45 N 017:33:44 E
+DP 59:45:00 N 017:20:30 E
+DP 59:50:55 N 017:06:30 E
+DP 59:58:40 N 016:58:59 E
+DP 60:03:29 N 017:10:29 E
+*
+* Sundbro 2 Norr
+AC W
+AN Sundbro 2 Norr
+AL GND
+AH FL60
+DP 60:03:29 N 017:10:29 E
+DP 59:57:08 N 017:23:45 E
+DP 59:54:46 N 017:31:29 E
+DP 59:54:37 N 017:02:55 E
+DP 59:58:40 N 016:58:59 E
+DP 60:03:29 N 017:10:29 E
+*
+* Närsektor Sundbro
+AC W
+AN Närsektor Sundbro
+AL GND
+AH FL80
+DP 60:00:24 N 017:32:42 E
+DP 59:56:24 N 017:35:08 E
+DP 59:54:56 N 017:34:10 E
+DP 59:54:45 N 017:33:44 E
+DP 59:54:46 N 017:31:29 E
+DP 59:57:08 N 017:23:45 E
+DP 60:00:24 N 017:32:42 E
+*
+* Björklinge
+AC W
+AN Björklinge
+AL GND
+AH FL60
+DP 60:14:39 N 017:42:05 E
+DP 59:56:24 N 017:35:08 E
+DP 60:00:24 N 017:32:42 E
+DP 60:07:37 N 017:20:24 E
+DP 60:13:58 N 017:35:48 E
+DP 60:14:39 N 017:42:05 E
+*
+* Johannisberg
+AC W
+AN Johannisberg
+AL GND
+AH 1370m MSL
+DP 59:37:20 N 016:31:27 E
+DP 59:34:49 N 016:33:44 E
+DP 59:31:34 N 016:30:36 E
+DP 59:31:26 N 016:28:00 E
+DP 59:31:10 N 016:22:37 E
+DP 59:42:50 N 016:26:09 E
+DP 59:37:20 N 016:31:27 E
+*
+* Kvicksund
+AC W
+AN Kvicksund
+AL 460m MSL
+AH FL60
+DP 59:26:30 N 016:21:13 E
+DP 59:24:18 N 016:20:33 E
+DP 59:25:00 N 016:25:26 E
+DP 59:26:30 N 016:21:13 E
+*
+* E-tuna West
+AC W
+AN E-tuna West
+AL 460m MSL
+AH FL60
+DP 59:24:18 N 016:20:33 E
+DP 59:19:25 N 016:19:05 E
+DP 59:14:00 N 016:30:25 E
+DP 59:20:30 N 016:30:36 E
+DP 59:22:16 N 016:28:43 E
+DP 59:23:07 N 016:27:47 E
+DP 59:25:00 N 016:25:26 E
+DP 59:24:18 N 016:20:33 E
+*
+* E-tuna East
+AC W
+AN E-tuna East
+AL GND
+AH FL60
+DP 59:25:30 N 016:29:00 E
+DP 59:25:03 N 016:33:26 E
+DP 59:16:45 N 016:34:00 E
+DP 59:14:01 N 016:30:25 E
+DP 59:20:30 N 016:30:36 E
+DP 59:22:16 N 016:28:43 E
+DP 59:23:07 N 016:27:47 E
+DP 59:24:42 N 016:25:47 E
+DP 59:25:00 N 016:25:26 E
+DP 59:25:30 N 016:29:00 E
+*
+* Ekeby01
+AC W
+AN Ekeby01
+AL 460m MSL
+AH FL60
+DP 59:24:18 N 016:20:33 E
+DP 59:19:25 N 016:19:05 E
+DP 59:14:00 N 016:30:25 E
+DP 59:20:30 N 016:30:36 E
+DP 59:21:48 N 016:27:30 E
+DP 59:23:02 N 016:26:31 E
+DP 59:25:00 N 016:25:26 E
+DP 59:24:18 N 016:20:33 E
+*
+* Helle W
+AC W
+AN Helle W
+AL 1370m MSL
+AH FL60
+DP 59:19:26 N 016:19:06 E
+DP 59:14:01 N 016:30:25 E
+DP 59:02:58 N 016:16:04 E
+DP 59:19:26 N 016:19:06 E
+*
+* Helle E
+AC W
+AN Helle E
+AL 1370m MSL
+AH FL60
+DP 59:14:01 N 016:30:25 E
+DP 59:09:33 N 016:39:41 E
+DP 59:09:43 N 016:47:22 E
+DP 59:09:41 N 016:49:42 E
+DP 59:05:49 N 016:47:21 E
+DP 59:05:46 N 016:45:13 E
+DP 59:00:43 N 016:42:28 E
+DP 59:02:58 N 016:16:04 E
+DP 59:14:01 N 016:30:25 E
+*
+* Vängsö Nord / 1370m MSL when Rwy 01L and 01R ARN in use, otherwise FL60
+AC W
+AN Vängsö Nord
+AL 1370m MSL
+AH FL60
+DP 59:08:18 N 016:48:52 E
+DP 59:13:01 N 016:51:43 E
+DP 59:15:03 N 016:50:22 E
+DP 59:22:15 N 016:54:27 E
+DP 59:21:32 N 016:59:32 E
+DP 59:07:57 N 017:16:33 E
+DP 59:08:22 N 017:00:55 E
+DP 59:08:18 N 016:48:52 E
+*
+* Vängsö Syd
+AC W
+AN Vängsö Syd
+AL 1370m MSL
+AH FL60
+DP 59:08:18 N 016:48:52 E
+DP 59:08:22 N 017:00:55 E
+DP 59:07:57 N 017:16:33 E
+DP 59:03:45 N 017:21:48 E
+DP 58:58:43 N 017:13:24 E
+DP 58:59:44 N 016:57:55 E
+DP 59:00:43 N 016:42:28 E
+DP 59:05:46 N 016:45:13 E
+DP 59:05:49 N 016:47:21 E
+DP 59:08:18 N 016:48:52 E
+*
+********************************************************************************
+*                                                                              *
+* Sundsvall TMA                                                                *
+*                                                                              *
+********************************************************************************
+*
+* Sundsvall TMA a
+AC C
+AN Sundsvall TMA a
+AL 760m MSL
+AH FL95
+DP 63:01:20 N 017:33:51 E
+DP 62:45:07 N 017:41:11 E
+DP 62:42:50 N 017:46:29 E
+DP 62:37:04 N 018:12:39 E
+DP 62:28:22 N 016:45:36 E
+DP 62:39:27 N 016:40:23 E
+DP 62:54:18 N 016:42:58 E
+DP 63:01:20 N 017:33:51 E
+*
+* Sundsvall TMA b
+AC C
+AN Sundsvall TMA b
+AL 610m MSL
+AH FL95
+DP 62:37:04 N 018:12:39 E
+DP 62:12:17 N 018:08:36 E
+DP 62:04:05 N 017:08:25 E
+DP 62:28:22 N 016:45:36 E
+DP 62:37:04 N 018:12:39 E
+*
+* Sundsvall TMA c
+AC C
+AN Sundsvall TMA c
+AL 1370m MSL
+AH FL95
+DP 63:04:01 N 017:53:57 E
+DP 62:58:50 N 018:03:39 E
+DP 62:52:34 N 018:15:15 E
+DP 62:37:04 N 018:12:39 E
+DP 62:42:50 N 017:46:29 E
+DP 62:45:07 N 017:41:11 E
+DP 63:01:20 N 017:33:51 E
+DP 63:04:01 N 017:53:57 E
+*
+* Sundsvall TMA d
+AC C
+AN Sundsvall TMA d
+AL 1370m MSL
+AH FL95
+DP 62:39:27 N 016:40:23 E
+DP 62:28:22 N 016:45:36 E
+DP 62:04:05 N 017:08:25 E
+DP 62:12:17 N 018:08:36 E
+DP 61:55:43 N 018:02:40 E
+DP 61:52:14 N 017:37:57 E
+DP 61:51:36 N 017:27:29 E
+DP 62:02:15 N 016:55:27 E
+DP 62:06:02 N 016:48:44 E
+DP 62:24:16 N 016:37:44 E
+DP 62:39:27 N 016:40:23 E
+*
+* Sundsvall CTR
+AC CTR
+AN Sundsvall CTR
+AL GND
+AH 760m MSL
+DP 62:41:57 N 017:25:37 E
+DP 62:33:27 N 017:37:47 E
+DP 62:20:09 N 017:41:12 E
+DP 62:18:02 N 017:26:55 E
+DP 62:30:32 N 017:14:48 E
+DP 62:40:07 N 017:13:47 E
+DP 62:41:57 N 017:25:37 E
+*
+********************************************************************************
+*                                                                              *
+* Sälen TMA                                                                    *
+*                                                                              *
+********************************************************************************
+*
+* Sälen TMA a - Coordinates (border) via eCharts
+AC C
+AN Sälen TMA a
+AL 1280m MSL
+AH FL95
+DP 61:28:41 N 012:48:50 E
+DP 61:18:29 N 013:21:05 E
+DP 61:13:44 N 013:27:36 E
+DP 61:00:28 N 013:31:02 E
+DP 60:44:13 N 012:40:27 E
+DP 61:02:52 N 012:34:51 E
+DP 61:02:49 N 012:36:45 E
+DP 61:03:10 N 012:39:27 E
+DP 61:03:22 N 012:40:12 E
+DP 61:03:23 N 012:40:16 E
+DP 61:03:40 N 012:40:57 E
+DP 61:08:36 N 012:42:25 E
+DP 61:11:49 N 012:47:25 E
+DP 61:12:28 N 012:47:52 E
+DP 61:15:30 N 012:50:02 E
+DP 61:21:23 N 012:52:15 E
+DP 61:28:13 N 012:42:44 E
+DP 61:28:41 N 012:48:50 E
+*
+* Sälen TMA b - Coordinates (border) via eCharts
+AC C
+AN Sälen TMA b
+AL 1280m MSL
+AH FL95
+DP 61:28:13 N 012:42:44 E
+DP 61:21:23 N 012:52:15 E
+DP 61:15:30 N 012:50:02 E
+DP 61:12:28 N 012:47:52 E
+DP 61:11:49 N 012:47:25 E
+DP 61:08:36 N 012:42:25 E
+DP 61:03:40 N 012:40:57 E
+DP 61:03:23 N 012:40:16 E
+DP 61:03:22 N 012:40:12 E
+DP 61:03:10 N 012:39:27 E
+DP 61:02:49 N 012:36:45 E
+DP 61:02:52 N 012:34:51 E
+DP 61:17:21 N 012:14:22 E
+DP 61:22:18 N 012:20:02 E
+DP 61:27:47 N 012:36:59 E
+DP 61:28:13 N 012:42:44 E
+*
+* Sälen TMA c - Coordinates (border) via eCharts
+AC C
+AN Sälen TMA c
+AL 1370m MSL
+AH FL95
+DP 61:00:28 N 013:31:02 E
+DP 60:43:08 N 013:35:31 E
+DP 60:34:16 N 013:08:00 E
+DP 60:44:13 N 012:40:27 E
+DP 61:00:28 N 013:31:02 E
+*
+* Sälen CTR a - Coordinates (border) via eCharts
+AC CTR
+AN Sälen CTR a
+AL GND
+AH 1280m MSL
+DP 61:16:31 N 012:50:22 E
+DP 61:13:15 N 013:00:37 E
+DP 61:01:58 N 013:04:42 E
+DP 61:00:14 N 012:59:16 E
+DP 61:05:47 N 012:41:48 E
+DP 61:08:36 N 012:42:25 E
+DP 61:11:49 N 012:47:25 E
+DP 61:12:28 N 012:47:52 E
+DP 61:15:30 N 012:50:02 E
+DP 61:16:31 N 012:50:22 E
+*
+* Sälen CTR b - Coordinates (border) via eCharts
+AC CTR
+AN Sälen CTR b
+AL GND
+AH 1280m MSL
+DP 61:19:36 N 012:40:38 E
+DP 61:16:31 N 012:50:22 E
+DP 61:15:30 N 012:50:02 E
+DP 61:12:28 N 012:47:52 E
+DP 61:11:49 N 012:47:25 E
+DP 61:08:36 N 012:42:25 E
+DP 61:05:47 N 012:41:48 E
+DP 61:06:30 N 012:39:29 E
+DP 61:17:51 N 012:35:09 E
+DP 61:19:36 N 012:40:38 E
+*
+********************************************************************************
+*                                                                              *
+* Umeå TMA                                                                     *
+*                                                                              *
+********************************************************************************
+*
+* Umeå TMA a
+AC C
+AN Umeå TMA a
+AL 610m MSL
+AH FL95
+DP 64:14:09 N 020:06:35 E
+DP 63:46:59 N 020:56:39 E
+DP 63:28:52 N 020:38:47 E
+DP 63:22:44 N 020:25:24 E
+DP 63:52:21 N 019:20:01 E
+DP 64:14:09 N 020:06:35 E
+*
+* Umeå TMA b
+AC C
+AN Umeå TMA b
+AL 1370m MSL
+AH FL95
+DP 64:16:28 N 020:11:37 E
+DP 64:11:12 N 021:21:20 E
+DP 63:46:59 N 020:56:39 E
+DP 64:14:09 N 020:06:35 E
+DP 64:16:28 N 020:11:37 E
+*
+* UMEÅ TMA c
+AC C
+AN UMEÅ TMA c
+AL 1370m MSL
+AH FL95
+DP 63:52:21 N 019:20:01 E
+DP 63:22:44 N 020:25:24 E
+DP 63:10:00 N 020:10:00 E
+DP 63:23:56 N 019:43:04 E
+DP 63:44:08 N 019:02:53 E
+DP 63:52:21 N 019:20:01 E
+*
+* UMEÅ TMA d
+AC C
+AN UMEÅ TMA d
+AL FL65
+AH FL95
+DP 63:23:56 N 019:43:04 E
+DP 63:10:00 N 020:10:00 E
+DP 63:01:34 N 020:06:04 E
+DP 63:05:07 N 019:51:16 E
+DP 63:04:11 N 019:15:39 E
+DP 63:23:56 N 019:43:04 E
+*
+* Umeå CTR
+AC CTR
+AN Umeå CTR
+AL GND
+AH 610m MSL
+DP 63:57:33 N 020:03:27 E
+DP 63:51:26 N 020:25:55 E
+DP 63:40:57 N 020:41:21 E
+DP 63:37:12 N 020:32:57 E
+DP 63:40:14 N 020:13:27 E
+DP 63:46:20 N 019:59:13 E
+DP 63:53:01 N 019:53:54 E
+DP 63:57:33 N 020:03:27 E
+*
+********************************************************************************
+*                                                                              *
+* Vidsel TMA                                                                   *
+*                                                                              *
+********************************************************************************
+*
+* Vidsel TMA a
+AC C
+AN Vidsel TMA a
+AL 910m MSL
+AH FL95
+DP 66:10:28 N 019:53:10 E
+DP 65:53:55 N 021:14:44 E
+DP 65:51:55 N 020:34:45 E
+DP 65:44:55 N 020:24:45 E
+DP 65:29:47 N 020:46:08 E
+DP 65:47:54 N 019:21:19 E
+DP 65:54:55 N 019:34:45 E
+DP 66:01:55 N 019:42:45 E
+DP 66:10:28 N 019:53:10 E
+*
+* Vidsel TMA b
+AC C
+AN Vidsel TMA b
+AL 730m MSL
+AH FL95
+DP 65:53:55 N 021:14:44 E
+DP 65:29:47 N 020:46:08 E
+DP 65:44:55 N 020:24:45 E
+DP 65:51:55 N 020:34:45 E
+DP 65:53:55 N 021:14:44 E
+*
+* Vidsel TMA c
+AC C
+AN Vidsel TMA c
+AL 980m MSL
+AH FL95
+DP 66:12:55 N 019:41:15 E
+DP 66:10:28 N 019:53:10 E
+DP 66:01:55 N 019:42:45 E
+DP 65:54:55 N 019:34:45 E
+DP 65:47:54 N 019:21:19 E
+DP 65:49:55 N 019:11:46 E
+DP 66:12:55 N 019:41:15 E
+*
+* Vidsel CTR
+AC CTR
+AN Vidsel CTR
+AL GND
+AH 910m MSL
+DP 66:01:55 N 019:42:45 E
+DP 65:56:55 N 020:11:45 E
+DP 65:51:55 N 020:34:45 E
+DP 65:44:55 N 020:24:45 E
+DP 65:48:55 N 020:01:45 E
+DP 65:54:55 N 019:34:45 E
+DP 66:01:55 N 019:42:45 E
+*
+********************************************************************************
+*                                                                              *
+* Visby TMA                                                                    *
+*                                                                              *
+********************************************************************************
+*
+* Visby TMA a
+AC C
+AN Visby TMA a
+AL 340m MSL
+AH FL95
+DP 58:04:42 N 018:40:31 E
+DP 57:42:25 N 018:54:46 E
+DP 57:19:55 N 018:33:38 E
+DP 57:27:29 N 017:50:17 E
+DP 57:54:50 N 017:48:53 E
+DP 58:04:42 N 018:40:31 E
+*
+* Visby TMA b
+AC C
+AN Visby TMA b
+AL 1370m MSL
+AH FL95
+DP 58:15:15 N 018:33:39 E
+DP 58:04:42 N 018:40:31 E
+DP 57:54:50 N 017:48:53 E
+DP 58:10:32 N 017:50:19 E
+DP 58:15:15 N 018:33:39 E
+*
+* Visby CTR
+AC CTR
+AN Visby CTR
+AL GND
+AH 340m MSL
+DP 57:50:25 N 018:21:57 E
+DP 57:48:56 N 018:32:32 E
+DP 57:38:14 N 018:31:08 E
+DP 57:28:50 N 018:19:37 E
+DP 57:30:45 N 018:09:09 E
+DP 57:41:29 N 018:10:48 E
+DP 57:50:25 N 018:21:57 E
+*
+********************************************************************************
+*                                                                              *
+* Visby TMA soaring sectors                                                    *
+*                                                                              *
+********************************************************************************
+*
+* Vänge
+AC W
+AN Vänge
+AL 340m MSL
+AH 1520m MSL
+DP 57:30:27 N 018:26:53 E
+DP 57:28:51 N 018:42:02 E
+DP 57:19:55 N 018:33:38 E
+DP 57:21:35 N 018:23:57 E
+DP 57:30:27 N 018:26:53 E
+*
+* Dalhem
+AC W
+AN Dalhem
+AL 340m MSL
+AH FL90
+DP 57:39:02 N 018:32:41 E
+DP 57:37:47 N 018:50:25 E
+DP 57:28:51 N 018:42:02 E
+DP 57:30:27 N 018:26:52 E
+DP 57:39:02 N 018:32:41 E
+*
+* Othem
+AC W
+AN Othem
+AL 340m MSL
+AH FL90
+DP 57:54:24 N 018:47:09 E
+DP 57:42:25 N 018:54:46 E
+DP 57:37:47 N 018:50:25 E
+DP 57:39:02 N 018:32:41 E
+DP 57:54:24 N 018:47:09 E
+*
+********************************************************************************
+*                                                                              *
+* Ängelholm TMA                                                                *
+*                                                                              *
+********************************************************************************
+*
+* Ängelholm TMA a
+AC C
+AN Ängelholm TMA a
+AL 460m MSL
+AH FL95
+DP 56:35:20 N 013:04:14 E
+DP 56:19:20 N 013:24:44 E
+DP 56:23:12 N 012:26:34 E
+DP 56:33:03 N 012:34:06 E
+DP 56:27:55 N 012:37:23 E
+DP 56:26:17 N 012:46:01 E
+DP 56:28:36 N 012:57:32 E
+DP 56:35:20 N 013:04:14 E
+*
+* Ängelholm TMA b
+AC C
+AN Ängelholm TMA b
+AL 460m MSL
+AH FL65
+DP 56:23:12 N 012:26:34 E
+DP 56:19:20 N 013:24:44 E
+DP 56:11:48 N 012:48:28 E
+DP 56:23:12 N 012:26:34 E
+*
+* Ängelholm TMA c
+AC C
+AN Ängelholm TMA c
+AL 1370m MSL
+AH FL95
+DP 56:45:35 N 013:14:50 E
+DP 56:40:45 N 013:26:34 E
+DP 56:19:20 N 013:24:44 E
+DP 56:35:20 N 013:04:14 E
+DP 56:40:13 N 013:09:08 E
+DP 56:45:35 N 013:14:50 E
+*
+* Sector Laholm
+AC C
+AN Sector Laholm
+AL 460m MSL
+AH FL95
+DP 56:35:20 N 013:04:14 E
+DP 56:28:36 N 012:57:32 E
+DP 56:26:17 N 012:46:01 E
+DP 56:27:55 N 012:37:23 E
+DP 56:33:03 N 012:34:06 E
+DP 56:32:21 N 012:44:53 E
+DP 56:35:20 N 013:04:14 E
+*
+* Sector Klippan
+AC C
+AN Sector Klippan
+AL 460m MSL
+AH FL65
+DP 56:19:20 N 013:24:44 E
+DP 56:07:22 N 013:10:30 E
+DP 56:03:37 N 013:02:46 E
+DP 56:05:14 N 012:58:57 E
+DP 56:11:48 N 012:48:28 E
+DP 56:19:20 N 013:24:44 E
+*
+* Ängelholm CTR
+AC CTR
+AN Ängelholm CTR
+AL GND
+AH 460m MSL
+DP 56:27:21 N 012:40:21 E
+DP 56:22:59 N 013:03:20 E
+DP 56:13:00 N 013:06:02 E
+DP 56:09:30 N 013:00:04 E
+DP 56:12:44 N 012:46:51 E
+DP 56:14:59 N 012:42:51 E
+DP 56:22:58 N 012:32:55 E
+DP 56:27:21 N 012:40:21 E
+*
+********************************************************************************
+*                                                                              *
+* Ängelholm TMA soaring sectors                                                *
+*                                                                              *
+********************************************************************************
+*
+* Ljungbyhed Väst
+AC W
+AN Ljungbyhed Väst
+AL 460m MSL
+AH FL60
+DP 56:09:18 N 013:01:32 E
+DP 56:08:15 N 013:11:34 E
+DP 56:07:22 N 013:10:30 E
+DP 56:03:37 N 013:02:46 E
+DP 56:05:14 N 012:58:57 E
+DP 56:09:18 N 013:01:32 E
+*
+* Åstorp
+AC W
+AN Åstorp
+AL 460m MSL
+AH FL60
+DP 56:12:03 N 012:49:39 E
+DP 56:09:30 N 013:00:04 E
+DP 56:09:18 N 013:01:32 E
+DP 56:05:14 N 012:58:57 E
+DP 56:11:48 N 012:48:28 E
+DP 56:12:03 N 012:49:39 E
+*
+* Klippan
+AC W
+AN Klippan
+AL 460m MSL
+AH FL60
+DP 56:19:20 N 013:24:44 E
+DP 56:08:15 N 013:11:34 E
+DP 56:09:18 N 013:01:32 E
+DP 56:19:20 N 013:24:44 E
+*
+********************************************************************************
+*                                                                              *
+* Örebro TMA                                                                   *
+*                                                                              *
+********************************************************************************
+*
+* Örebro TMA a
+AC C
+AN Örebro TMA a
+AL 610m MSL
+AH FL95
+DP 59:34:03 N 014:55:33 E
+DP 59:32:28 N 015:24:13 E
+DP 59:11:21 N 015:31:39 E
+DP 58:56:20 N 015:18:44 E
+DP 58:48:38 N 015:00:23 E
+DP 59:05:08 N 014:27:16 E
+DP 59:10:46 N 014:42:10 E
+DP 59:34:03 N 014:55:33 E
+*
+* Örebro TMA b
+AC C
+AN Örebro TMA b
+AL 1370m MSL
+AH FL95
+DP 59:32:28 N 015:24:13 E
+DP 59:30:24 N 015:59:07 E
+DP 59:18:06 N 015:59:39 E
+DP 59:11:21 N 015:31:39 E
+DP 59:32:28 N 015:24:13 E
+*
+* Örebro TMA c
+AC C
+AN Örebro TMA c
+AL 1370m MSL
+AH FL95
+DP 59:05:08 N 014:27:16 E
+DP 58:48:38 N 015:00:23 E
+DP 58:46:27 N 014:55:14 E
+DP 58:49:42 N 014:47:48 E
+DP 58:43:17 N 014:32:46 E
+DP 58:48:20 N 014:20:52 E
+DP 59:00:55 N 014:16:14 E
+DP 59:05:08 N 014:27:16 E
+*
+* Sector Tiveden
+AC C
+AN Sector Tiveden
+AL 1370m MSL
+AH FL95
+DP 58:49:42 N 014:47:48 E
+DP 58:46:27 N 014:55:14 E
+DP 58:43:17 N 014:32:46 E
+DP 58:49:42 N 014:47:48 E
+*
+* Örebro CTR
+AC CTR
+AN Örebro CTR
+AL GND
+AH 610m MSL
+DP 59:24:13 N 015:01:57 E
+DP 59:23:19 N 015:13:14 E
+DP 59:11:39 N 015:12:31 E
+DP 59:00:22 N 015:01:04 E
+DP 59:01:15 N 014:52:40 E
+DP 59:14:56 N 014:51:37 E
+DP 59:24:13 N 015:01:57 E
+*
+********************************************************************************
+*                                                                              *
+* Örebro TMA soaring sectors                                                   *
+*                                                                              *
+********************************************************************************
+*
+* Stråket / FL60 or up to FL90 after coordination with ATS Örebro
+AC W
+AN Stråket
+AL GND
+AH FL60
+DP 59:12:36 N 015:02:23 E
+DP 59:14:34 N 015:03:08 E
+DP 59:17:48 N 015:09:57 E
+DP 59:14:29 N 015:05:39 E
+DP 59:12:12 N 015:05:07 E
+DP 59:12:36 N 015:02:23 E
+*
+* Marieberg / FL60 or up to FL90 after coordination with ATS Örebro
+AC W
+AN Marieberg
+AL GND
+AH FL60
+DP 59:14:29 N 015:05:39 E
+DP 59:17:48 N 015:09:57 E
+DP 59:09:11 N 015:09:59 E
+DP 59:09:57 N 015:06:39 E
+DP 59:12:12 N 015:05:07 E
+DP 59:14:29 N 015:05:39 E
+*
+* Örebro Syd / FL60 or up to FL90 after coordination with ATS Örebro
+AC W
+AN Örebro Syd
+AL GND
+AH FL60
+DP 59:18:12 N 015:29:15 E
+DP 59:09:11 N 015:09:59 E
+DP 59:17:48 N 015:09:57 E
+DP 59:23:44 N 015:27:18 E
+DP 59:18:12 N 015:29:15 E
+*
+* Örebro Nord / FL60 or up to FL90 after coordination with ATS Örebro
+AC W
+AN Örebro Nord
+AL GND
+AH FL60
+DP 59:24:53 N 015:26:54 E
+DP 59:23:44 N 015:27:18 E
+DP 59:17:48 N 015:09:57 E
+DP 59:23:18 N 015:16:03 E
+DP 59:24:53 N 015:26:54 E
+*
+* Ervalla / FL60 or up to FL90 after coordination with ATS Örebro
+AC W
+AN Ervalla
+AL GND
+AH FL60
+DP 59:22:49 N 015:24:43 E
+DP 59:17:48 N 015:09:57 E
+DP 59:15:41 N 015:05:30 E
+DP 59:24:55 N 015:09:19 E
+DP 59:28:01 N 015:08:08 E
+DP 59:32:31 N 014:54:40 E
+DP 59:34:03 N 014:55:33 E
+DP 59:32:28 N 015:24:13 E
+DP 59:23:44 N 015:27:18 E
+DP 59:22:49 N 015:24:43 E
+*
+* Ekeby / FL60 or up to FL90 after coordination with ATS Örebro
+AC W
+AN Ekeby
+AL 610m MSL
+AH FL60
+DP 59:18:12 N 015:29:15 E
+DP 59:16:17 N 015:29:55 E
+DP 59:07:51 N 015:14:22 E
+DP 59:09:11 N 015:09:59 E
+DP 59:18:12 N 015:29:15 E
+*
+* Asker / FL60 or up to FL90 after coordination with ATS Örebro
+AC W
+AN Asker
+AL 610m MSL
+AH FL60
+DP 59:07:51 N 015:14:22 E
+DP 59:16:17 N 015:29:55 E
+DP 59:11:21 N 015:31:39 E
+DP 59:04:27 N 015:25:42 E
+DP 59:07:51 N 015:14:22 E
+*
+* Bertil / FL60 or up to FL90 after coordination with ATS Örebro
+AC W
+AN Bertil
+AL 1370m MSL
+AH FL60
+DP 59:32:28 N 015:24:13 E
+DP 59:30:24 N 015:59:07 E
+DP 59:18:06 N 015:59:39 E
+DP 59:11:21 N 015:31:39 E
+DP 59:32:28 N 015:24:13 E
+*
+* Arboga / FL60 or up to FL90 after coordination with ATS Örebro
+AC W
+AN Arboga
+AL 1370m MSL
+AH FL60
+DP 59:14:56 N 015:46:30 E
+DP 59:31:36 N 015:38:51 E
+DP 59:30:24 N 015:59:07 E
+DP 59:18:06 N 015:59:39 E
+DP 59:14:56 N 015:46:30 E
+*
+********************************************************************************
+*                                                                              *
+* Örnsköldsvik TMA                                                             *
+*                                                                              *
+********************************************************************************
+*
+* Örnsköldsvik TMA a
+AC C
+AN Örnsköldsvik TMA a
+AL 730m MSL
+AH FL95
+DP 63:40:07 N 018:40:52 E
+DP 63:32:33 N 019:10:19 E
+DP 63:13:05 N 018:43:40 E
+DP 63:20:49 N 018:15:17 E
+DP 63:40:07 N 018:40:52 E
+*
+* Örnsköldsvik TMA b
+AC C
+AN Örnsköldsvik TMA b
+AL 520m MSL
+AH FL95
+DP 63:32:33 N 019:10:19 E
+DP 63:23:56 N 019:43:04 E
+DP 63:04:11 N 019:15:39 E
+DP 63:13:05 N 018:43:40 E
+DP 63:32:33 N 019:10:19 E
+*
+* Örnsköldsvik TMA c
+AC C
+AN Örnsköldsvik TMA c
+AL 1370m MSL
+AH FL95
+DP 63:44:08 N 019:02:53 E
+DP 63:23:56 N 019:43:04 E
+DP 63:32:33 N 019:10:19 E
+DP 63:40:07 N 018:40:52 E
+DP 63:44:08 N 019:02:53 E
+*
+* Örnsköldsvik TMA d
+AC C
+AN Örnsköldsvik TMA d
+AL 1370m MSL
+AH FL95
+DP 63:20:49 N 018:15:17 E
+DP 63:13:05 N 018:43:40 E
+DP 63:04:11 N 019:15:39 E
+DP 62:50:16 N 018:59:35 E
+DP 62:50:42 N 018:39:23 E
+DP 63:20:49 N 018:15:17 E
+*
+* Örnsköldsvik CTR
+AC CTR
+AN Örnsköldsvik CTR
+AL GND
+AH 730m MSL
+DP 63:30:55 N 018:45:59 E
+DP 63:29:39 N 019:06:19 E
+DP 63:21:01 N 019:19:47 E
+DP 63:17:59 N 019:15:35 E
+DP 63:19:27 N 018:52:18 E
+DP 63:26:56 N 018:40:33 E
+DP 63:30:55 N 018:45:59 E
+*
+********************************************************************************
+*                                                                              *
+* Östersund TMA                                                                *
+*                                                                              *
+********************************************************************************
+*
+* Östersund TMA a
+AC C
+AN Östersund TMA a
+AL 700m MSL
+AH FL95
+DP 63:29:05 N 014:29:18 E
+DP 63:20:23 N 015:16:42 E
+DP 63:03:26 N 015:11:49 E
+DP 62:51:18 N 014:49:21 E
+DP 62:57:58 N 014:21:35 E
+DP 63:09:07 N 014:01:58 E
+DP 63:13:49 N 013:53:36 E
+DP 63:19:58 N 014:00:50 E
+DP 63:29:05 N 014:29:18 E
+*
+* Östersund TMA b
+AC C
+AN Östersund TMA b
+AL 1010m MSL
+AH FL95
+DP 63:20:23 N 015:16:42 E
+DP 63:16:46 N 015:35:51 E
+DP 62:45:40 N 015:18:03 E
+DP 62:41:15 N 015:03:07 E
+DP 62:58:43 N 014:01:57 E
+DP 63:09:07 N 014:01:58 E
+DP 62:57:58 N 014:21:35 E
+DP 62:51:18 N 014:49:21 E
+DP 63:03:26 N 015:11:49 E
+DP 63:20:23 N 015:16:42 E
+*
+* Östersund TMA c
+AC C
+AN Östersund TMA c
+AL 1010m MSL
+AH FL95
+DP 63:35:52 N 013:50:57 E
+DP 63:29:05 N 014:29:18 E
+DP 63:19:58 N 014:00:50 E
+DP 63:13:49 N 013:53:36 E
+DP 63:19:33 N 013:31:48 E
+DP 63:35:52 N 013:50:57 E
+*
+* Östersund TMA d
+AC C
+AN Östersund TMA d
+AL 1520m MSL
+AH FL95
+DP 63:19:33 N 013:31:48 E
+DP 63:13:49 N 013:53:36 E
+DP 63:09:07 N 014:01:58 E
+DP 62:58:43 N 014:01:57 E
+DP 63:10:02 N 013:20:50 E
+DP 63:19:33 N 013:31:48 E
+*
+* Östersund TMA e
+AC C
+AN Östersund TMA e
+AL FL65
+AH FL95
+DP 62:58:43 N 014:01:57 E
+DP 62:41:15 N 015:03:07 E
+DP 62:42:57 N 014:16:41 E
+DP 62:58:43 N 014:01:57 E
+*
+* Östersund CTR
+AC CTR
+AN Östersund CTR
+AL GND
+AH 930m MSL
+DP 63:17:16 N 014:14:49 E
+DP 63:17:06 N 014:29:49 E
+DP 63:13:44 N 014:51:49 E
+DP 63:06:36 N 014:43:49 E
+DP 63:04:08 N 014:37:49 E
+DP 63:07:56 N 014:21:09 E
+DP 63:12:36 N 014:10:09 E
+DP 63:17:16 N 014:14:49 E
+*
+********************************************************************************
+*                                                                              *
+* Östersund TMA soaring sectors                                                *
+*                                                                              *
+********************************************************************************
+*
+* Tore1
+AC W
+AN Tore1
+AL 700m MSL
+AH FL90
+DP 63:12:20 N 014:50:15 E
+DP 63:12:19 N 014:52:05 E
+DP 63:06:16 N 015:07:29 E
+DP 63:04:15 N 014:50:47 E
+DP 63:07:56 N 014:45:18 E
+DP 63:12:20 N 014:50:15 E
+*
+* Tore2
+AC W
+AN Tore2
+AL 700m MSL
+AH FL90
+DP 63:12:19 N 014:52:05 E
+DP 63:10:26 N 015:32:14 E
+DP 62:46:57 N 015:18:47 E
+DP 63:04:15 N 014:50:47 E
+DP 63:06:16 N 015:07:29 E
+DP 63:12:19 N 014:52:05 E
+*
+* Tore3
+AC W
+AN Tore3
+AL 700m MSL
+AH FL90
+DP 63:12:20 N 014:50:15 E
+DP 63:13:50 N 014:51:52 E
+DP 63:25:36 N 014:48:16 E
+DP 63:16:46 N 015:35:51 E
+DP 63:10:26 N 015:32:14 E
+DP 63:12:19 N 014:52:05 E
+DP 63:12:20 N 014:50:15 E
+*
+* Tore4
+AC W
+AN Tore4
+AL 1010m MSL
+AH FL90
+DP 63:35:52 N 013:50:57 E
+DP 63:29:05 N 014:29:18 E
+DP 63:19:58 N 014:00:50 E
+DP 63:13:49 N 013:53:36 E
+DP 63:19:33 N 013:31:48 E
+DP 63:35:52 N 013:50:57 E
+*
+********************************************************************************
+*                                                                              *
+* Östgöta TMA                                                                  *
+*                                                                              *
+********************************************************************************
+*
+* Östgöta TMA a
+AC C
+AN Östgöta TMA a
+AL 490m MSL
+AH FL95
+DP 59:00:43 N 016:42:28 E
+DP 58:58:43 N 017:13:24 E
+DP 58:57:58 N 017:24:28 E
+DP 58:36:59 N 017:27:25 E
+DP 58:19:14 N 016:37:31 E
+DP 58:10:59 N 016:14:41 E
+DP 57:56:31 N 015:46:39 E
+DP 58:08:10 N 014:51:35 E
+DP 58:14:29 N 014:53:19 E
+DP 58:25:39 N 015:02:25 E
+DP 58:40:28 N 015:14:39 E
+DP 58:47:59 N 015:53:52 E
+DP 58:51:23 N 016:12:04 E
+DP 58:56:33 N 016:40:18 E
+DP 59:00:43 N 016:42:28 E
+*
+* Östgöta TMA b
+AC C
+AN Östgöta TMA b
+AL 1370m MSL
+AH FL95
+DP 58:36:59 N 017:27:25 E
+DP 58:21:59 N 017:12:54 E
+DP 58:15:42 N 017:02:52 E
+DP 58:07:28 N 016:25:56 E
+DP 57:52:10 N 016:04:37 E
+DP 57:56:31 N 015:46:39 E
+DP 58:10:59 N 016:14:41 E
+DP 58:19:14 N 016:37:31 E
+DP 58:36:59 N 017:27:25 E
+*
+* Sector Nyköping
+AC C
+AN Sector Nyköping
+AL 490m MSL
+AH 1370m MSL
+DP 59:00:43 N 016:42:28 E
+DP 58:58:43 N 017:13:24 E
+DP 58:57:58 N 017:24:28 E
+DP 58:36:59 N 017:27:25 E
+DP 58:40:39 N 016:51:33 E
+DP 58:41:27 N 016:20:39 E
+DP 58:51:23 N 016:12:04 E
+DP 58:56:33 N 016:40:18 E
+DP 59:00:43 N 016:42:28 E
+*
+* Sector Norrköping
+AC C
+AN Sector Norrköping
+AL 490m MSL
+AH 1370m MSL
+DP 58:51:23 N 016:12:04 E
+DP 58:41:27 N 016:20:39 E
+DP 58:40:39 N 016:51:33 E
+DP 58:36:59 N 017:27:25 E
+DP 58:19:14 N 016:37:31 E
+DP 58:31:44 N 015:44:25 E
+DP 58:47:59 N 015:53:52 E
+DP 58:51:23 N 016:12:04 E
+*
+* Sector Linköping
+AC C
+AN Sector Linköping
+AL 490m MSL
+AH 1370m MSL
+DP 58:47:59 N 015:53:52 E
+DP 58:31:44 N 015:44:25 E
+DP 58:19:14 N 016:37:31 E
+DP 58:10:59 N 016:14:41 E
+DP 57:56:31 N 015:46:39 E
+DP 58:08:10 N 014:51:35 E
+DP 58:14:29 N 014:53:19 E
+DP 58:25:39 N 015:02:25 E
+DP 58:40:28 N 015:14:39 E
+DP 58:47:59 N 015:53:52 E
+*
+* Skavsta CTR
+AC CTR
+AN Skavsta CTR
+AL GND
+AH 490m MSL
+DP 58:53:33 N 016:54:18 E
+DP 58:51:38 N 017:15:28 E
+DP 58:45:28 N 017:16:08 E
+DP 58:41:33 N 016:56:08 E
+DP 58:42:13 N 016:37:38 E
+DP 58:51:23 N 016:37:18 E
+DP 58:53:33 N 016:54:18 E
+*
+* Kungsängen CTR
+AC CTR
+AN Kungsängen CTR
+AL GND
+AH 490m MSL
+DP 58:40:28 N 016:15:49 E
+DP 58:38:28 N 016:37:48 E
+DP 58:31:39 N 016:37:28 E
+DP 58:29:29 N 016:14:49 E
+DP 58:32:59 N 015:54:49 E
+DP 58:39:28 N 015:54:49 E
+DP 58:40:28 N 016:15:49 E
+*
+* Malmen CTR
+AC CTR
+AN Malmen CTR
+AL GND
+AH 490m MSL
+DP 58:25:44 N 015:18:59 E
+DP 58:19:41 N 015:37:19 E
+DP 58:13:41 N 015:29:49 E
+DP 58:15:27 N 015:20:24 E
+DP 58:25:44 N 015:18:59 E
+*
+* SAAB CTR a
+AC CTR
+AN SAAB CTR a
+AL GND
+AH 490m MSL
+DP 58:29:59 N 015:42:21 E
+DP 58:23:08 N 016:03:19 E
+DP 58:17:23 N 015:58:25 E
+DP 58:19:41 N 015:37:19 E
+DP 58:26:42 N 015:37:11 E
+DP 58:29:59 N 015:42:21 E
+*
+* SAAB CTR b
+AC CTR
+AN SAAB CTR b
+AL GND
+AH 490m MSL
+DP 58:31:29 N 015:23:09 E
+DP 58:29:59 N 015:42:21 E
+DP 58:26:42 N 015:37:11 E
+DP 58:19:41 N 015:37:19 E
+DP 58:25:44 N 015:18:59 E
+DP 58:31:29 N 015:23:09 E
+*
+********************************************************************************
+*                                                                              *
+* Östgöta TMA soaring sectors                                                  *
+*                                                                              *
+********************************************************************************
+*
+* Boven / height or altitude in ATS clearance
+AC W
+AN Boven
+AL 490m MSL
+AH FL90
+DP 59:00:43 N 016:42:28 E
+DP 58:58:43 N 017:13:24 E
+DP 58:56:33 N 016:40:18 E
+DP 59:00:43 N 016:42:28 E
+*
+* Lid / height or altitude in ATS clearance
+AC W
+AN Lid
+AL 490m MSL
+AH FL90
+DP 58:59:44 N 016:57:55 E
+DP 58:58:34 N 017:15:33 E
+DP 58:52:36 N 017:04:57 E
+DP 58:53:33 N 016:54:18 E
+DP 58:59:44 N 016:57:55 E
+*
+* Torp / height or altitude in ATS clearance
+AC W
+AN Torp
+AL 490m MSL
+AH FL90
+DP 59:00:42 N 016:42:29 E
+DP 58:59:44 N 016:57:55 E
+DP 58:53:33 N 016:54:18 E
+DP 58:51:55 N 016:41:27 E
+DP 58:56:01 N 016:37:19 E
+DP 58:56:34 N 016:40:19 E
+DP 59:00:42 N 016:42:29 E
+*
+* Yngaren Nord / height or altitude in ATS clearance
+AC W
+AN Yngaren Nord
+AL GND
+AH FL90
+DP 58:56:01 N 016:37:19 E
+DP 58:51:55 N 016:41:27 E
+DP 58:50:46 N 016:44:15 E
+DP 58:51:21 N 016:28:13 E
+DP 58:54:37 N 016:29:35 E
+DP 58:56:01 N 016:37:19 E
+*
+* Yngaren Syd / height or altitude in ATS clearance
+AC W
+AN Yngaren Syd
+AL GND
+AH FL90
+DP 58:51:21 N 016:28:13 E
+DP 58:50:46 N 016:44:15 E
+DP 58:45:11 N 016:25:33 E
+DP 58:51:21 N 016:28:13 E
+*
+* Kila / height or altitude in ATS clearance
+AC W
+AN Kila
+AL GND
+AH FL90
+DP 58:50:46 N 016:44:15 E
+DP 58:47:12 N 016:52:57 E
+DP 58:41:50 N 016:48:15 E
+DP 58:39:46 N 016:23:13 E
+DP 58:45:11 N 016:25:33 E
+DP 58:50:46 N 016:44:15 E
+*
+* Kungsängen Närsektor / height or altitude in ATS clearance
+AC W
+AN Kungsängen Närsektor
+AL GND
+AH FL90
+DP 58:35:10 N 016:16:08 E
+DP 58:37:45 N 016:20:25 E
+DP 58:38:11 N 016:19:26 E
+DP 58:38:12 N 016:10:10 E
+DP 58:36:00 N 016:12:05 E
+DP 58:35:11 N 016:14:06 E
+DP 58:35:10 N 016:16:08 E
+*
+* Åby / height or altitude in ATS clearance
+AC W
+AN Åby
+AL GND
+AH FL90
+DP 58:42:10 N 016:12:50 E
+DP 58:38:11 N 016:19:26 E
+DP 58:38:12 N 016:10:10 E
+DP 58:38:14 N 016:06:53 E
+DP 58:39:00 N 016:03:40 E
+DP 58:41:20 N 016:05:00 E
+DP 58:42:10 N 016:12:50 E
+*
+* Himmelstalund / height or altitude in ATS clearance
+AC W
+AN Himmelstalund
+AL GND
+AH FL90
+DP 58:39:00 N 016:03:40 E
+DP 58:38:14 N 016:06:53 E
+DP 58:38:12 N 016:10:10 E
+DP 58:36:00 N 016:12:05 E
+DP 58:35:11 N 016:14:06 E
+DP 58:33:02 N 016:10:37 E
+DP 58:31:54 N 016:08:11 E
+DP 58:30:24 N 016:05:00 E
+DP 58:39:00 N 016:03:40 E
+*
+* Tingstad Nord / height or altitude in ATS clearance
+AC W
+AN Tingstad Nord
+AL GND
+AH FL90
+DP 58:35:10 N 016:16:22 E
+DP 58:31:52 N 016:20:59 E
+DP 58:31:54 N 016:08:11 E
+DP 58:33:02 N 016:10:37 E
+DP 58:35:11 N 016:14:06 E
+DP 58:35:10 N 016:16:22 E
+*
+* Tingstad Syd / height or altitude in ATS clearance
+AC W
+AN Tingstad Syd
+AL GND
+AH FL90
+DP 58:31:52 N 016:20:59 E
+DP 58:28:41 N 016:25:25 E
+DP 58:30:24 N 016:05:00 E
+DP 58:31:54 N 016:08:11 E
+DP 58:31:52 N 016:20:59 E
+*
+* Kolmården Ost / height or altitude in ATS clearance
+AC W
+AN Kolmården Ost
+AL GND
+AH FL90
+DP 58:54:37 N 016:29:35 E
+DP 58:39:46 N 016:23:13 E
+DP 58:37:45 N 016:20:25 E
+DP 58:37:25 N 016:11:00 E
+DP 58:39:56 N 016:10:32 E
+DP 58:50:51 N 016:09:19 E
+DP 58:54:37 N 016:29:35 E
+*
+* Kolmården Väst / height or altitude in ATS clearance
+AC W
+AN Kolmården Väst
+AL GND
+AH FL90
+DP 58:50:51 N 016:09:19 E
+DP 58:39:56 N 016:10:32 E
+DP 58:37:25 N 016:11:00 E
+DP 58:36:00 N 016:12:05 E
+DP 58:35:11 N 016:14:06 E
+DP 58:44:55 N 015:37:42 E
+DP 58:50:51 N 016:09:19 E
+*
+* Kolmården Mitt / height or altitude in ATS clearance
+AC W
+AN Kolmården Mitt
+AL GND
+AH FL90
+DP 58:51:35 N 016:13:06 E
+DP 58:37:27 N 016:13:07 E
+DP 58:37:25 N 016:11:00 E
+DP 58:39:30 N 016:04:00 E
+DP 58:41:05 N 015:52:05 E
+DP 58:46:37 N 015:46:36 E
+DP 58:51:35 N 016:13:06 E
+*
+* Horn / height or altitude in ATS clearance
+AC W
+AN Horn
+AL GND
+AH FL90
+DP 58:41:47 N 015:49:30 E
+DP 58:36:04 N 016:10:45 E
+DP 58:37:52 N 015:48:38 E
+DP 58:41:47 N 015:49:30 E
+*
+* 22 Nord / height or altitude in ATS clearance
+AC W
+AN 22 Nord
+AL 490m MSL
+AH FL90
+DP 58:29:35 N 016:15:01 E
+DP 58:28:41 N 016:25:25 E
+DP 58:22:26 N 016:30:15 E
+DP 58:21:10 N 016:15:27 E
+DP 58:29:35 N 016:15:01 E
+*
+* 22 Mitt / height or altitude in ATS clearance
+AC W
+AN 22 Mitt
+AL 490m MSL
+AH FL90
+DP 58:21:10 N 016:15:27 E
+DP 58:22:26 N 016:30:15 E
+DP 58:16:54 N 016:34:28 E
+DP 58:14:14 N 016:15:52 E
+DP 58:21:10 N 016:15:27 E
+*
+* 22 Syd / height or altitude in ATS clearance
+AC W
+AN 22 Syd
+AL 490m MSL
+AH FL90
+DP 58:14:14 N 016:15:52 E
+DP 58:16:54 N 016:34:28 E
+DP 58:10:48 N 016:39:10 E
+DP 58:07:48 N 016:26:06 E
+DP 58:00:50 N 016:16:28 E
+DP 58:14:14 N 016:15:52 E
+*
+* Åtvid Nord / height or altitude in ATS clearance
+AC W
+AN Åtvid Nord
+AL GND
+AH FL90
+DP 58:30:24 N 016:05:00 E
+DP 58:29:35 N 016:15:01 E
+DP 58:21:10 N 016:15:27 E
+DP 58:19:27 N 015:55:28 E
+DP 58:30:24 N 016:05:00 E
+*
+* Åtvid Mitt / height or altitude in ATS clearance
+AC W
+AN Åtvid Mitt
+AL GND
+AH FL90
+DP 58:19:27 N 015:55:28 E
+DP 58:21:10 N 016:15:27 E
+DP 58:14:14 N 016:15:52 E
+DP 58:10:03 N 015:47:23 E
+DP 58:19:27 N 015:55:28 E
+*
+* Åtvid Syd / height or altitude in ATS clearance
+AC W
+AN Åtvid Syd
+AL 490m MSL
+AH FL90
+DP 58:10:03 N 015:47:23 E
+DP 58:14:14 N 016:15:52 E
+DP 58:00:50 N 016:16:28 E
+DP 57:52:10 N 016:04:37 E
+DP 57:56:49 N 015:45:17 E
+DP 58:10:03 N 015:47:23 E
+*
+* Skärstad / height or altitude in ATS clearance
+AC W
+AN Skärstad
+AL 490m MSL
+AH FL90
+DP 58:33:35 N 015:08:57 E
+DP 58:32:34 N 015:12:19 E
+DP 58:28:00 N 015:13:00 E
+DP 58:23:30 N 015:05:36 E
+DP 58:24:24 N 015:01:24 E
+DP 58:33:35 N 015:08:57 E
+*
+* Motala / height or altitude in ATS clearance
+AC W
+AN Motala
+AL 490m MSL
+AH FL90
+DP 58:38:49 N 015:13:18 E
+DP 58:34:00 N 015:16:40 E
+DP 58:24:06 N 015:17:11 E
+DP 58:21:20 N 015:13:25 E
+DP 58:17:15 N 014:55:35 E
+DP 58:38:49 N 015:13:18 E
+*
+* Boxholm / height or altitude in ATS clearance
+AC W
+AN Boxholm
+AL GND
+AH FL90
+DP 58:24:06 N 015:17:11 E
+DP 58:16:25 N 015:26:48 E
+DP 58:02:17 N 015:19:43 E
+DP 58:08:10 N 014:51:35 E
+DP 58:14:29 N 014:53:19 E
+DP 58:17:15 N 014:55:35 E
+DP 58:21:20 N 015:13:25 E
+DP 58:24:06 N 015:17:11 E
+*
+* Kisa / height or altitude in ATS clearance
+AC W
+AN Kisa
+AL GND
+AH FL90
+DP 58:16:25 N 015:26:48 E
+DP 58:10:03 N 015:47:23 E
+DP 57:56:49 N 015:45:17 E
+DP 58:02:17 N 015:19:43 E
+DP 58:16:25 N 015:26:48 E
+*
+* 32 Nord / height or altitude in ATS clearance
+AC W
+AN 32 Nord
+AL 490m MSL
+AH FL90
+DP 58:26:05 N 015:09:50 E
+DP 58:20:19 N 015:08:56 E
+DP 58:17:15 N 014:55:35 E
+DP 58:24:24 N 015:01:24 E
+DP 58:23:30 N 015:05:36 E
+DP 58:26:05 N 015:09:50 E
+*
+* 32 Mitt / height or altitude in ATS clearance
+AC W
+AN 32 Mitt
+AL 490m MSL
+AH FL90
+DP 58:20:19 N 015:08:56 E
+DP 58:12:16 N 015:07:43 E
+DP 58:11:19 N 014:52:27 E
+DP 58:14:29 N 014:53:19 E
+DP 58:17:15 N 014:55:35 E
+DP 58:20:19 N 015:08:56 E
+*
+* 32 Syd / height or altitude in ATS clearance
+AC W
+AN 32 Syd
+AL 490m MSL
+AH FL90
+DP 58:12:16 N 015:07:43 E
+DP 58:05:02 N 015:06:37 E
+DP 58:08:10 N 014:51:35 E
+DP 58:11:19 N 014:52:27 E
+DP 58:12:16 N 015:07:43 E
+*
+* Sonstorp / height or altitude in ATS clearance
+AC W
+AN Sonstorp
+AL 490m MSL
+AH FL90
+DP 58:45:06 N 015:38:45 E
+DP 58:43:30 N 015:41:20 E
+DP 58:40:23 N 015:33:15 E
+DP 58:42:56 N 015:27:26 E
+DP 58:45:06 N 015:38:45 E
+*
+* Lotorp / height or altitude in ATS clearance
+AC W
+AN Lotorp
+AL 490m MSL
+AH FL90
+DP 58:46:40 N 015:47:00 E
+DP 58:44:00 N 015:50:00 E
+DP 58:38:40 N 015:37:15 E
+DP 58:42:56 N 015:27:26 E
+DP 58:46:40 N 015:47:00 E
+*
+* Kvarn / height or altitude in ATS clearance
+AC W
+AN Kvarn
+AL 490m MSL
+AH FL90
+DP 58:42:56 N 015:27:26 E
+DP 58:38:40 N 015:37:15 E
+DP 58:35:27 N 015:32:00 E
+DP 58:34:00 N 015:16:40 E
+DP 58:38:49 N 015:13:18 E
+DP 58:40:28 N 015:14:41 E
+DP 58:42:56 N 015:27:26 E
+*
+* Tolskepp / height or altitude in ATS clearance
+AC W
+AN Tolskepp
+AL 490m MSL
+AH FL90
+DP 58:44:00 N 015:50:00 E
+DP 58:31:48 N 015:47:17 E
+DP 58:32:02 N 015:35:16 E
+DP 58:34:00 N 015:16:40 E
+DP 58:35:27 N 015:32:00 E
+DP 58:38:40 N 015:37:15 E
+DP 58:44:00 N 015:50:00 E
+*
+********************************************************************************
+*                                                                              *
+* Other Regulated Airspace                                                     *
+*                                                                              *
+********************************************************************************
+*
+* Area Koster - Coordinates (border) via eCharts - ATS delegated to ACC Oslo
+AC C
+AN Area Koster
+AL 1370m MSL
+AH FL115
+DP 59:06:52 N 011:20:23 E
+DP 59:06:49 N 011:20:35 E
+DP 59:06:07 N 011:21:43 E
+DP 59:05:57 N 011:22:01 E
+DP 59:05:45 N 011:22:16 E
+DP 59:04:22 N 011:23:33 E
+DP 59:03:28 N 011:24:07 E
+DP 59:02:27 N 011:24:48 E
+DP 59:02:22 N 011:24:54 E
+DP 59:02:14 N 011:25:06 E
+DP 59:02:10 N 011:25:10 E
+DP 59:01:48 N 011:25:39 E
+DP 59:01:43 N 011:25:49 E
+DP 59:00:58 N 011:26:24 E
+DP 59:00:10 N 011:27:11 E
+DP 58:59:54 N 011:27:27 E
+DP 58:59:28 N 011:27:53 E
+DP 58:59:08 N 011:27:14 E
+DP 58:58:23 N 011:27:45 E
+DP 58:57:09 N 011:27:35 E
+DP 58:56:00 N 011:27:49 E
+DP 58:55:00 N 011:27:23 E
+DP 58:53:23 N 011:27:22 E
+DP 58:53:18 N 011:27:27 E
+DP 58:53:45 N 011:15:25 E
+DP 58:50:50 N 010:43:47 E
+DP 58:43:58 N 010:42:03 E
+DP 58:42:33 N 010:38:53 E
+DP 58:41:49 N 010:34:13 E
+DP 58:53:32 N 010:38:20 E
+DP 58:54:50 N 010:45:20 E
+DP 58:56:33 N 010:55:01 E
+DP 58:56:40 N 010:55:32 E
+DP 58:57:37 N 010:59:02 E
+DP 58:57:43 N 010:59:33 E
+DP 58:58:10 N 011:01:52 E
+DP 58:58:21 N 011:02:46 E
+DP 58:58:29 N 011:03:23 E
+DP 58:58:30 N 011:03:33 E
+DP 58:58:34 N 011:03:49 E
+DP 58:58:39 N 011:04:00 E
+DP 58:58:49 N 011:04:18 E
+DP 58:59:07 N 011:04:51 E
+DP 58:59:08 N 011:04:54 E
+DP 58:59:26 N 011:05:29 E
+DP 59:00:35 N 011:06:45 E
+DP 59:00:49 N 011:07:02 E
+DP 59:01:07 N 011:07:10 E
+DP 59:04:39 N 011:09:12 E
+DP 59:04:45 N 011:09:22 E
+DP 59:05:13 N 011:13:14 E
+DP 59:05:17 N 011:13:40 E
+DP 59:05:28 N 011:14:24 E
+DP 59:05:37 N 011:14:53 E
+DP 59:05:48 N 011:15:35 E
+DP 59:05:52 N 011:16:07 E
+DP 59:05:56 N 011:17:10 E
+DP 59:05:58 N 011:17:20 E
+DP 59:06:10 N 011:17:46 E
+DP 59:06:22 N 011:18:09 E
+DP 59:06:40 N 011:19:23 E
+DP 59:06:50 N 011:20:10 E
+DP 59:06:52 N 011:20:23 E
+*
+* Area Orje1 - Coordinates (border) via eCharts - ATS delegated to ACC Oslo
+AC C
+AN Area Orje1
+AL 1980m MSL
+AH FL215
+DP 59:54:02 N 011:59:03 E
+DP 59:53:56 N 011:59:09 E
+DP 59:53:28 N 012:01:27 E
+DP 59:53:10 N 012:03:12 E
+DP 59:53:26 N 012:05:56 E
+DP 59:37:40 N 011:53:40 E
+DP 59:31:05 N 011:43:31 E
+DP 59:35:22 N 011:41:28 E
+DP 59:36:32 N 011:41:53 E
+DP 59:37:21 N 011:43:00 E
+DP 59:37:32 N 011:43:14 E
+DP 59:38:35 N 011:46:52 E
+DP 59:38:54 N 011:51:21 E
+DP 59:39:10 N 011:51:45 E
+DP 59:39:45 N 011:52:13 E
+DP 59:40:21 N 011:52:31 E
+DP 59:40:59 N 011:52:42 E
+DP 59:41:36 N 011:53:21 E
+DP 59:41:40 N 011:55:53 E
+DP 59:41:41 N 011:56:25 E
+DP 59:41:45 N 011:56:28 E
+DP 59:41:49 N 011:56:27 E
+DP 59:41:52 N 011:56:30 E
+DP 59:41:55 N 011:56:35 E
+DP 59:41:58 N 011:56:38 E
+DP 59:42:01 N 011:56:37 E
+DP 59:42:02 N 011:56:31 E
+DP 59:42:00 N 011:56:26 E
+DP 59:42:01 N 011:56:18 E
+DP 59:42:07 N 011:56:15 E
+DP 59:42:14 N 011:56:18 E
+DP 59:42:20 N 011:56:18 E
+DP 59:42:25 N 011:56:16 E
+DP 59:42:30 N 011:56:16 E
+DP 59:42:33 N 011:56:16 E
+DP 59:42:36 N 011:56:10 E
+DP 59:42:39 N 011:56:04 E
+DP 59:42:42 N 011:56:04 E
+DP 59:42:47 N 011:56:09 E
+DP 59:42:51 N 011:56:12 E
+DP 59:42:54 N 011:56:12 E
+DP 59:42:58 N 011:56:12 E
+DP 59:43:06 N 011:56:13 E
+DP 59:43:26 N 011:56:13 E
+DP 59:43:33 N 011:56:13 E
+DP 59:43:36 N 011:56:14 E
+DP 59:43:37 N 011:56:20 E
+DP 59:43:40 N 011:56:25 E
+DP 59:43:45 N 011:56:22 E
+DP 59:43:45 N 011:56:14 E
+DP 59:43:47 N 011:56:07 E
+DP 59:43:49 N 011:56:01 E
+DP 59:43:52 N 011:56:00 E
+DP 59:43:54 N 011:56:01 E
+DP 59:43:58 N 011:56:01 E
+DP 59:44:00 N 011:56:01 E
+DP 59:44:03 N 011:55:59 E
+DP 59:44:06 N 011:55:58 E
+DP 59:44:15 N 011:56:01 E
+DP 59:44:21 N 011:56:01 E
+DP 59:44:26 N 011:55:57 E
+DP 59:44:30 N 011:55:48 E
+DP 59:44:33 N 011:55:43 E
+DP 59:44:39 N 011:55:38 E
+DP 59:44:49 N 011:55:32 E
+DP 59:44:58 N 011:55:28 E
+DP 59:45:05 N 011:55:29 E
+DP 59:45:09 N 011:55:31 E
+DP 59:45:13 N 011:55:32 E
+DP 59:45:19 N 011:55:40 E
+DP 59:45:33 N 011:55:57 E
+DP 59:45:37 N 011:55:58 E
+DP 59:45:39 N 011:55:55 E
+DP 59:45:41 N 011:55:47 E
+DP 59:45:43 N 011:55:46 E
+DP 59:45:45 N 011:55:48 E
+DP 59:45:47 N 011:55:54 E
+DP 59:45:53 N 011:55:55 E
+DP 59:46:01 N 011:55:56 E
+DP 59:46:08 N 011:55:56 E
+DP 59:46:15 N 011:55:52 E
+DP 59:46:22 N 011:55:50 E
+DP 59:46:28 N 011:55:50 E
+DP 59:46:44 N 011:55:41 E
+DP 59:46:55 N 011:55:37 E
+DP 59:47:07 N 011:55:34 E
+DP 59:47:25 N 011:55:35 E
+DP 59:47:36 N 011:55:32 E
+DP 59:47:39 N 011:55:30 E
+DP 59:47:43 N 011:55:25 E
+DP 59:47:45 N 011:55:18 E
+DP 59:47:46 N 011:55:15 E
+DP 59:47:52 N 011:55:05 E
+DP 59:47:58 N 011:54:53 E
+DP 59:48:05 N 011:54:40 E
+DP 59:48:12 N 011:54:33 E
+DP 59:48:16 N 011:54:26 E
+DP 59:48:23 N 011:54:22 E
+DP 59:48:36 N 011:54:17 E
+DP 59:48:41 N 011:54:17 E
+DP 59:48:44 N 011:54:11 E
+DP 59:48:47 N 011:54:05 E
+DP 59:48:49 N 011:53:58 E
+DP 59:48:53 N 011:53:49 E
+DP 59:48:59 N 011:53:42 E
+DP 59:49:02 N 011:53:37 E
+DP 59:49:17 N 011:53:24 E
+DP 59:49:24 N 011:53:14 E
+DP 59:49:28 N 011:53:07 E
+DP 59:49:31 N 011:53:00 E
+DP 59:49:35 N 011:52:50 E
+DP 59:49:38 N 011:52:44 E
+DP 59:49:42 N 011:52:32 E
+DP 59:49:44 N 011:52:15 E
+DP 59:49:45 N 011:52:08 E
+DP 59:49:46 N 011:51:57 E
+DP 59:49:47 N 011:51:45 E
+DP 59:49:48 N 011:51:31 E
+DP 59:49:50 N 011:51:17 E
+DP 59:49:57 N 011:51:02 E
+DP 59:50:14 N 011:50:35 E
+DP 59:50:21 N 011:50:30 E
+DP 59:50:29 N 011:50:25 E
+DP 59:50:31 N 011:50:29 E
+DP 59:50:33 N 011:50:39 E
+DP 59:50:36 N 011:50:48 E
+DP 59:50:39 N 011:50:59 E
+DP 59:50:40 N 011:51:05 E
+DP 59:50:40 N 011:51:08 E
+DP 59:50:41 N 011:51:15 E
+DP 59:50:43 N 011:51:21 E
+DP 59:50:47 N 011:51:30 E
+DP 59:50:49 N 011:51:34 E
+DP 59:50:50 N 011:51:41 E
+DP 59:50:52 N 011:51:47 E
+DP 59:50:56 N 011:51:56 E
+DP 59:50:58 N 011:52:07 E
+DP 59:51:01 N 011:52:16 E
+DP 59:51:06 N 011:52:24 E
+DP 59:51:09 N 011:52:30 E
+DP 59:51:12 N 011:52:38 E
+DP 59:51:14 N 011:52:45 E
+DP 59:51:17 N 011:52:51 E
+DP 59:51:25 N 011:53:03 E
+DP 59:51:28 N 011:53:08 E
+DP 59:51:30 N 011:53:12 E
+DP 59:51:33 N 011:53:12 E
+DP 59:51:39 N 011:53:09 E
+DP 59:51:42 N 011:53:06 E
+DP 59:51:46 N 011:53:04 E
+DP 59:51:48 N 011:52:57 E
+DP 59:51:53 N 011:52:57 E
+DP 59:51:57 N 011:52:54 E
+DP 59:51:59 N 011:52:53 E
+DP 59:52:03 N 011:52:50 E
+DP 59:52:07 N 011:52:53 E
+DP 59:52:11 N 011:52:57 E
+DP 59:52:16 N 011:53:00 E
+DP 59:52:19 N 011:53:08 E
+DP 59:52:20 N 011:53:17 E
+DP 59:52:19 N 011:53:29 E
+DP 59:52:18 N 011:53:37 E
+DP 59:52:17 N 011:53:40 E
+DP 59:52:16 N 011:53:44 E
+DP 59:52:17 N 011:53:50 E
+DP 59:52:20 N 011:53:54 E
+DP 59:52:19 N 011:54:04 E
+DP 59:52:19 N 011:54:41 E
+DP 59:52:22 N 011:54:58 E
+DP 59:52:26 N 011:55:09 E
+DP 59:52:29 N 011:55:13 E
+DP 59:52:33 N 011:55:15 E
+DP 59:52:40 N 011:55:13 E
+DP 59:52:51 N 011:55:11 E
+DP 59:52:55 N 011:55:14 E
+DP 59:53:00 N 011:55:23 E
+DP 59:53:08 N 011:55:39 E
+DP 59:53:11 N 011:55:52 E
+DP 59:53:13 N 011:56:01 E
+DP 59:53:26 N 011:56:40 E
+DP 59:54:02 N 011:59:03 E
+*
+* Area L2 - Coordinates (border) via eCharts - ATS delegated to APP København
+AC C
+AN Area L2
+AL 760m MSL
+AH FL195
+DP 56:01:58 N 012:39:22 E
+DP 56:01:58 N 012:40:46 E
+DP 55:59:58 N 012:43:56 E
+DP 55:58:34 N 012:51:56 E
+DP 55:43:58 N 013:06:56 E
+DP 55:14:58 N 012:59:56 E
+DP 55:14:02 N 012:41:32 E
+DP 55:20:12 N 012:38:27 E
+DP 55:22:49 N 012:37:39 E
+DP 55:25:55 N 012:36:44 E
+DP 55:29:19 N 012:42:56 E
+DP 55:32:25 N 012:43:48 E
+DP 55:33:54 N 012:46:52 E
+DP 55:36:49 N 012:52:55 E
+DP 55:38:37 N 012:53:45 E
+DP 55:41:55 N 012:50:50 E
+DP 55:46:48 N 012:45:34 E
+DP 55:49:35 N 012:42:33 E
+DP 55:50:00 N 012:42:02 E
+DP 55:50:13 N 012:41:53 E
+DP 55:50:20 N 012:41:51 E
+DP 55:52:16 N 012:41:20 E
+DP 55:52:40 N 012:41:07 E
+DP 55:53:29 N 012:40:44 E
+DP 55:53:50 N 012:40:24 E
+DP 55:54:23 N 012:39:44 E
+DP 55:55:16 N 012:38:58 E
+DP 55:55:34 N 012:38:44 E
+DP 55:56:22 N 012:38:49 E
+DP 56:00:27 N 012:39:09 E
+DP 56:01:58 N 012:39:22 E
+*
+********************************************************************************
+*                                                                              *
+* Various TIA/TIZ                                                              *
+*                                                                              *
+********************************************************************************
+*
+* Arvidsjaur TIA a
+AC E
+AN Arvidsjaur TIA a
+AL 980m MSL
+AH 1520m MSL
+DP 65:52:44 N 018:51:23 E
+DP 65:41:07 N 019:27:19 E
+DP 65:28:18 N 019:03:08 E
+DP 65:39:52 N 018:27:10 E
+DP 65:52:44 N 018:51:23 E
+*
+* Arvidsjaur TIA b
+AC E
+AN Arvidsjaur TIA b
+AL 820m MSL
+AH 1520m MSL
+DP 65:41:07 N 019:27:19 E
+DP 65:28:58 N 020:03:59 E
+DP 65:15:02 N 019:43:16 E
+DP 65:28:18 N 019:03:08 E
+DP 65:41:07 N 019:27:19 E
+*
+* Arvidsjaur TIZ
+AC F
+AN Arvidsjaur TIZ
+AL GND
+AH 980m MSL
+DP 65:43:59 N 018:57:31 E
+DP 65:42:22 N 019:18:38 E
+DP 65:39:58 N 019:25:07 E
+DP 65:35:54 N 019:33:36 E
+DP 65:29:35 N 019:42:51 E
+DP 65:26:16 N 019:36:29 E
+DP 65:27:19 N 019:23:21 E
+DP 65:31:02 N 019:08:14 E
+DP 65:41:02 N 018:51:57 E
+DP 65:43:59 N 018:57:31 E
+*
+* Eskilstuna TIA
+AC E
+AN Eskilstuna TIA
+AL 460m MSL
+AH 1370m MSL
+DP 59:36:23 N 016:37:24 E
+DP 59:36:17 N 016:45:34 E
+DP 59:30:44 N 016:51:47 E
+DP 59:24:31 N 016:55:45 E
+DP 59:18:12 N 016:52:09 E
+DP 59:15:03 N 016:50:22 E
+DP 59:13:01 N 016:51:43 E
+DP 59:05:49 N 016:47:21 E
+DP 59:05:38 N 016:38:40 E
+DP 59:12:03 N 016:34:19 E
+DP 59:30:06 N 016:33:06 E
+DP 59:36:23 N 016:37:24 E
+*
+* Eskilstuna TIZ
+AC F
+AN Eskilstuna TIZ
+AL GND
+AH 460m MSL
+DP 59:27:55 N 016:49:12 E
+DP 59:23:34 N 016:50:59 E
+DP 59:18:12 N 016:52:09 E
+DP 59:09:43 N 016:47:22 E
+DP 59:09:33 N 016:39:41 E
+DP 59:16:47 N 016:34:11 E
+DP 59:24:18 N 016:34:50 E
+DP 59:27:40 N 016:35:15 E
+DP 59:27:55 N 016:49:12 E
+*
+* Gällivare TIA a
+AC E
+AN Gällivare TIA a
+AL 850m MSL
+AH 1520m MSL
+DP 67:19:10 N 020:22:25 E
+DP 67:14:42 N 020:25:57 E
+DP 67:13:08 N 020:49:46 E
+DP 67:17:30 N 021:02:25 E
+DP 67:16:03 N 021:11:15 E
+DP 67:00:50 N 021:49:07 E
+DP 66:50:47 N 021:29:06 E
+DP 66:57:35 N 020:49:25 E
+DP 67:04:51 N 020:29:20 E
+DP 67:10:37 N 020:13:10 E
+DP 67:14:02 N 020:14:20 E
+DP 67:19:10 N 020:22:25 E
+*
+* Gällivare TIA b
+AC E
+AN Gällivare TIA b
+AL 940m MSL
+AH 1520m MSL
+DP 67:19:38 N 020:49:22 E
+DP 67:17:30 N 021:02:25 E
+DP 67:13:08 N 020:49:46 E
+DP 67:14:42 N 020:25:57 E
+DP 67:19:10 N 020:22:25 E
+DP 67:19:38 N 020:49:22 E
+*
+* Gällivare TIZ
+AC F
+AN Gällivare TIZ
+AL GND
+AH 850m MSL
+DP 67:14:42 N 020:25:57 E
+DP 67:13:08 N 020:49:46 E
+DP 67:04:57 N 021:17:00 E
+DP 67:00:29 N 021:10:49 E
+DP 67:04:51 N 020:29:20 E
+DP 67:11:49 N 020:21:47 E
+DP 67:14:42 N 020:25:57 E
+*
+* Hagfors TIA
+AC E
+AN Hagfors TIA
+AL 700m MSL
+AH 1520m MSL
+DP 60:19:13 N 013:44:39 E
+DP 59:44:42 N 013:48:26 E
+DP 59:43:59 N 013:23:49 E
+DP 60:18:30 N 013:19:36 E
+DP 60:19:13 N 013:44:39 E
+*
+* Hagfors TIZ
+AC F
+AN Hagfors TIZ
+AL GND
+AH 700m MSL
+DP 60:10:24 N 013:37:05 E
+DP 60:01:32 N 013:44:06 E
+DP 59:53:26 N 013:39:18 E
+DP 59:53:11 N 013:30:58 E
+DP 60:01:00 N 013:25:26 E
+DP 60:10:12 N 013:30:03 E
+DP 60:10:24 N 013:37:05 E
+*
+* Hemavan TIA
+AC E
+AN Hemavan TIA
+AL 300m GND
+AH FL95
+DP 66:07:53 N 014:47:37 E
+DP 66:01:15 N 015:03:22 E
+DP 65:35:31 N 015:41:32 E
+DP 65:29:27 N 015:11:54 E
+DP 65:46:52 N 014:44:13 E
+DP 65:58:20 N 014:34:59 E
+DP 66:05:13 N 014:33:41 E
+DP 66:07:53 N 014:47:37 E
+*
+* Hemavan TIZ
+AC F
+AN Hemavan TIZ
+AL GND
+AH 300m GND
+DP 65:56:03 N 015:03:08 E
+DP 65:38:44 N 015:30:53 E
+DP 65:34:07 N 015:09:13 E
+DP 65:52:35 N 014:46:59 E
+DP 65:56:03 N 015:03:08 E
+*
+* Kramfors TIA
+AC E
+AN Kramfors TIA
+AL 730m MSL
+AH 1520m MSL
+DP 63:19:57 N 017:58:31 E
+DP 62:58:50 N 018:03:39 E
+DP 62:43:44 N 018:01:33 E
+DP 62:42:50 N 017:46:29 E
+DP 62:45:07 N 017:41:11 E
+DP 63:01:20 N 017:33:51 E
+DP 63:17:38 N 017:26:20 E
+DP 63:19:57 N 017:58:31 E
+*
+* Kramfors TIZ
+AC F
+AN Kramfors TIZ
+AL GND
+AH 730m MSL
+DP 63:12:07 N 017:47:10 E
+DP 63:03:58 N 017:58:49 E
+DP 62:52:35 N 017:53:02 E
+DP 62:52:06 N 017:45:38 E
+DP 63:03:45 N 017:35:43 E
+DP 63:11:29 N 017:38:39 E
+DP 63:12:07 N 017:47:10 E
+*
+* Lycksele TIA
+AC E
+AN Lycksele TIA
+AL 820m MSL
+AH 1520m MSL
+DP 64:51:59 N 018:32:40 E
+DP 64:23:41 N 019:22:05 E
+DP 64:13:49 N 018:51:39 E
+DP 64:41:59 N 018:02:02 E
+DP 64:51:59 N 018:32:40 E
+*
+* Lycksele TIZ
+AC F
+AN Lycksele TIZ
+AL GND
+AH 820m MSL
+DP 64:39:11 N 018:34:55 E
+DP 64:36:17 N 018:50:57 E
+DP 64:25:39 N 018:59:26 E
+DP 64:23:58 N 018:54:10 E
+DP 64:30:37 N 018:33:15 E
+DP 64:37:58 N 018:31:04 E
+DP 64:39:11 N 018:34:55 E
+*
+* Mora TIA
+AC E
+AN Mora TIA
+AL 880m MSL
+AH 1520m MSL
+DP 61:16:01 N 014:31:24 E
+DP 61:00:50 N 014:52:56 E
+DP 60:38:31 N 014:55:04 E
+DP 60:33:12 N 014:36:58 E
+DP 60:54:29 N 014:10:41 E
+DP 61:13:02 N 014:13:17 E
+DP 61:16:01 N 014:31:24 E
+*
+* Mora TIZ
+AC F
+AN Mora TIZ
+AL GND
+AH 880m MSL
+DP 61:09:51 N 014:25:55 E
+DP 60:59:39 N 014:41:15 E
+DP 60:45:48 N 014:45:19 E
+DP 60:44:00 N 014:34:40 E
+DP 60:55:55 N 014:19:35 E
+DP 61:08:38 N 014:18:34 E
+DP 61:09:51 N 014:25:55 E
+*
+* Pajala TIA
+AC E
+AN Pajala TIA
+AL 610m MSL
+AH 1520m MSL
+DP 67:28:31 N 022:36:05 E
+DP 67:16:50 N 023:32:37 E
+DP 67:10:12 N 023:32:49 E
+DP 67:04:11 N 023:40:10 E
+DP 66:58:09 N 023:31:42 E
+DP 67:13:50 N 022:16:08 E
+DP 67:28:31 N 022:36:05 E
+*
+* Pajala TIZ
+AC F
+AN Pajala TIZ
+AL GND
+AH 610m MSL
+DP 67:20:41 N 023:09:01 E
+DP 67:13:51 N 023:26:21 E
+DP 67:08:47 N 023:19:15 E
+DP 67:09:19 N 022:56:25 E
+DP 67:17:35 N 022:38:39 E
+DP 67:20:03 N 022:41:23 E
+DP 67:20:41 N 023:09:01 E
+*
+* Sveg TIA
+AC E
+AN Sveg TIA
+AL 1070m MSL
+AH 1830m MSL
+DP 62:12:17 N 013:48:17 E
+DP 62:12:16 N 015:02:12 E
+DP 61:51:54 N 015:01:46 E
+DP 61:51:55 N 013:48:41 E
+DP 62:12:17 N 013:48:17 E
+*
+* Sveg TIZ
+AC F
+AN Sveg TIZ
+AL GND
+AH 1070m MSL
+DP 62:07:42 N 014:24:24 E
+DP 62:04:14 N 014:44:38 E
+DP 62:02:24 N 014:44:49 E
+DP 61:58:00 N 014:25:24 E
+DP 62:00:51 N 014:05:47 E
+DP 62:03:52 N 014:05:28 E
+DP 62:07:42 N 014:24:24 E
+*
+*Torsby TIA a
+AC E
+AN Torsby TIA a
+AL 790m MSL
+AH 1520m MSL
+DP 60:26:32 N 012:53:48 E
+DP 60:18:32 N 013:06:52 E
+DP 60:12:21 N 013:11:56 E
+DP 60:07:51 N 012:50:04 E
+DP 60:23:09 N 012:37:18 E
+DP 60:26:32 N 012:53:48 E
+*
+*Torsby TIA b
+AC E
+AN Torsby TIA b
+AL 640m MSL
+AH 1520m MSL
+DP 60:12:21 N 013:11:56 E
+DP 60:07:12 N 013:16:07 E
+DP 59:56:37 N 013:18:24 E
+DP 59:53:16 N 013:02:01 E
+DP 60:07:51 N 012:50:04 E
+DP 60:12:21 N 013:11:56 E
+*
+*Torsby TIZ
+AC F
+AN Torsby TIZ
+AL GND
+AH 790m MSL
+DP 60:18:36 N 012:54:36 E
+DP 60:10:47 N 013:04:16 E
+DP 60:03:08 N 013:08:22 E
+DP 60:01:54 N 013:02:15 E
+DP 60:08:43 N 012:54:14 E
+DP 60:17:41 N 012:50:08 E
+DP 60:18:36 N 012:54:36 E
+*
+* Vilhelmina TIA
+AC E
+AN Vilhelmina TIA
+AL 980m MSL
+AH 1520m MSL
+DP 64:48:29 N 016:11:51 E
+DP 64:40:12 N 017:38:15 E
+DP 64:21:15 N 017:27:40 E
+DP 64:29:33 N 016:01:51 E
+DP 64:48:29 N 016:11:51 E
+*
+* Vilhelmina TIZ
+AC F
+AN Vilhelmina TIZ
+AL GND
+AH 980m MSL
+DP 64:39:40 N 016:31:53 E
+DP 64:39:38 N 016:52:31 E
+DP 64:35:52 N 017:11:06 E
+DP 64:30:07 N 017:07:55 E
+DP 64:30:09 N 016:47:38 E
+DP 64:33:57 N 016:28:50 E
+DP 64:39:40 N 016:31:53 E
+*
+********************************************************************************
+*                                                                              *
+* Restricted Areas                                                             *
+*                                                                              *
+********************************************************************************
+*
+* R1 ESRANGE - Coordinates (border) via eCharts
+AC R
+AN R1 ESRANGE
+AL GND
+AH UNL
+DP 69:03:36 N 020:32:55 E
+DP 69:03:11 N 020:34:43 E
+DP 69:03:12 N 020:35:16 E
+DP 69:03:03 N 020:35:53 E
+DP 69:02:44 N 020:37:55 E
+DP 69:02:36 N 020:39:21 E
+DP 69:02:34 N 020:41:00 E
+DP 69:02:40 N 020:42:18 E
+DP 69:02:21 N 020:43:23 E
+DP 69:02:12 N 020:44:30 E
+DP 69:02:06 N 020:45:57 E
+DP 69:01:50 N 020:46:52 E
+DP 69:01:37 N 020:47:17 E
+DP 69:01:20 N 020:48:12 E
+DP 69:01:01 N 020:48:43 E
+DP 69:00:47 N 020:48:56 E
+DP 69:00:33 N 020:49:00 E
+DP 69:00:17 N 020:49:25 E
+DP 68:59:51 N 020:50:01 E
+DP 68:59:29 N 020:51:02 E
+DP 68:59:16 N 020:51:57 E
+DP 68:59:14 N 020:52:37 E
+DP 68:58:14 N 020:54:27 E
+DP 68:57:43 N 020:54:46 E
+DP 68:57:26 N 020:54:42 E
+DP 68:56:50 N 020:53:41 E
+DP 68:56:27 N 020:53:24 E
+DP 68:56:35 N 020:52:16 E
+DP 68:56:32 N 020:51:43 E
+DP 68:56:14 N 020:50:48 E
+DP 68:56:02 N 020:50:47 E
+DP 68:55:28 N 020:51:11 E
+DP 68:55:16 N 020:52:15 E
+DP 68:55:05 N 020:52:49 E
+DP 68:54:20 N 020:53:40 E
+DP 68:54:01 N 020:54:11 E
+DP 68:53:50 N 020:53:16 E
+DP 68:53:49 N 020:52:47 E
+DP 68:53:36 N 020:52:54 E
+DP 68:53:31 N 020:54:03 E
+DP 68:53:50 N 020:55:05 E
+DP 68:53:55 N 020:56:03 E
+DP 68:53:48 N 020:56:35 E
+DP 68:53:50 N 020:57:19 E
+DP 68:53:41 N 020:57:28 E
+DP 68:53:29 N 020:57:42 E
+DP 68:53:35 N 020:58:13 E
+DP 68:53:33 N 020:58:51 E
+DP 68:53:49 N 020:59:25 E
+DP 68:53:46 N 020:59:53 E
+DP 68:53:14 N 021:01:37 E
+DP 68:52:58 N 021:01:45 E
+DP 68:52:54 N 021:02:50 E
+DP 68:52:20 N 021:04:28 E
+DP 68:51:52 N 021:04:48 E
+DP 68:51:29 N 021:06:51 E
+DP 68:51:14 N 021:07:37 E
+DP 68:50:56 N 021:07:55 E
+DP 68:50:40 N 021:08:40 E
+DP 68:50:24 N 021:08:38 E
+DP 68:50:07 N 021:09:43 E
+DP 68:49:40 N 021:11:03 E
+DP 68:49:27 N 021:11:14 E
+DP 68:49:18 N 021:11:59 E
+DP 68:49:01 N 021:12:49 E
+DP 68:48:44 N 021:14:19 E
+DP 68:48:14 N 021:15:02 E
+DP 68:47:55 N 021:15:12 E
+DP 68:47:32 N 021:15:43 E
+DP 68:47:11 N 021:15:46 E
+DP 68:46:36 N 021:16:42 E
+DP 68:46:01 N 021:17:35 E
+DP 68:45:40 N 021:18:23 E
+DP 68:45:36 N 021:19:48 E
+DP 68:45:54 N 021:21:01 E
+DP 68:46:01 N 021:22:01 E
+DP 68:45:51 N 021:23:28 E
+DP 68:45:36 N 021:23:33 E
+DP 68:45:26 N 021:24:05 E
+DP 68:44:54 N 021:24:41 E
+DP 68:44:18 N 021:24:26 E
+DP 68:44:03 N 021:24:28 E
+DP 68:43:51 N 021:24:52 E
+DP 68:43:28 N 021:24:39 E
+DP 68:42:57 N 021:25:21 E
+DP 68:42:37 N 021:24:48 E
+DP 68:42:19 N 021:25:19 E
+DP 68:42:04 N 021:25:24 E
+DP 68:41:49 N 021:25:14 E
+DP 68:41:24 N 021:26:14 E
+DP 68:41:10 N 021:27:31 E
+DP 68:40:56 N 021:27:58 E
+DP 68:40:55 N 021:28:31 E
+DP 68:40:37 N 021:30:05 E
+DP 68:40:32 N 021:30:36 E
+DP 68:40:39 N 021:31:19 E
+DP 68:40:33 N 021:31:38 E
+DP 68:40:32 N 021:33:47 E
+DP 68:40:28 N 021:34:02 E
+DP 68:40:16 N 021:34:19 E
+DP 68:40:06 N 021:35:05 E
+DP 68:40:00 N 021:36:30 E
+DP 68:39:47 N 021:37:23 E
+DP 68:39:26 N 021:37:23 E
+DP 68:39:16 N 021:37:49 E
+DP 68:39:13 N 021:38:13 E
+DP 68:39:02 N 021:38:32 E
+DP 68:38:58 N 021:39:11 E
+DP 68:38:49 N 021:39:11 E
+DP 68:38:41 N 021:39:34 E
+DP 68:38:23 N 021:39:58 E
+DP 68:38:05 N 021:41:04 E
+DP 68:38:01 N 021:41:14 E
+DP 68:37:54 N 021:41:52 E
+DP 68:37:30 N 021:42:36 E
+DP 68:37:12 N 021:42:35 E
+DP 68:37:04 N 021:42:45 E
+DP 68:36:57 N 021:42:11 E
+DP 68:36:50 N 021:41:58 E
+DP 68:36:33 N 021:41:56 E
+DP 68:35:56 N 021:42:00 E
+DP 68:35:43 N 021:42:13 E
+DP 68:35:40 N 021:42:41 E
+DP 68:35:27 N 021:42:59 E
+DP 68:35:23 N 021:43:58 E
+DP 68:35:08 N 021:46:29 E
+DP 68:35:13 N 021:47:58 E
+DP 68:35:21 N 021:48:26 E
+DP 68:35:23 N 021:48:51 E
+DP 68:35:21 N 021:49:34 E
+DP 68:35:27 N 021:50:04 E
+DP 68:35:28 N 021:50:28 E
+DP 68:35:24 N 021:50:52 E
+DP 68:35:19 N 021:51:46 E
+DP 68:35:15 N 021:51:54 E
+DP 68:35:05 N 021:51:47 E
+DP 68:35:06 N 021:53:02 E
+DP 68:34:58 N 021:53:38 E
+DP 68:34:44 N 021:54:20 E
+DP 68:34:31 N 021:54:21 E
+DP 68:34:10 N 021:55:14 E
+DP 68:34:04 N 021:55:42 E
+DP 68:33:25 N 021:56:43 E
+DP 68:33:08 N 021:57:52 E
+DP 68:33:02 N 021:58:10 E
+DP 68:32:47 N 021:58:15 E
+DP 68:32:30 N 021:58:50 E
+DP 68:32:09 N 021:59:17 E
+DP 68:31:56 N 021:59:35 E
+DP 68:17:45 N 021:46:12 E
+DP 67:59:24 N 021:27:54 E
+DP 67:47:24 N 021:16:13 E
+DP 67:47:24 N 020:54:43 E
+DP 67:59:24 N 020:48:43 E
+DP 68:21:21 N 019:55:16 E
+DP 68:23:17 N 019:58:40 E
+DP 68:24:08 N 020:00:40 E
+DP 68:29:27 N 020:13:35 E
+DP 68:31:51 N 020:01:33 E
+DP 68:33:29 N 019:56:15 E
+DP 68:35:28 N 020:03:08 E
+DP 68:39:57 N 020:12:10 E
+DP 68:44:25 N 020:16:25 E
+DP 68:48:08 N 020:20:09 E
+DP 68:51:20 N 020:19:18 E
+DP 68:55:34 N 020:18:23 E
+DP 68:57:22 N 020:14:16 E
+DP 68:58:53 N 020:11:17 E
+DP 69:02:45 N 020:03:36 E
+DP 69:03:36 N 020:32:55 E
+*
+* R1A ESRANGE
+AC R
+AN R1A ESRANGE
+AL GND
+AH UNL
+DP 67:59:24 N 020:48:43 E
+DP 67:59:24 N 021:27:54 E
+DP 67:47:24 N 021:16:13 E
+DP 67:47:24 N 020:54:43 E
+DP 67:59:24 N 020:48:43 E
+*
+* R2 VIDSEL
+*AC R
+*AN R2 VIDSEL
+*AL GND
+*AH UNL
+*DP 66:54:54 N 018:34:45 E
+*DP 66:35:55 N 019:51:44 E
+*DP 66:07:55 N 020:22:44 E
+*DP 65:51:55 N 020:09:44 E
+*DP 65:51:55 N 019:26:45 E
+*DP 66:30:55 N 017:52:46 E
+*DP 66:54:54 N 018:34:45 E
+*
+* R2A VIDSEL
+AC R
+AN R2A VIDSEL
+AL GND
+AH UNL
+DP 66:54:54 N 018:34:45 E
+DP 66:45:27 N 019:13:06 E
+DP 66:09:55 N 020:17:51 E
+DP 66:09:39 N 020:20:51 E
+DP 66:07:55 N 020:22:44 E
+DP 66:07:23 N 020:22:18 E
+DP 66:04:47 N 020:20:09 E
+DP 65:55:23 N 019:18:39 E
+DP 66:30:55 N 017:52:46 E
+DP 66:54:54 N 018:34:45 E
+*
+* R2B VIDSEL
+AC R
+AN R2B VIDSEL
+AL GND
+AH UNL
+DP 66:04:47 N 020:20:09 E
+DP 65:51:55 N 020:09:44 E
+DP 65:51:55 N 019:26:45 E
+DP 65:55:23 N 019:18:39 E
+DP 66:04:47 N 020:20:09 E
+*
+* R2C VIDSEL
+AC R
+AN R2C VIDSEL
+AL GND
+AH UNL
+DP 66:45:27 N 019:13:06 E
+DP 66:35:55 N 019:51:44 E
+DP 66:09:39 N 020:20:51 E
+DP 66:09:55 N 020:17:51 E
+DP 66:45:27 N 019:13:06 E
+*
+* R3 LOWER PART OF RIVER KALIX
+AC R
+AN R3 LOWER PART OF RIVER KALIX
+AL GND
+AH UNL
+DP 66:35:55 N 022:44:43 E
+DP 66:33:55 N 023:15:42 E
+DP 65:57:55 N 023:43:42 E
+DP 65:46:55 N 022:29:43 E
+DP 65:50:55 N 022:26:43 E
+DP 66:19:55 N 022:49:43 E
+DP 66:35:55 N 022:44:43 E
+*
+* R4 BODEN
+AC R
+AN R4 BODEN
+AL GND
+AH UNL
+DP 66:05:55 N 021:24:44 E
+DP 65:52:25 N 022:07:43 E
+DP 65:46:55 N 022:09:43 E
+DP 65:42:55 N 021:48:43 E
+DP 65:49:55 N 021:43:13 E
+DP 65:49:55 N 021:32:44 E
+DP 65:51:55 N 021:24:44 E
+DP 66:00:55 N 021:10:44 E
+DP 66:05:55 N 021:24:44 E
+*
+* R5 BODEN SÖDRA
+*AC R
+*AN R5 BODEN SÖDRA
+*AL GND
+*AH 9750m MSL
+*DP 65:48:35 N 021:36:16 E
+*DP 65:47:25 N 021:39:44 E
+*DP 65:45:25 N 021:41:44 E
+*DP 65:43:55 N 021:36:14 E
+*DP 65:39:55 N 021:33:14 E
+*DP 65:38:25 N 021:18:44 E
+*DP 65:39:55 N 021:12:44 E
+*DP 65:45:25 N 021:18:44 E
+*DP 65:45:55 N 021:30:44 E
+*DP 65:48:35 N 021:36:16 E
+*
+* R5A BODEN SÖDRA
+AC R
+AN R5A BODEN SÖDRA
+AL GND
+AH 9750m MSL
+DP 65:48:35 N 021:36:16 E
+DP 65:47:25 N 021:39:44 E
+DP 65:45:25 N 021:41:44 E
+DP 65:43:55 N 021:36:14 E
+DP 65:38:25 N 021:18:44 E
+DP 65:39:55 N 021:12:44 E
+DP 65:45:25 N 021:18:44 E
+DP 65:45:55 N 021:30:44 E
+DP 65:48:35 N 021:36:16 E
+*
+* R5B BODEN SÖDRA
+AC R
+AN R5B BODEN SÖDRA
+AL GND
+AH 9750m MSL
+DP 65:43:55 N 021:36:14 E
+DP 65:39:55 N 021:33:14 E
+DP 65:38:25 N 021:18:44 E
+DP 65:43:55 N 021:36:14 E
+*
+* R7 UMEÅ
+*AC R
+*AN R7 UMEÅ
+*AL GND
+*AH 3350m MSL
+*DP 63:56:46 N 020:18:15 E
+*DP 63:53:17 N 020:19:11 E
+*DP 63:53:01 N 020:19:15 E
+*DP 63:51:37 N 020:18:13 E
+*DP 63:50:32 N 020:16:41 E
+*DP 63:50:18 N 020:16:21 E
+*DP 63:50:12 N 020:14:51 E
+*DP 63:51:48 N 020:11:39 E
+*DP 63:55:47 N 020:09:57 E
+*DP 63:56:18 N 020:09:44 E
+*DP 63:56:46 N 020:18:15 E
+*
+* R7A UMEÅ
+AC R
+AN R7A UMEÅ
+AL GND
+AH 3350m MSL
+DP 63:55:47 N 020:09:57 E
+DP 63:55:38 N 020:10:33 E
+DP 63:50:32 N 020:16:41 E
+DP 63:50:18 N 020:16:21 E
+DP 63:50:12 N 020:14:51 E
+DP 63:51:48 N 020:11:39 E
+DP 63:55:47 N 020:09:57 E
+*
+* R7B UMEÅ
+AC R
+AN R7B UMEÅ
+AL GND
+AH 3350m MSL
+DP 63:55:38 N 020:10:33 E
+DP 63:53:17 N 020:19:11 E
+DP 63:53:01 N 020:19:15 E
+DP 63:51:37 N 020:18:13 E
+DP 63:50:32 N 020:16:41 E
+DP 63:55:38 N 020:10:33 E
+*
+* R7C UMEÅ
+AC R
+AN R7C UMEÅ
+AL GND
+AH 3350m MSL
+DP 63:56:46 N 020:18:15 E
+DP 63:53:17 N 020:19:11 E
+DP 63:55:38 N 020:10:33 E
+DP 63:55:47 N 020:09:57 E
+DP 63:56:18 N 020:09:44 E
+DP 63:56:46 N 020:18:15 E
+*
+* R8 DAGSÅDALEN
+AC R
+AN R8 DAGSÅDALEN
+AL GND
+AH 8690m MSL
+DP 63:15:56 N 014:44:08 E
+DP 63:14:26 N 014:46:18 E
+DP 63:12:08 N 014:40:48 E
+DP 63:13:42 N 014:39:18 E
+DP 63:15:31 N 014:41:38 E
+DP 63:15:56 N 014:44:08 E
+*
+* R9 SALUBÖLE
+AC R
+AN R9 SALUBÖLE
+AL GND
+AH 6100m MSL
+DP 63:26:59 N 019:15:28 E
+V X=63:26:56 N 019:15:46 E
+DB 63:25:26 N 019:26:03 E, 63:22:12 N 019:18:03 E
+DP 63:26:45 N 019:15:32 E
+DP 63:26:59 N 019:15:28 E
+*
+* R10 TJÄRNMYREN
+AC R
+AN R10 TJÄRNMYREN
+AL GND
+AH 3660m MSL
+DP 63:09:46 N 017:18:47 E
+DP 63:06:56 N 017:24:47 E
+DP 63:05:56 N 017:13:47 E
+DP 63:07:56 N 017:14:37 E
+DP 63:09:46 N 017:18:47 E
+*
+* R11 MOUTH OF ÅNGERMANÄLVEN
+AC R
+AN R11 MOUTH OF ÅNGERMANÄLVEN
+AL GND
+AH UNL
+DP 62:52:26 N 018:04:46 E
+DP 62:42:26 N 018:23:46 E
+DP 62:38:26 N 018:17:46 E
+DP 62:38:26 N 017:57:47 E
+DP 62:49:56 N 018:01:47 E
+DP 62:52:26 N 018:04:46 E
+*
+* R12 STORMYRAN
+AC R
+AN R12 STORMYRAN
+AL GND
+AH 3660m MSL
+DP 63:06:56 N 017:24:47 E
+DP 63:03:00 N 017:25:00 E
+DP 63:02:50 N 017:14:50 E
+DP 63:05:56 N 017:13:47 E
+DP 63:06:56 N 017:24:47 E
+*
+* R13 ÄLVDALEN
+AC R
+AN R13 ÄLVDALEN
+AL GND
+AH 10820m MSL
+DP 61:39:26 N 013:35:53 E
+DP 61:37:19 N 013:58:41 E
+DP 61:32:38 N 014:12:32 E
+DP 61:23:53 N 014:08:24 E
+DP 61:16:22 N 013:46:06 E
+DP 61:19:48 N 013:35:11 E
+DP 61:31:58 N 013:21:26 E
+DP 61:36:27 N 013:27:46 E
+DP 61:39:26 N 013:35:53 E
+*
+* R14 ARCHIPELAGO OF ÖREGRUND
+AC R
+AN R14 ARCHIPELAGO OF ÖREGRUND
+AL GND
+AH UNL
+DP 60:21:57 N 018:36:17 E
+DP 60:21:57 N 018:59:46 E
+DP 60:07:27 N 018:59:47 E
+DP 60:07:27 N 018:46:47 E
+DP 60:10:57 N 018:37:17 E
+DP 60:21:57 N 018:36:17 E
+*
+* R15A VÄDDÖ
+AC R
+AN R15A VÄDDÖ
+AL GND
+AH 12340m MSL
+DP 60:08:16 N 018:50:39 E
+V X=59:56:32 N 018:53:32 E
+DA 12.0, 353, 119
+DP 59:50:38 N 019:13:56 E
+DP 59:56:32 N 018:53:32 E
+DP 60:08:16 N 018:50:39 E
+*
+* R15B VÄDDÖ
+AC R
+AN R15B VÄDDÖ
+AL GND
+AH 1370m MSL
+DP 60:12:57 N 018:43:47 E
+DP 60:08:16 N 018:50:39 E
+DP 59:56:32 N 018:53:32 E
+DP 59:50:38 N 019:13:56 E
+DP 59:51:58 N 018:47:47 E
+DP 60:03:57 N 018:38:47 E
+DP 60:12:57 N 018:43:47 E
+*
+* R16 KUNGSÄNGEN
+*AC R
+*AN R16 KUNGSÄNGEN
+*AL GND
+*AH 490m MSL
+*DP 59:36:04 N 017:41:58 E
+*DP 59:36:04 N 017:42:04 E
+*DP 59:36:03 N 017:42:18 E
+*DP 59:35:49 N 017:42:51 E
+*DP 59:35:32 N 017:44:04 E
+*DP 59:35:39 N 017:45:11 E
+*DP 59:35:24 N 017:46:10 E
+*DP 59:34:52 N 017:47:13 E
+*DP 59:34:48 N 017:47:17 E
+*DP 59:34:33 N 017:47:32 E
+*DP 59:34:19 N 017:47:33 E
+*DP 59:33:59 N 017:47:50 E
+*DP 59:33:54 N 017:47:59 E
+*DP 59:33:44 N 017:48:07 E
+*DP 59:33:16 N 017:48:15 E
+*DP 59:33:04 N 017:48:16 E
+*DP 59:33:00 N 017:48:13 E
+*DP 59:32:01 N 017:46:02 E
+*DP 59:32:54 N 017:44:00 E
+*DP 59:33:43 N 017:42:08 E
+*DP 59:34:07 N 017:41:12 E
+*DP 59:35:24 N 017:40:35 E
+*DP 59:36:04 N 017:41:58 E
+*
+* R16A KUNGSÄNGEN
+AC R
+AN R16A KUNGSÄNGEN
+AL GND
+AH 490m MSL
+DP 59:35:39 N 017:45:11 E
+DP 59:35:24 N 017:46:10 E
+DP 59:34:52 N 017:47:13 E
+DP 59:34:48 N 017:47:17 E
+DP 59:35:32 N 017:44:04 E
+DP 59:35:39 N 017:45:11 E
+*
+* R16B KUNGSÄNGEN
+AC R
+AN R16B KUNGSÄNGEN
+AL GND
+AH 490m MSL
+DP 59:36:04 N 017:41:58 E
+DP 59:36:04 N 017:42:04 E
+DP 59:36:03 N 017:42:18 E
+DP 59:35:49 N 017:42:51 E
+DP 59:35:32 N 017:44:04 E
+DP 59:34:48 N 017:47:17 E
+DP 59:34:33 N 017:47:32 E
+DP 59:34:19 N 017:47:33 E
+DP 59:33:59 N 017:47:50 E
+DP 59:32:54 N 017:44:00 E
+DP 59:33:43 N 017:42:08 E
+DP 59:34:07 N 017:41:12 E
+DP 59:35:24 N 017:40:35 E
+DP 59:36:04 N 017:41:58 E
+*
+* R16C KUNGSÄNGEN
+AC R
+AN R16C KUNGSÄNGEN
+AL GND
+AH 490m MSL
+DP 59:33:59 N 017:47:50 E
+DP 59:33:54 N 017:47:59 E
+DP 59:33:44 N 017:48:07 E
+DP 59:33:16 N 017:48:15 E
+DP 59:33:04 N 017:48:16 E
+DP 59:33:00 N 017:48:13 E
+DP 59:32:01 N 017:46:02 E
+DP 59:32:54 N 017:44:00 E
+DP 59:33:59 N 017:47:50 E
+*
+* R18 BOFORS, VILLINGSBERG
+*AC R
+*AN R18 BOFORS, VILLINGSBERG
+*AL GND
+*AH UNL
+*DP 59:28:53 N 015:00:06 E
+*DP 59:27:34 N 015:00:51 E
+*DP 59:24:18 N 014:59:25 E
+*DP 59:21:06 N 014:57:57 E
+*DP 59:17:41 N 014:54:58 E
+*DP 59:15:12 N 014:49:52 E
+*DP 59:13:35 N 014:39:35 E
+*DP 59:17:04 N 014:34:49 E
+*DP 59:19:37 N 014:34:49 E
+*DP 59:20:50 N 014:34:49 E
+*DP 59:23:52 N 014:34:49 E
+*DP 59:28:38 N 014:53:02 E
+*DP 59:28:53 N 015:00:06 E
+*
+* R18A BOFORS, VILLINGSBERG
+AC R
+AN R18A BOFORS, VILLINGSBERG
+AL GND
+AH UNL
+DP 59:26:34 N 014:54:13 E
+DP 59:24:18 N 014:59:25 E
+DP 59:21:06 N 014:57:57 E
+DP 59:17:41 N 014:54:58 E
+DP 59:15:12 N 014:49:52 E
+DP 59:16:35 N 014:46:23 E
+DP 59:16:56 N 014:41:33 E
+DP 59:17:42 N 014:40:36 E
+DP 59:19:37 N 014:34:49 E
+DP 59:20:50 N 014:34:49 E
+DP 59:26:34 N 014:54:13 E
+*
+* R18B BOFORS, VILLINGSBERG
+AC R
+AN R18B BOFORS, VILLINGSBERG
+AL GND
+AH UNL
+DP 59:28:53 N 015:00:06 E
+DP 59:27:34 N 015:00:51 E
+DP 59:24:18 N 014:59:25 E
+DP 59:26:34 N 014:54:13 E
+DP 59:20:50 N 014:34:49 E
+DP 59:23:52 N 014:34:49 E
+DP 59:28:38 N 014:53:02 E
+DP 59:28:53 N 015:00:06 E
+*
+* R18C BOFORS, VILLINGSBERG
+AC R
+AN R18C BOFORS, VILLINGSBERG
+AL GND
+AH UNL
+DP 59:19:37 N 014:34:49 E
+DP 59:17:42 N 014:40:36 E
+DP 59:16:56 N 014:41:33 E
+DP 59:16:35 N 014:46:23 E
+DP 59:15:12 N 014:49:52 E
+DP 59:13:35 N 014:39:35 E
+DP 59:17:04 N 014:34:49 E
+DP 59:19:37 N 014:34:49 E
+*
+* R19 SANDHAMN
+AC R
+AN R19 SANDHAMN
+AL GND
+AH UNL
+DP 59:24:58 N 019:00:47 E
+DP 59:17:58 N 019:22:46 E
+DP 59:07:28 N 019:04:17 E
+DP 59:22:28 N 018:38:17 E
+DP 59:24:58 N 019:00:47 E
+*
+* R21 SOUTHERN PART OF THE STOCKHOLM ARCHIPELAGO
+AC R
+AN R21 SOUTHERN PART OF THE STOCKHOLM ARCHIPELAGO
+AL GND
+AH UNL
+DP 59:09:58 N 018:09:47 E
+DP 59:09:58 N 018:33:47 E
+DP 58:59:58 N 018:51:17 E
+DP 58:53:58 N 018:39:47 E
+DP 58:43:58 N 018:14:47 E
+DP 58:39:58 N 017:51:17 E
+DP 58:53:28 N 017:42:02 E
+DP 59:04:58 N 017:54:47 E
+DP 59:09:58 N 018:09:47 E
+*
+* R22A VÄTTERN
+AC R
+AN R22A VÄTTERN
+AL GND
+AH 6400m MSL
+DP 58:45:08 N 014:47:43 E
+DP 58:44:48 N 014:58:58 E
+DP 58:32:32 N 014:58:39 E
+DP 58:28:35 N 014:49:34 E
+DP 58:28:14 N 014:48:03 E
+DP 58:27:33 N 014:46:26 E
+DP 58:25:42 N 014:46:06 E
+DP 58:25:41 N 014:45:24 E
+DP 58:23:43 N 014:41:50 E
+DP 58:22:30 N 014:39:45 E
+DP 58:21:43 N 014:39:20 E
+DP 58:20:49 N 014:39:11 E
+DP 58:16:11 N 014:17:18 E
+DP 58:16:56 N 014:17:05 E
+DP 58:17:27 N 014:16:55 E
+DP 58:17:58 N 014:17:11 E
+DP 58:28:42 N 014:19:05 E
+DP 58:39:31 N 014:23:54 E
+DP 58:45:08 N 014:47:43 E
+*
+* R22B VÄTTERN
+AC R
+AN R22B VÄTTERN
+AL GND
+AH 1370m MSL
+DP 58:20:49 N 014:39:11 E
+DP 58:16:58 N 014:42:19 E
+DP 58:12:58 N 014:42:19 E
+DP 58:11:58 N 014:33:04 E
+DP 58:07:58 N 014:27:49 E
+DP 58:12:09 N 014:13:58 E
+DP 58:16:11 N 014:17:18 E
+DP 58:20:49 N 014:39:11 E
+*
+* R22C VÄTTERN
+AC R
+AN R22C VÄTTERN
+AL GND
+AH 5490m MSL
+DP 58:30:21 N 014:37:08 E
+DP 58:29:21 N 014:45:47 E
+DP 58:27:11 N 014:45:05 E
+DP 58:25:08 N 014:43:27 E
+DP 58:23:18 N 014:40:48 E
+DP 58:21:06 N 014:33:27 E
+DP 58:20:53 N 014:28:17 E
+DP 58:26:36 N 014:28:27 E
+DP 58:28:35 N 014:27:20 E
+DP 58:28:53 N 014:27:01 E
+DP 58:29:39 N 014:28:30 E
+DP 58:30:20 N 014:31:13 E
+DP 58:30:21 N 014:37:08 E
+*
+* R22D VÄTTERN
+AC R
+AN R22D VÄTTERN
+AL GND
+AH 6400m MSL
+DP 58:40:44 N 014:46:32 E
+DP 58:38:59 N 014:48:46 E
+DP 58:37:37 N 014:50:07 E
+DP 58:35:57 N 014:51:02 E
+DP 58:31:41 N 014:49:43 E
+DP 58:29:42 N 014:46:05 E
+DP 58:31:41 N 014:33:22 E
+DP 58:33:19 N 014:31:14 E
+DP 58:33:48 N 014:30:36 E
+DP 58:35:20 N 014:30:25 E
+DP 58:35:49 N 014:31:08 E
+DP 58:37:20 N 014:35:12 E
+DP 58:39:08 N 014:38:12 E
+DP 58:40:44 N 014:46:32 E
+*
+* R23 PRÄSTTOMTA
+AC R
+AN R23 PRÄSTTOMTA
+AL GND
+AH 5490m MSL
+DP 58:40:54 N 015:23:08 E
+DP 58:38:35 N 015:26:04 E
+DP 58:35:50 N 015:27:41 E
+DP 58:34:29 N 015:23:29 E
+DP 58:35:13 N 015:18:47 E
+DP 58:38:58 N 015:17:46 E
+DP 58:40:54 N 015:23:08 E
+*
+* R24 DROTTNINGHOLM
+AC R
+AN R24 DROTTNINGHOLM
+AL GND
+AH 610m MSL
+V X=59:19:20 N 017:52:30 E
+DC 1.1
+*
+* R25 ÅLLEBERG
+AC R
+AN R25 ÅLLEBERG
+AL 910m MSL
+AH FL195
+V X=58:07:58 N 013:35:50 E
+DC 5.4
+*
+* R26 NORTHERN GOTLAND AND FÅRÖ
+AC R
+AN R26 NORTHERN GOTLAND AND FÅRÖ
+AL GND
+AH UNL
+DP 58:02:58 N 019:03:47 E
+DP 58:02:58 N 019:28:47 E
+DP 57:56:28 N 019:28:47 E
+DP 57:34:59 N 018:59:47 E
+DP 57:38:59 N 018:47:47 E
+DP 57:46:58 N 018:37:47 E
+DP 58:01:58 N 018:56:47 E
+DP 58:02:58 N 019:03:47 E
+*
+* R27 TRELGE
+AC R
+AN R27 TRELGE
+AL GND
+AH 5180m MSL
+DP 58:00:00 N 018:58:00 E
+DP 57:59:00 N 019:05:00 E
+DP 57:54:00 N 019:01:30 E
+DP 57:53:50 N 018:59:00 E
+DP 57:58:00 N 018:52:00 E
+DP 58:00:00 N 018:58:00 E
+*
+* R28A TOFTA
+AC R
+AN R28A TOFTA
+AL GND
+AH 8380m MSL
+DP 57:37:42 N 018:10:53 E
+DP 57:35:24 N 018:10:54 E
+DP 57:34:30 N 018:12:32 E
+DP 57:32:58 N 018:12:07 E
+DP 57:28:59 N 018:07:47 E
+DP 57:28:29 N 018:00:17 E
+DP 57:29:36 N 017:57:56 E
+DP 57:33:14 N 017:58:17 E
+DP 57:36:19 N 018:01:47 E
+DP 57:37:05 N 018:06:47 E
+DP 57:37:42 N 018:10:53 E
+*
+* R28B TOFTA
+AC R
+AN R28B TOFTA
+AL GND
+AH 8380m MSL
+DP 57:40:58 N 017:57:17 E
+DP 57:37:05 N 018:06:47 E
+DP 57:36:19 N 018:01:47 E
+DP 57:33:14 N 017:58:17 E
+DP 57:29:36 N 017:57:56 E
+DP 57:28:29 N 018:00:17 E
+DP 57:27:29 N 017:50:17 E
+DP 57:35:28 N 017:50:47 E
+DP 57:40:58 N 017:57:17 E
+*
+* R28C TOFTA
+AC R
+AN R28C TOFTA
+AL GND
+AH 8380m MSL
+DP 57:42:05 N 018:10:54 E
+DP 57:37:42 N 018:10:53 E
+DP 57:37:05 N 018:06:47 E
+DP 57:40:58 N 017:57:17 E
+DP 57:42:05 N 018:10:54 E
+*
+* R29 LOJSTA
+AC R
+AN R29 LOJSTA
+AL GND
+AH 2290m MSL
+DP 57:24:10 N 018:31:50 E
+DP 57:19:00 N 018:35:00 E
+DP 57:18:45 N 018:23:00 E
+DP 57:23:30 N 018:23:00 E
+DP 57:24:10 N 018:31:50 E
+*
+* R30 SKILLINGARYD
+*AC R
+*AN R30 SKILLINGARYD
+*AL GND
+*AH FL265
+*DP 57:30:41 N 014:06:10 E
+*DP 57:29:28 N 014:14:19 E
+*DP 57:24:06 N 014:11:58 E
+*DP 57:21:28 N 014:10:49 E
+*DP 57:16:59 N 014:09:19 E
+*DP 57:16:59 N 014:04:49 E
+*DP 57:20:58 N 014:05:19 E
+*DP 57:24:58 N 014:05:18 E
+*DP 57:29:10 N 014:05:17 E
+*DP 57:30:41 N 014:06:10 E
+*
+* R30B SKILLINGARYD
+AC R
+AN R30B SKILLINGARYD
+AL GND
+AH FL265
+DP 57:21:28 N 014:10:49 E
+DP 57:16:59 N 014:09:19 E
+DP 57:16:59 N 014:04:49 E
+DP 57:20:58 N 014:05:19 E
+DP 57:21:28 N 014:10:49 E
+*
+* R30C SKILLINGARYD
+AC R
+AN R30C SKILLINGARYD
+AL GND
+AH FL265
+DP 57:24:58 N 014:05:18 E
+DP 57:24:06 N 014:11:58 E
+DP 57:21:28 N 014:10:49 E
+DP 57:20:58 N 014:05:19 E
+DP 57:24:58 N 014:05:18 E
+*
+* R30D SKILLINGARYD
+AC R
+AN R30D SKILLINGARYD
+AL GND
+AH FL265
+DP 57:30:41 N 014:06:10 E
+DP 57:29:28 N 014:14:19 E
+DP 57:24:06 N 014:11:58 E
+DP 57:24:58 N 014:05:18 E
+DP 57:29:10 N 014:05:17 E
+DP 57:30:41 N 014:06:10 E
+*
+* R31 STORA AND LILLA KARLSÖ
+AC R
+AN R31 STORA AND LILLA KARLSÖ
+AL GND
+AH FL85
+V X=57:17:59 N 017:59:47 E
+DC 8.0
+*
+* R32 NYÅRSÅSEN
+AC R
+AN R32 NYÅRSÅSEN
+AL GND
+AH 2900m MSL
+DP 56:44:59 N 012:46:50 E
+DP 56:44:59 N 012:48:50 E
+DP 56:43:59 N 012:49:50 E
+DP 56:42:59 N 012:48:50 E
+DP 56:43:29 N 012:45:50 E
+DP 56:44:59 N 012:46:50 E
+*
+* R33 ARCHIPELAGO OF BLEKINGE
+AC R
+AN R33 ARCHIPELAGO OF BLEKINGE
+AL GND
+AH UNL
+DP 56:15:59 N 015:36:49 E
+DP 56:10:59 N 015:57:49 E
+DP 56:04:29 N 015:58:49 E
+DP 55:56:59 N 015:51:49 E
+DP 55:56:59 N 015:41:49 E
+DP 56:02:59 N 015:18:19 E
+DP 56:07:29 N 015:18:19 E
+DP 56:12:59 N 015:21:49 E
+DP 56:15:59 N 015:36:49 E
+*
+* R34 RAVLUNDA
+AC R
+AN R34 RAVLUNDA
+AL GND
+AH 5180m MSL
+V X=55:44:02 N 014:09:44 E
+DB 55:56:23 N 014:22:28 E, 55:34:07 N 014:27:53 E
+DP 55:43:25 N 014:11:46 E
+DP 55:43:19 N 014:09:19 E
+DP 55:45:14 N 014:08:19 E
+DP 55:46:09 N 014:09:54 E
+DP 55:45:44 N 014:11:44 E
+DP 55:56:23 N 014:22:28 E
+*
+* R35 RAVLUNDA VÄST
+AC R
+AN R35 RAVLUNDA VÄST
+AL GND
+AH 3200m MSL
+DP 55:46:32 N 014:05:47 E
+DP 55:46:09 N 014:09:54 E
+DP 55:45:14 N 014:08:19 E
+DP 55:43:19 N 014:09:19 E
+DP 55:43:25 N 014:11:46 E
+DP 55:42:04 N 014:07:17 E
+DP 55:45:07 N 014:03:58 E
+DP 55:46:32 N 014:05:47 E
+*
+* R37 HÄRAD
+AC R
+AN R37 HÄRAD
+AL GND
+AH 3200m MSL
+DP 59:21:58 N 016:57:48 E
+DP 59:20:52 N 017:01:48 E
+DP 59:18:44 N 016:59:48 E
+DP 59:18:44 N 016:55:18 E
+DP 59:20:28 N 016:54:08 E
+DP 59:21:28 N 016:54:18 E
+DP 59:21:58 N 016:57:48 E
+*
+* R38A RINKABY
+AC R
+AN R38A RINKABY
+AL GND
+AH 5180m MSL
+DP 55:59:29 N 014:16:19 E
+DP 55:58:29 N 014:20:19 E
+DP 55:57:59 N 014:28:49 E
+DP 55:53:29 N 014:21:49 E
+DP 55:56:29 N 014:19:19 E
+DP 55:57:59 N 014:15:49 E
+DP 55:59:29 N 014:16:19 E
+*
+* R38B RINKABY
+AC R
+AN R38B RINKABY
+AL GND
+AH 5180m MSL
+DP 56:00:59 N 014:16:49 E
+DP 56:00:59 N 014:19:19 E
+DP 55:58:29 N 014:20:19 E
+DP 55:59:29 N 014:16:19 E
+DP 56:00:59 N 014:16:49 E
+*
+* R39 EKSJÖ
+AC R
+AN R39 EKSJÖ
+AL GND
+AH 3350m MSL
+V X=57:40:58 N 014:53:34 E
+DC 1.6
+*
+* R40 KOSTA
+AC R
+AN R40 KOSTA
+AL GND
+AH 5640m MSL
+DP 56:54:29 N 015:32:19 E
+DP 56:52:29 N 015:33:49 E
+DP 56:49:59 N 015:30:49 E
+DP 56:50:23 N 015:27:19 E
+DP 56:52:59 N 015:27:19 E
+DP 56:54:29 N 015:32:19 E
+*
+* R41A RINGENÄS
+AC R
+AN R41A RINGENÄS
+AL GND
+AH 12340m MSL
+DP 56:45:59 N 012:33:50 E
+DP 56:41:59 N 012:40:50 E
+DP 56:41:59 N 012:43:40 E
+DP 56:41:19 N 012:44:10 E
+DP 56:40:19 N 012:42:20 E
+DP 56:33:59 N 012:42:20 E
+DP 56:35:59 N 012:33:10 E
+DP 56:39:59 N 012:29:50 E
+DP 56:42:59 N 012:29:50 E
+DP 56:45:59 N 012:33:50 E
+*
+* R41B RINGENÄS
+AC R
+AN R41B RINGENÄS
+AL GND
+AH 1070m MSL
+DP 56:45:59 N 012:33:50 E
+DP 56:43:29 N 012:41:50 E
+DP 56:41:19 N 012:44:50 E
+DP 56:33:59 N 012:42:20 E
+DP 56:40:19 N 012:42:20 E
+DP 56:41:19 N 012:44:10 E
+DP 56:41:59 N 012:43:40 E
+DP 56:41:59 N 012:40:50 E
+DP 56:45:59 N 012:33:50 E
+*
+* R43 SÅGEBACKEN
+AC R
+AN R43 SÅGEBACKEN
+AL GND
+AH 6160m MSL
+DP 58:27:49 N 011:55:13 E
+DP 58:27:39 N 012:01:27 E
+DP 58:24:58 N 012:01:50 E
+DP 58:21:15 N 011:57:47 E
+DP 58:22:50 N 011:49:19 E
+DP 58:24:46 N 011:47:55 E
+DP 58:27:49 N 011:55:13 E
+*
+* R45 MARMA
+AC R
+AN R45 MARMA
+AL GND
+AH 4270m MSL
+DP 60:33:51 N 017:26:42 E
+DP 60:32:43 N 017:32:54 E
+DP 60:30:11 N 017:30:49 E
+DP 60:27:09 N 017:25:19 E
+DP 60:33:51 N 017:26:42 E
+*
+* R46 JUNKÖN
+AC R
+AN R46 JUNKÖN
+AL GND
+AH 1860m MSL
+DP 65:32:25 N 022:19:43 E
+DP 65:23:55 N 022:32:43 E
+DP 65:19:55 N 022:19:43 E
+DP 65:28:25 N 022:06:43 E
+DP 65:32:25 N 022:19:43 E
+*
+* R46A JUNKÖN
+AC R
+AN R46A JUNKÖN
+AL GND
+AH 1860m MSL
+DP 65:27:52 N 022:20:27 E
+DP 65:26:43 N 022:20:55 E
+DP 65:24:57 N 022:26:08 E
+DP 65:23:15 N 022:17:59 E
+DP 65:25:31 N 022:17:48 E
+DP 65:25:52 N 022:16:53 E
+DP 65:27:16 N 022:15:58 E
+DP 65:27:52 N 022:20:27 E
+*
+* R46B JUNKÖN
+AC R
+AN R46B JUNKÖN
+AL GND
+AH 490m MSL
+DP 65:26:28 N 022:21:39 E
+DP 65:24:57 N 022:26:08 E
+DP 65:23:15 N 022:17:59 E
+DP 65:25:31 N 022:17:48 E
+DP 65:25:40 N 022:19:13 E
+DP 65:26:05 N 022:20:36 E
+DP 65:26:28 N 022:21:39 E
+*
+* R47 SAREK
+AC R
+AN R47 SAREK
+AL GND
+AH FL100
+DP 67:33:14 N 017:12:11 E
+DP 67:31:09 N 017:24:07 E
+DP 67:33:06 N 017:34:38 E
+DP 67:31:05 N 017:45:36 E
+DP 67:23:24 N 017:58:41 E
+DP 67:24:08 N 018:05:15 E
+DP 67:23:09 N 018:08:15 E
+DP 67:10:57 N 018:18:18 E
+DP 67:03:24 N 018:15:45 E
+DP 67:02:19 N 018:00:59 E
+DP 67:03:54 N 017:37:16 E
+DP 67:10:34 N 017:08:26 E
+DP 67:24:25 N 017:04:42 E
+DP 67:33:14 N 017:12:11 E
+*
+* R49 SÅTENÄS
+*AC R
+*AN R49 SÅTENÄS
+*AL GND
+*AH 2290m MSL
+*DP 58:30:58 N 012:40:50 E
+*DP 58:30:58 N 012:45:50 E
+*DP 58:24:58 N 012:54:50 E
+*DP 58:21:58 N 012:44:50 E
+*DP 58:27:58 N 012:37:50 E
+*DP 58:30:58 N 012:40:50 E
+*
+* R49A SÅTENÄS
+AC R
+AN R49A SÅTENÄS
+AL GND
+AH 2290m MSL
+DP 58:30:58 N 012:40:50 E
+DP 58:30:58 N 012:45:50 E
+DP 58:24:58 N 012:54:50 E
+DP 58:22:58 N 012:48:10 E
+DP 58:26:58 N 012:42:29 E
+DP 58:27:58 N 012:40:26 E
+DP 58:29:28 N 012:39:20 E
+DP 58:30:58 N 012:40:50 E
+*
+* R49B SÅTENÄS
+AC R
+AN R49B SÅTENÄS
+AL GND
+AH 2290m MSL
+DP 58:29:28 N 012:39:20 E
+DP 58:27:58 N 012:40:26 E
+DP 58:26:58 N 012:42:29 E
+DP 58:22:58 N 012:48:10 E
+DP 58:21:58 N 012:44:50 E
+DP 58:27:58 N 012:37:50 E
+DP 58:29:28 N 012:39:20 E
+*
+* R49C SÅTENÄS
+AC R
+AN R49C SÅTENÄS
+AL GND
+AH 2290m MSL
+DP 58:29:34 N 012:41:14 E
+DP 58:29:34 N 012:44:37 E
+DP 58:26:58 N 012:45:53 E
+DP 58:26:42 N 012:44:20 E
+DP 58:26:58 N 012:42:29 E
+DP 58:27:58 N 012:40:26 E
+DP 58:29:34 N 012:41:14 E
+*
+* R50 MÄSTOCKA
+*AC R
+*AN R50 MÄSTOCKA
+*AL GND
+*AH 3350m MSL
+*DP 56:43:29 N 013:06:50 E
+*DP 56:43:29 N 013:22:50 E
+*DP 56:39:38 N 013:22:14 E
+*DP 56:39:16 N 013:22:11 E
+*DP 56:36:59 N 013:21:50 E
+*DP 56:32:59 N 013:15:50 E
+*DP 56:39:39 N 013:00:50 E
+*DP 56:43:29 N 013:06:50 E
+*
+* R50A MÄSTOCKA
+AC R
+AN R50A MÄSTOCKA
+AL GND
+AH 3350m MSL
+DP 56:42:22 N 013:18:52 E
+DP 56:39:38 N 013:22:14 E
+DP 56:39:16 N 013:22:11 E
+DP 56:37:33 N 013:20:13 E
+DP 56:37:27 N 013:12:25 E
+DP 56:41:44 N 013:12:13 E
+DP 56:42:22 N 013:18:52 E
+*
+* R50B MÄSTOCKA
+AC R
+AN R50B MÄSTOCKA
+AL GND
+AH 3350m MSL
+DP 56:43:29 N 013:06:50 E
+DP 56:43:29 N 013:22:50 E
+DP 56:39:38 N 013:22:14 E
+DP 56:42:22 N 013:18:52 E
+DP 56:41:44 N 013:12:13 E
+DP 56:37:27 N 013:12:25 E
+DP 56:37:33 N 013:20:13 E
+DP 56:39:16 N 013:22:11 E
+DP 56:36:59 N 013:21:50 E
+DP 56:32:59 N 013:15:50 E
+DP 56:39:39 N 013:00:50 E
+DP 56:43:29 N 013:06:50 E
+*
+* R51A KALIXFORS
+AC R
+AN R51A KALIXFORS
+AL GND
+AH 4270m MSL
+DP 67:46:59 N 020:20:44 E
+DP 67:45:54 N 020:30:44 E
+DP 67:43:23 N 020:36:52 E
+DP 67:40:07 N 020:37:43 E
+DP 67:42:08 N 020:25:10 E
+DP 67:44:05 N 020:20:18 E
+DP 67:46:59 N 020:20:44 E
+*
+* R51B KALIXFORS
+AC R
+AN R51B KALIXFORS
+AL GND
+AH 4270m MSL
+DP 67:47:45 N 020:17:10 E
+DP 67:46:59 N 020:20:44 E
+DP 67:44:05 N 020:20:18 E
+DP 67:44:04 N 020:14:27 E
+DP 67:47:34 N 020:15:14 E
+DP 67:47:45 N 020:17:10 E
+*
+* R52 SOLLIDEN
+AC R
+AN R52 SOLLIDEN
+AL GND
+AH 610m MSL
+DP 56:52:38 N 016:37:13 E
+DP 56:51:55 N 016:39:12 E
+DP 56:51:26 N 016:38:50 E
+DP 56:50:49 N 016:37:38 E
+DP 56:51:29 N 016:35:48 E
+DP 56:52:34 N 016:35:48 E
+DP 56:52:38 N 016:37:13 E
+*
+* R53 STORA SJÖFALLET
+AC R
+AN R53 STORA SJÖFALLET
+AL GND
+AH FL95
+DP 67:48:05 N 017:37:07 E
+DP 67:41:29 N 018:09:37 E
+DP 67:26:45 N 018:49:15 E
+DP 67:23:54 N 018:43:12 E
+DP 67:22:02 N 018:28:15 E
+DP 67:26:33 N 018:14:25 E
+DP 67:24:08 N 018:05:15 E
+DP 67:23:24 N 017:58:41 E
+DP 67:31:05 N 017:45:36 E
+DP 67:33:06 N 017:34:38 E
+DP 67:31:09 N 017:24:07 E
+DP 67:33:14 N 017:12:11 E
+DP 67:34:04 N 017:11:02 E
+DP 67:48:05 N 017:37:07 E
+*
+* R55 KABUSA
+AC R
+AN R55 KABUSA
+AL GND
+AH 8380m MSL
+DP 55:26:29 N 013:57:50 E
+DP 55:26:29 N 013:59:49 E
+DP 55:16:59 N 014:06:19 E
+DP 55:16:59 N 013:55:50 E
+DP 55:21:24 N 013:47:50 E
+DP 55:26:29 N 013:57:50 E
+*
+* R56 FALUN
+AC R
+AN R56 FALUN
+AL GND
+AH 2440m MSL
+DP 60:38:57 N 015:39:48 E
+DP 60:38:57 N 015:45:48 E
+DP 60:36:27 N 015:45:48 E
+DP 60:36:27 N 015:39:48 E
+DP 60:38:57 N 015:39:48 E
+*
+* R57 PADJELANTA - Coordinates (border) via eCharts
+AC R
+AN R57 PADJELANTA
+AL GND
+AH FL90
+DP 67:44:33 N 016:37:20 E
+DP 67:34:04 N 017:11:02 E
+DP 67:33:14 N 017:12:11 E
+DP 67:24:25 N 017:04:42 E
+DP 67:10:34 N 017:08:26 E
+DP 67:06:14 N 017:09:46 E
+DP 67:10:26 N 016:47:35 E
+DP 67:08:51 N 016:38:46 E
+DP 67:14:42 N 016:33:46 E
+DP 67:13:11 N 016:23:02 E
+DP 67:26:07 N 016:05:23 E
+DP 67:31:09 N 016:09:29 E
+DP 67:32:03 N 016:24:28 E
+DP 67:32:53 N 016:24:48 E
+DP 67:35:40 N 016:29:42 E
+DP 67:38:50 N 016:33:23 E
+DP 67:44:33 N 016:37:20 E
+*
+* R58A TÅME
+AC R
+AN R58A TÅME
+AL GND
+AH 12340m MSL
+DP 65:03:25 N 021:42:44 E
+DP 64:54:55 N 021:44:44 E
+DP 64:48:35 N 021:29:44 E
+DP 64:49:11 N 021:15:14 E
+DP 64:59:25 N 021:18:44 E
+DP 65:03:25 N 021:42:44 E
+*
+* R58B TÅME
+AC R
+AN R58B TÅME
+AL GND
+AH 1070m MSL
+DP 65:02:55 N 021:22:44 E
+DP 65:01:15 N 021:29:44 E
+DP 64:59:25 N 021:18:44 E
+DP 64:53:55 N 021:16:50 E
+DP 64:56:55 N 021:09:44 E
+DP 65:01:56 N 021:12:45 E
+DP 65:02:55 N 021:22:44 E
+*
+* R59 KUSTRÄSK
+AC R
+AN R59 KUSTRÄSK
+AL GND
+AH 4720m MSL
+DP 65:56:55 N 021:29:44 E
+DP 65:55:55 N 021:35:44 E
+DP 65:52:25 N 021:35:44 E
+DP 65:51:55 N 021:24:44 E
+DP 65:54:55 N 021:20:44 E
+DP 65:56:55 N 021:29:44 E
+*
+* R60 LYSEKIL
+AC R
+AN R60 LYSEKIL
+AL GND
+AH 12340m MSL
+DP 58:24:58 N 010:42:21 E
+DP 58:24:58 N 011:11:51 E
+DP 58:10:28 N 011:22:21 E
+DP 57:53:58 N 011:18:51 E
+DP 57:53:58 N 011:02:51 E
+DP 58:15:28 N 010:50:51 E
+DP 58:24:58 N 010:42:21 E
+*
+* R61 SÅNFJÄLLET
+AC R
+AN R61 SÅNFJÄLLET
+AL GND
+AH FL70
+DP 62:20:26 N 013:28:49 E
+DP 62:20:26 N 013:40:19 E
+DP 62:15:56 N 013:41:49 E
+DP 62:13:26 N 013:35:49 E
+DP 62:13:26 N 013:25:19 E
+DP 62:14:56 N 013:24:19 E
+DP 62:20:26 N 013:28:49 E
+*
+* R62 SISJÖN
+AC R
+AN R62 SISJÖN
+AL GND
+AH 550m MSL
+DP 57:39:05 N 011:59:50 E
+DP 57:36:58 N 012:02:50 E
+DP 57:34:58 N 011:59:50 E
+DP 57:36:28 N 011:56:20 E
+DP 57:39:05 N 011:59:50 E
+*
+* R63A STURKÖ NORD
+AC R
+AN R63A STURKÖ NORD
+AL GND
+AH 12340m MSL
+DP 56:06:59 N 015:28:49 E
+DP 56:06:59 N 015:37:19 E
+DP 56:03:49 N 015:47:19 E
+DP 55:56:59 N 015:47:19 E
+DP 55:53:59 N 015:39:49 E
+DP 55:59:59 N 015:39:49 E
+DP 56:02:29 N 015:36:04 E
+DP 56:04:16 N 015:23:49 E
+DP 56:06:59 N 015:28:49 E
+*
+* R63B STURKÖ SYD
+AC R
+AN R63B STURKÖ SYD
+AL GND
+AH 12340m MSL
+DP 56:04:16 N 015:23:49 E
+DP 56:02:29 N 015:36:04 E
+DP 55:59:59 N 015:39:49 E
+DP 55:53:59 N 015:39:49 E
+DP 55:54:29 N 015:33:49 E
+DP 55:57:59 N 015:27:49 E
+DP 56:04:16 N 015:23:49 E
+*
+* R63C STURKÖ INRE
+AC R
+AN R63C STURKÖ INRE
+AL GND
+AH 1070m MSL
+DP 56:11:23 N 015:30:27 E
+DP 56:09:53 N 015:48:29 E
+DP 56:03:49 N 015:47:19 E
+DP 56:06:59 N 015:37:19 E
+DP 56:06:59 N 015:28:49 E
+DP 56:11:23 N 015:30:27 E
+*
+* R63D STURKÖ POTTNEHOLMEN
+AC R
+AN R63D STURKÖ POTTNEHOLMEN
+AL GND
+AH 670m MSL
+DP 56:08:54 N 015:39:20 E
+DP 56:08:54 N 015:39:54 E
+DP 56:08:30 N 015:39:54 E
+DP 56:08:30 N 015:39:20 E
+DP 56:08:54 N 015:39:20 E
+*
+* R63E STURKÖ AU RUTA
+AC R
+AN R63E STURKÖ AU RUTA
+AL GND
+AH 670m MSL
+DP 56:00:00 N 015:33:00 E
+DP 56:00:00 N 015:37:00 E
+DP 55:57:58 N 015:37:00 E
+DP 55:57:58 N 015:33:00 E
+DP 56:00:00 N 015:33:00 E
+*
+* R64M TORHAMN
+AC R
+AN R64M TORHAMN
+AL GND
+AH 6550m MSL
+DP 56:07:59 N 016:16:48 E
+DP 55:56:59 N 016:06:48 E
+DP 56:04:39 N 015:50:39 E
+DP 56:04:59 N 015:49:49 E
+DP 56:07:59 N 016:16:48 E
+*
+* R64S TORHAMN
+AC R
+AN R64S TORHAMN
+AL GND
+AH 12340m MSL
+DP 56:14:59 N 016:02:48 E
+DP 56:09:59 N 016:29:48 E
+DP 56:04:59 N 016:29:48 E
+DP 55:49:59 N 015:47:19 E
+DP 56:03:49 N 015:47:19 E
+DP 56:14:59 N 016:02:48 E
+*
+* R66 ASKÖ
+AC R
+AN R66 ASKÖ
+AL GND
+AH 2290m MSL
+DP 58:54:58 N 017:41:17 E
+DP 58:51:58 N 017:52:17 E
+DP 58:38:04 N 017:52:59 E
+DP 58:43:58 N 017:35:47 E
+DP 58:47:28 N 017:33:47 E
+DP 58:51:58 N 017:34:47 E
+DP 58:54:58 N 017:41:17 E
+*
+* R67 VECKHOLM
+AC R
+AN R67 VECKHOLM
+AL GND
+AH 610m MSL
+DP 59:31:06 N 017:24:02 E
+DP 59:30:48 N 017:29:51 E
+DP 59:29:16 N 017:29:31 E
+DP 59:27:41 N 017:27:50 E
+DP 59:29:50 N 017:23:42 E
+DP 59:31:06 N 017:24:02 E
+*
+* R68 GRINDSJÖN
+AC R
+AN R68 GRINDSJÖN
+AL GND
+AH 610m MSL
+DP 59:05:28 N 017:49:47 E
+DP 59:05:28 N 017:52:57 E
+DP 59:02:58 N 017:50:47 E
+DP 59:04:28 N 017:47:47 E
+DP 59:05:28 N 017:49:47 E
+*
+* R70A HÄRNÖN
+AC R
+AN R70A HÄRNÖN
+AL GND
+AH 8530m MSL
+DP 62:46:56 N 018:11:46 E
+DP 62:46:56 N 018:39:46 E
+DP 62:38:36 N 018:39:46 E
+DP 62:26:56 N 018:20:46 E
+DP 62:26:56 N 017:56:47 E
+DP 62:33:56 N 017:58:47 E
+DP 62:46:56 N 018:11:46 E
+*
+* R70B PRÄSTHUS
+AC R
+AN R70B PRÄSTHUS
+AL GND
+AH 1370m MSL
+DP 62:45:56 N 018:07:46 E
+DP 62:45:56 N 018:10:51 E
+DP 62:39:56 N 018:04:47 E
+DP 62:39:56 N 018:00:32 E
+DP 62:41:26 N 018:00:47 E
+DP 62:45:56 N 018:07:46 E
+*
+* R70C VANGSTA
+AC R
+AN R70C VANGSTA
+AL GND
+AH 5030m MSL
+DP 62:39:56 N 018:00:32 E
+DP 62:39:56 N 018:09:46 E
+DP 62:35:56 N 018:05:47 E
+DP 62:35:56 N 017:59:47 E
+DP 62:39:56 N 018:00:32 E
+*
+* R70D SKÄRSVIKEN
+AC R
+AN R70D SKÄRSVIKEN
+AL GND
+AH 1370m MSL
+DP 62:35:56 N 017:57:47 E
+DP 62:35:56 N 018:00:47 E
+DP 62:33:56 N 017:58:47 E
+DP 62:31:56 N 017:58:07 E
+DP 62:33:56 N 017:52:47 E
+DP 62:35:56 N 017:57:47 E
+*
+* R71 NÅTTARÖ
+*AC R
+*AN R71 NÅTTARÖ
+*AL GND
+*AH 12340m MSL
+*DP 59:00:58 N 018:29:17 E
+*DP 58:54:08 N 019:01:32 E
+*DP 58:48:28 N 018:50:17 E
+*DP 58:40:23 N 018:30:24 E
+*DP 58:32:43 N 018:11:47 E
+*DP 58:29:43 N 017:58:17 E
+*DP 58:34:59 N 017:54:57 E
+*DP 58:38:04 N 017:52:59 E
+*DP 58:51:58 N 017:52:17 E
+*DP 58:52:18 N 017:57:47 E
+*DP 58:54:58 N 018:07:24 E
+*DP 59:00:58 N 018:29:17 E
+*
+* R71A NÅTTARÖ
+AC R
+AN R71A NÅTTARÖ
+AL GND
+AH 12340m MSL
+DP 58:54:58 N 018:07:24 E
+DP 58:34:59 N 017:54:57 E
+DP 58:38:04 N 017:52:59 E
+DP 58:51:58 N 017:52:17 E
+DP 58:52:18 N 017:57:47 E
+DP 58:54:58 N 018:07:24 E
+*
+* R71B NÅTTARÖ
+AC R
+AN R71B NÅTTARÖ
+AL GND
+AH 12340m MSL
+DP 58:54:58 N 018:07:24 E
+DP 58:43:41 N 018:14:04 E
+DP 58:34:59 N 017:54:57 E
+DP 58:54:58 N 018:07:24 E
+*
+* R71C NÅTTARÖ
+AC R
+AN R71C NÅTTARÖ
+AL GND
+AH 12340m MSL
+DP 58:54:58 N 018:07:24 E
+DP 58:48:58 N 018:25:48 E
+DP 58:45:40 N 018:18:27 E
+DP 58:43:41 N 018:14:04 E
+DP 58:54:58 N 018:07:24 E
+*
+* R71D NÅTTARÖ
+AC R
+AN R71D NÅTTARÖ
+AL GND
+AH 12340m MSL
+DP 59:00:58 N 018:29:17 E
+DP 58:53:58 N 018:30:47 E
+DP 58:48:58 N 018:25:48 E
+DP 58:54:58 N 018:07:24 E
+DP 59:00:58 N 018:29:17 E
+*
+* R71E NÅTTARÖ
+AC R
+AN R71E NÅTTARÖ
+AL GND
+AH 12340m MSL
+DP 58:45:40 N 018:18:27 E
+DP 58:40:23 N 018:30:24 E
+DP 58:32:43 N 018:11:47 E
+DP 58:29:43 N 017:58:17 E
+DP 58:34:59 N 017:54:57 E
+DP 58:43:41 N 018:14:04 E
+DP 58:45:40 N 018:18:27 E
+*
+* R71F NÅTTARÖ
+AC R
+AN R71F NÅTTARÖ
+AL GND
+AH 12340m MSL
+DP 59:00:58 N 018:29:17 E
+DP 58:54:08 N 019:01:32 E
+DP 58:48:28 N 018:50:17 E
+DP 58:40:23 N 018:30:24 E
+DP 58:45:40 N 018:18:27 E
+DP 58:48:58 N 018:25:48 E
+DP 58:53:58 N 018:30:47 E
+DP 59:00:58 N 018:29:17 E
+*
+* R74 ARVIDSJAUR
+*AC R
+*AN R74 ARVIDSJAUR
+*AL GND
+*AH 4720m MSL
+*DP 65:35:25 N 019:03:15 E
+*DP 65:35:25 N 019:08:45 E
+*DP 65:33:55 N 019:12:45 E
+*DP 65:31:25 N 019:15:15 E
+*DP 65:29:55 N 019:14:15 E
+*DP 65:28:25 N 019:03:45 E
+*DP 65:32:55 N 019:02:15 E
+*DP 65:35:25 N 019:03:15 E
+*
+* R74A ARVIDSJAUR
+AC R
+AN R74A ARVIDSJAUR
+AL GND
+AH 4720m MSL
+DP 65:35:25 N 019:03:15 E
+DP 65:31:25 N 019:15:15 E
+DP 65:29:55 N 019:14:15 E
+DP 65:28:25 N 019:03:45 E
+DP 65:32:55 N 019:02:15 E
+DP 65:35:25 N 019:03:15 E
+*
+* R74B ARVIDSJAUR
+AC R
+AN R74B ARVIDSJAUR
+AL GND
+AH 4720m MSL
+DP 65:35:25 N 019:03:15 E
+DP 65:35:25 N 019:08:45 E
+DP 65:33:55 N 019:12:45 E
+DP 65:31:25 N 019:15:15 E
+DP 65:35:25 N 019:03:15 E
+*
+* R75 SKÖVDE
+AC R
+AN R75 SKÖVDE
+AL GND
+AH 3050m MSL
+DP 58:19:28 N 013:51:49 E
+DP 58:18:58 N 013:55:49 E
+DP 58:15:28 N 013:54:49 E
+DP 58:15:58 N 013:49:49 E
+DP 58:19:28 N 013:51:49 E
+*
+* R76 LOMBEN
+AC R
+AN R76 LOMBEN
+AL GND
+AH 4420m MSL
+DP 66:14:55 N 023:08:42 E
+DP 66:09:55 N 023:12:42 E
+DP 66:06:55 N 023:11:42 E
+DP 66:09:55 N 022:55:43 E
+DP 66:13:55 N 022:56:43 E
+DP 66:14:55 N 023:08:42 E
+*
+* R77 SKOGSTIBBLE
+AC R
+AN R77 SKOGSTIBBLE
+AL GND
+AH 1070m MSL
+DP 59:49:27 N 017:17:47 E
+DP 59:46:58 N 017:18:47 E
+DP 59:46:58 N 017:13:47 E
+DP 59:48:57 N 017:13:47 E
+DP 59:49:27 N 017:17:47 E
+*
+* R78 HORSSJÖN
+AC R
+AN R78 HORSSJÖN
+AL GND
+AH 2590m MSL
+DP 59:46:57 N 013:44:19 E
+DP 59:45:57 N 013:49:49 E
+DP 59:41:47 N 013:49:49 E
+DP 59:41:57 N 013:44:49 E
+DP 59:43:57 N 013:42:49 E
+DP 59:46:57 N 013:44:19 E
+*
+* R79 KLAGSTORP
+AC R
+AN R79 KLAGSTORP
+AL GND
+AH 1370m MSL
+DP 58:22:30 N 013:50:21 E
+DP 58:22:10 N 013:55:36 E
+DP 58:18:58 N 013:55:49 E
+DP 58:19:28 N 013:51:49 E
+DP 58:20:31 N 013:51:14 E
+DP 58:21:18 N 013:49:45 E
+DP 58:21:33 N 013:49:46 E
+DP 58:22:24 N 013:50:18 E
+DP 58:22:30 N 013:50:21 E
+*
+* R85 HOLMÖGADD
+AC R
+AN R85 HOLMÖGADD
+AL GND
+AH UNL
+DP 63:40:56 N 020:50:45 E
+DP 63:40:56 N 020:55:15 E
+DP 63:31:56 N 020:46:15 E
+DP 63:34:56 N 020:40:15 E
+DP 63:40:56 N 020:50:45 E
+*
+* R87 SÖDERARM
+AC R
+AN R87 SÖDERARM
+AL GND
+AH UNL
+DP 59:52:43 N 019:06:35 E
+DP 59:50:38 N 019:13:56 E
+DP 59:47:28 N 019:22:16 E
+DP 59:44:28 N 019:24:46 E
+DP 59:39:28 N 019:11:46 E
+DP 59:46:58 N 019:02:47 E
+DP 59:52:43 N 019:06:35 E
+*
+* R88 LANDSORT
+AC R
+AN R88 LANDSORT
+AL GND
+AH UNL
+DP 58:53:28 N 017:42:02 E
+DP 58:39:58 N 017:51:17 E
+DP 58:48:39 N 017:37:51 E
+DP 58:53:28 N 017:42:02 E
+*
+* R91 STÄRNÖ
+AC R
+AN R91 STÄRNÖ
+AL GND
+AH UNL
+V X=56:08:29 N 014:50:49 E
+DC 1.6
+*
+* R93 STYRSÖ
+AC R
+AN R93 STYRSÖ
+AL GND
+AH UNL
+DP 57:39:18 N 011:43:17 E
+DP 57:39:18 N 011:47:01 E
+DP 57:37:21 N 011:47:35 E
+DP 57:36:44 N 011:49:20 E
+DP 57:35:28 N 011:49:25 E
+DP 57:34:58 N 011:42:50 E
+DP 57:39:18 N 011:43:17 E
+*
+* R94 SÖRENTORP
+AC R
+AN R94 SÖRENTORP
+AL GND
+AH 460M MSL
+V X=59:23:48 N 017:59:29 E
+DC 0.5
+*
+* R95 MARSTRAND
+AC R
+AN R95 MARSTRAND
+AL GND
+AH UNL
+DP 57:57:11 N 011:43:06 E
+DP 57:56:23 N 011:44:50 E
+DP 57:54:35 N 011:42:22 E
+DP 57:54:58 N 011:38:38 E
+DP 57:57:11 N 011:43:06 E
+*
+* R96 BERGA
+AC R
+AN R96 BERGA
+AL GND
+AH 670m MSL
+DP 59:05:36 N 018:08:06 E
+DP 59:04:50 N 018:08:52 E
+DP 59:04:14 N 018:06:40 E
+DP 59:04:06 N 018:06:35 E
+DP 59:03:47 N 018:05:24 E
+DP 59:04:27 N 018:04:12 E
+DP 59:05:36 N 018:08:06 E
+*
+* R97 KUMLA
+AC R
+AN R97 KUMLA
+AL GND
+AH 610m MSL
+V X=59:07:15 N 015:07:18 E
+DC 1.1
+*
+* R98 HALL
+AC R
+AN R98 HALL
+AL GND
+AH 610m MSL
+V X=59:09:46 N 017:40:59 E
+DC 1.1
+*
+* R99 TIDAHOLM
+AC R
+AN R99 TIDAHOLM
+AL GND
+AH 610m MSL
+V X=58:10:43 N 013:55:58 E
+DC 1.1
+*
+* R100 SALTVIK
+AC R
+AN R100 SALTVIK
+AL GND
+AH 610m MSL
+V X=62:39:14 N 017:53:43 E
+DC 1.1
+*
+* R101 NORRTÄLJE
+AC R
+AN R101 NORRTÄLJE
+AL GND
+AH 610m MSL
+V X=59:46:12 N 018:42:26 E
+DC 1.1
+*
+* R102 HAGA
+AC R
+AN R102 HAGA
+AL GND
+AH 610m MSL
+V X=59:21:50 N 018:02:20 E
+DC 0.6
+*
+* R103 REMMENE
+AC R
+AN R103 REMMENE
+AL GND
+AH 6160m MSL
+DP 58:04:17 N 012:59:56 E
+DP 58:01:25 N 013:00:14 E
+DP 58:00:11 N 012:56:35 E
+DP 58:00:44 N 012:54:04 E
+DP 58:02:32 N 012:52:56 E
+DP 58:04:17 N 012:59:56 E
+*
+* R104 KÄNSÖ
+*AC R
+*AN R104 KÄNSÖ
+*AL GND
+*AH 2740m MSL
+*DP 57:40:00 N 011:12:51 E
+*DP 57:40:00 N 011:28:51 E
+*DP 57:40:00 N 011:35:14 E
+*DP 57:40:00 N 011:44:24 E
+*DP 57:37:20 N 011:45:46 E
+*DP 57:34:58 N 011:46:50 E
+*DP 57:33:10 N 011:45:33 E
+*DP 57:30:30 N 011:43:39 E
+*DP 57:30:30 N 011:28:51 E
+*DP 57:30:30 N 011:26:31 E
+*DP 57:40:00 N 011:12:51 E
+*
+* R104A KÄNSÖ
+AC R
+AN R104A KÄNSÖ
+AL GND
+AH 2740m MSL
+DP 57:40:00 N 011:35:14 E
+DP 57:40:00 N 011:44:24 E
+DP 57:37:20 N 011:45:46 E
+DP 57:34:58 N 011:46:50 E
+DP 57:33:10 N 011:45:33 E
+DP 57:33:10 N 011:38:25 E
+DP 57:40:00 N 011:35:14 E
+*
+* R104B KÄNSÖ
+AC R
+AN R104B KÄNSÖ
+AL GND
+AH 2740m MSL
+DP 57:40:00 N 011:28:51 E
+DP 57:40:00 N 011:35:14 E
+DP 57:40:00 N 011:44:24 E
+DP 57:37:20 N 011:45:46 E
+DP 57:34:58 N 011:46:50 E
+DP 57:30:30 N 011:43:39 E
+DP 57:30:30 N 011:28:51 E
+DP 57:40:00 N 011:28:51 E
+*
+* R104C KÄNSÖ
+AC R
+AN R104C KÄNSÖ
+AL GND
+AH 2740m MSL
+DP 57:40:00 N 011:12:51 E
+DP 57:40:00 N 011:28:51 E
+DP 57:30:30 N 011:28:51 E
+DP 57:30:30 N 011:26:31 E
+DP 57:40:00 N 011:12:51 E
+*
+* R105 TUMBA
+AC R
+AN R105 TUMBA
+AL GND
+AH 610m MSL
+V X=59:12:05 N 017:49:30 E
+DC 0.6
+*
+* R106 VÄXJÖ
+AC R
+AN R106 VÄXJÖ
+AL GND
+AH 490m MSL
+V X=56:52:03 N 014:49:43 E
+DC 0.6
+*
+* R107 FORSMARK
+AC R
+AN R107 FORSMARK
+AL GND
+AH 610m MSL
+V X=60:24:12 N 018:10:30 E
+DC 1.0
+*
+* R108 OSKARSHAMN
+AC R
+AN R108 OSKARSHAMN
+AL GND
+AH 610m MSL
+V X=57:24:54 N 016:40:18 E
+DC 1.0
+*
+* R109 RINGHALS
+AC R
+AN R109 RINGHALS
+AL GND
+AH 610m MSL
+V X=57:15:30 N 012:06:36 E
+DC 1.0
+*
+* R110 HUDDINGE
+AC R
+AN R110 HUDDINGE
+AL GND
+AH 460m MSL
+V X=59:12:52 N 017:55:57 E
+DC 0.6
+*
+* R112 VÄLLINGE
+AC R
+AN R112 VÄLLINGE
+AL GND
+AH 610m MSL
+V X=59:15:43 N 017:40:53 E
+DC 1.8
+*
+* R113 STOCKHOLM
+AC R
+AN R113 STOCKHOLM
+AL GND
+AH 300m MSL
+DP 59:20:15 N 018:02:00 E
+DP 59:20:10 N 018:05:09 E
+DP 59:19:14 N 018:04:29 E
+DP 59:19:40 N 018:01:41 E
+DP 59:20:15 N 018:02:00 E
+*
+* R114 DJURÖ
+AC R
+AN R114 DJURÖ
+AL GND
+AH 370m MSL
+DP 58:52:35 N 013:27:59 E
+DP 58:52:32 N 013:29:17 E
+DP 58:51:17 N 013:30:52 E
+DP 58:50:08 N 013:30:35 E
+DP 58:49:33 N 013:28:03 E
+DP 58:49:24 N 013:24:33 E
+DP 58:49:53 N 013:24:19 E
+DP 58:52:35 N 013:27:59 E
+*
+* R115 FULUFJÄLLET - Coordinates (border) via eCharts
+AC R
+AN R115 FULUFJÄLLET
+AL GND
+AH FL70
+DP 61:40:34 N 012:37:41 E
+DP 61:34:40 N 012:55:03 E
+DP 61:24:35 N 012:55:31 E
+DP 61:23:16 N 012:49:41 E
+DP 61:34:07 N 012:34:09 E
+DP 61:34:07 N 012:31:25 E
+DP 61:39:32 N 012:30:15 E
+DP 61:40:34 N 012:37:41 E
+*
+* R116 FÄRNEBOFJÄRDEN
+AC R
+AN R116 FÄRNEBOFJÄRDEN
+AL GND
+AH 370m MSL
+DP 60:17:44 N 016:50:24 E
+DP 60:17:31 N 016:52:38 E
+DP 60:16:31 N 016:52:58 E
+DP 60:15:47 N 016:54:47 E
+DP 60:14:22 N 016:53:46 E
+DP 60:15:40 N 016:51:39 E
+DP 60:15:00 N 016:49:41 E
+DP 60:13:18 N 016:51:59 E
+DP 60:10:30 N 016:46:34 E
+DP 60:08:40 N 016:48:55 E
+DP 60:05:53 N 016:43:27 E
+DP 60:07:53 N 016:41:41 E
+DP 60:08:52 N 016:44:22 E
+DP 60:11:43 N 016:42:11 E
+DP 60:11:00 N 016:39:17 E
+DP 60:11:20 N 016:38:32 E
+DP 60:11:59 N 016:41:39 E
+DP 60:13:03 N 016:41:25 E
+DP 60:14:08 N 016:45:06 E
+DP 60:12:51 N 016:47:44 E
+DP 60:17:15 N 016:48:41 E
+DP 60:17:44 N 016:50:24 E
+*
+* R117 NYNÄSHAMN
+AC R
+AN R117 NYNÄSHAMN
+AL GND
+AH 430m MSL
+V X=58:55:23 N 017:58:04 E
+DC 0.6
+*
+* R118 TÄRNÖ NORTH
+AC R
+AN R118 TÄRNÖ NORTH
+AL GND
+AH 12340m MSL
+DP 56:06:59 N 015:04:49 E
+DP 56:04:16 N 015:23:49 E
+DP 55:57:59 N 015:27:49 E
+DP 55:54:29 N 015:33:49 E
+DP 55:58:10 N 014:48:50 E
+DP 56:06:29 N 014:58:19 E
+DP 56:06:59 N 015:04:49 E
+*
+* R119 TÄRNÖ WEST
+AC R
+AN R119 TÄRNÖ WEST
+AL GND
+AH 12340m MSL
+DP 55:58:10 N 014:48:50 E
+DP 55:56:29 N 015:09:49 E
+DP 55:53:53 N 015:09:49 E
+DP 55:53:54 N 015:09:30 E
+DP 55:53:33 N 015:09:05 E
+DP 55:53:12 N 015:08:40 E
+DP 55:52:52 N 015:08:13 E
+DP 55:52:33 N 015:07:44 E
+DP 55:52:14 N 015:07:15 E
+DP 55:52:03 N 015:06:58 E
+DP 55:51:50 N 015:06:35 E
+DP 55:51:32 N 015:06:03 E
+DP 55:51:15 N 015:05:31 E
+DP 55:50:59 N 015:04:57 E
+DP 55:50:43 N 015:04:22 E
+DP 55:50:28 N 015:03:46 E
+DP 55:50:14 N 015:03:10 E
+DP 55:50:00 N 015:02:32 E
+DP 55:49:51 N 015:02:06 E
+DP 55:49:39 N 015:01:30 E
+DP 55:49:27 N 015:00:51 E
+DP 55:49:16 N 015:00:11 E
+DP 55:49:05 N 014:59:31 E
+DP 55:48:55 N 014:58:50 E
+DP 55:48:48 N 014:58:16 E
+DP 55:48:43 N 014:57:51 E
+DP 55:48:35 N 014:57:09 E
+DP 55:48:27 N 014:56:26 E
+DP 55:48:21 N 014:55:43 E
+DP 55:48:15 N 014:55:00 E
+DP 55:48:10 N 014:54:16 E
+DP 55:48:07 N 014:53:32 E
+DP 55:48:04 N 014:52:48 E
+DP 55:47:56 N 014:50:19 E
+DP 55:47:48 N 014:47:56 E
+DP 55:47:19 N 014:45:31 E
+DP 55:46:48 N 014:43:02 E
+DP 55:46:17 N 014:40:32 E
+DP 55:46:09 N 014:39:49 E
+DP 55:49:59 N 014:39:49 E
+DP 55:58:10 N 014:48:50 E
+*
+* R120 TÄRNÖ EAST
+AC R
+AN R120 TÄRNÖ EAST
+AL GND
+AH 12340m MSL
+DP 55:56:29 N 015:09:49 E
+DP 55:53:59 N 015:39:49 E
+DP 55:44:52 N 015:39:49 E
+DP 55:44:52 N 015:39:45 E
+DP 55:44:55 N 015:39:01 E
+DP 55:44:59 N 015:38:17 E
+DP 55:45:04 N 015:37:33 E
+DP 55:45:09 N 015:36:50 E
+DP 55:45:16 N 015:36:07 E
+DP 55:45:23 N 015:35:24 E
+DP 55:45:31 N 015:34:42 E
+DP 55:45:40 N 015:34:01 E
+DP 55:45:50 N 015:33:20 E
+DP 55:46:00 N 015:32:39 E
+DP 55:46:12 N 015:32:00 E
+DP 55:46:24 N 015:31:21 E
+DP 55:46:37 N 015:30:42 E
+DP 55:46:50 N 015:30:05 E
+DP 55:47:05 N 015:29:29 E
+DP 55:47:20 N 015:28:53 E
+DP 55:47:35 N 015:28:18 E
+DP 55:47:52 N 015:27:45 E
+DP 55:48:09 N 015:27:12 E
+DP 55:48:27 N 015:26:40 E
+DP 55:48:35 N 015:26:26 E
+DP 55:50:11 N 015:23:45 E
+DP 55:51:48 N 015:21:03 E
+DP 55:53:23 N 015:18:24 E
+DP 55:53:37 N 015:14:12 E
+DP 55:53:48 N 015:11:11 E
+DP 55:53:53 N 015:09:49 E
+DP 55:56:29 N 015:09:49 E
+*
+* R121 REVINGE
+*AC R
+*AN R121 REVINGE
+*AL GND
+*AH 610m MSL
+*DP 55:46:29 N 013:42:02 E
+*DP 55:38:09 N 013:40:45 E
+*DP 55:38:20 N 013:38:19 E
+*DP 55:38:27 N 013:36:32 E
+*DP 55:38:41 N 013:29:31 E
+*DP 55:40:52 N 013:27:52 E
+*DP 55:46:07 N 013:26:10 E
+*DP 55:46:10 N 013:36:16 E
+*DP 55:46:29 N 013:42:02 E
+*
+* R121A REVINGE
+AC R
+AN R121A REVINGE
+AL GND
+AH 610m MSL
+DP 55:46:10 N 013:36:16 E
+DP 55:38:41 N 013:29:31 E
+DP 55:40:52 N 013:27:52 E
+DP 55:46:07 N 013:26:10 E
+DP 55:46:10 N 013:36:16 E
+*
+* R121B REVINGE
+AC R
+AN R121B REVINGE
+AL GND
+AH 610m MSL
+DP 55:46:29 N 013:42:02 E
+DP 55:38:09 N 013:40:45 E
+DP 55:38:20 N 013:38:19 E
+DP 55:38:27 N 013:36:32 E
+DP 55:38:41 N 013:29:31 E
+DP 55:46:10 N 013:36:16 E
+DP 55:46:29 N 013:42:02 E
+*
+* R122 MUSKÖ
+AC R
+AN R122 MUSKÖ
+AL GND
+AH 1220m MSL
+DP 59:08:32 N 018:18:40 E
+DP 59:00:58 N 018:29:17 E
+DP 58:54:58 N 018:07:24 E
+DP 58:59:53 N 017:54:47 E
+DP 59:03:47 N 018:05:24 E
+DP 59:04:06 N 018:06:35 E
+DP 59:04:14 N 018:06:40 E
+DP 59:04:50 N 018:08:51 E
+DP 59:08:32 N 018:18:40 E
+*
+* R123 SANDBY
+AC R
+AN R123 SANDBY
+AL GND
+AH 460m MSL
+DP 55:46:07 N 013:26:10 E
+DP 55:40:52 N 013:27:52 E
+DP 55:41:15 N 013:25:06 E
+DP 55:42:22 N 013:23:20 E
+DP 55:43:31 N 013:24:12 E
+DP 55:43:23 N 013:24:53 E
+DP 55:43:27 N 013:25:34 E
+DP 55:43:55 N 013:25:52 E
+DP 55:44:09 N 013:24:41 E
+DP 55:46:07 N 013:26:10 E
+*
+* R124 BJÖRKBORN
+AC R
+AN R124 BJÖRKBORN
+AL GND
+AH 850m MSL
+DP 59:23:04 N 014:33:10 E
+DP 59:23:04 N 014:33:18 E
+DP 59:22:31 N 014:33:18 E
+DP 59:22:09 N 014:33:26 E
+DP 59:21:41 N 014:33:24 E
+DP 59:20:43 N 014:32:47 E
+DP 59:20:31 N 014:32:52 E
+DP 59:20:27 N 014:31:32 E
+DP 59:21:11 N 014:31:03 E
+DP 59:21:35 N 014:31:00 E
+DP 59:22:10 N 014:31:16 E
+DP 59:22:17 N 014:31:16 E
+DP 59:22:28 N 014:31:40 E
+DP 59:23:04 N 014:33:10 E
+*
+* R126 RÅGÅRDEN
+AC R
+AN R126 RÅGÅRDEN
+AL GND
+AH 400m MSL
+V X=57:47:23 N 012:07:03 E
+DC 0.3
+*
+* R127 SOLNA
+AC R
+AN R127 SOLNA
+AL GND
+AH 610m MSL
+V X=59:21:09 N 018:00:38 E
+DC 0.5
+*
+* R128 HARPSUND
+AC R
+AN R128 HARPSUND
+AL GND
+AH 610m MSL
+V X=59:06:01 N 016:28:52 E
+DC 1.0
+*
+* R129 HELSINGBORG
+AC R
+AN R129 HELSINGBORG
+AL 120m GND
+AH 370m MSL
+DP 56:05:26 N 012:41:08 E
+DP 56:05:24 N 012:41:53 E
+DP 56:04:44 N 012:42:56 E
+DP 56:05:05 N 012:43:22 E
+DP 56:04:48 N 012:45:54 E
+DP 56:04:20 N 012:45:38 E
+DP 56:04:10 N 012:46:10 E
+DP 56:03:47 N 012:46:01 E
+DP 56:03:40 N 012:44:53 E
+DP 56:02:37 N 012:45:33 E
+DP 56:01:43 N 012:45:48 E
+DP 56:01:04 N 012:45:45 E
+DP 56:01:00 N 012:46:45 E
+DP 56:00:09 N 012:46:44 E
+DP 56:00:06 N 012:45:32 E
+DP 55:59:48 N 012:45:34 E
+DP 55:59:25 N 012:44:43 E
+DP 55:59:29 N 012:44:33 E
+DP 55:59:57 N 012:44:03 E
+DP 56:00:21 N 012:43:01 E
+DP 56:00:17 N 012:42:45 E
+DP 56:00:24 N 012:42:11 E
+DP 56:01:04 N 012:41:59 E
+DP 56:01:28 N 012:41:41 E
+DP 56:01:32 N 012:41:25 E
+DP 56:01:39 N 012:41:19 E
+DP 56:02:22 N 012:41:15 E
+DP 56:03:46 N 012:40:40 E
+DP 56:04:00 N 012:40:28 E
+DP 56:04:13 N 012:41:30 E
+DP 56:04:35 N 012:41:32 E
+DP 56:04:45 N 012:40:41 E
+DP 56:05:26 N 012:41:08 E
+*
+* R130 MALMÖ
+AC R
+AN R130 MALMÖ
+AL 120m GND
+AH 370m MSL
+DP 55:39:02 N 013:05:53 E
+DP 55:38:30 N 013:06:15 E
+DP 55:37:22 N 013:04:03 E
+DP 55:36:28 N 013:05:24 E
+DP 55:36:44 N 013:06:44 E
+DP 55:35:38 N 013:07:01 E
+DP 55:34:40 N 013:06:39 E
+DP 55:33:58 N 013:05:17 E
+DP 55:33:00 N 013:03:42 E
+DP 55:32:44 N 012:59:37 E
+DP 55:32:47 N 012:57:33 E
+DP 55:33:46 N 012:55:30 E
+DP 55:33:48 N 012:54:04 E
+DP 55:33:59 N 012:53:34 E
+DP 55:35:41 N 012:55:26 E
+DP 55:36:19 N 012:58:11 E
+DP 55:36:52 N 012:58:13 E
+DP 55:38:14 N 012:59:44 E
+DP 55:38:36 N 013:03:31 E
+DP 55:39:02 N 013:05:53 E
+*
+* R200A TORSBY
+AC R
+AN R200A TORSBY
+AL 1520m MSL
+AH FL195
+DP 60:43:00 N 013:37:00 E
+DP 60:14:00 N 013:51:00 E
+DP 60:14:00 N 013:02:00 E
+DP 60:28:00 N 012:50:00 E
+DP 60:43:00 N 013:37:00 E
+*
+* R200B TORSBY
+AC R
+AN R200B TORSBY
+AL 1520m MSL
+AH FL195
+DP 60:46:00 N 014:20:00 E
+DP 60:14:00 N 014:47:00 E
+DP 60:14:00 N 013:51:00 E
+DP 60:43:00 N 013:37:00 E
+DP 60:46:00 N 014:20:00 E
+*
+* R204A ÅLLEBERG EXTENDED
+AC R
+AN R204A ÅLLEBERG EXTENDED
+AL 910m MSL
+AH FL195
+DP 58:14:38 N 013:45:22 E
+DP 58:10:59 N 013:57:10 E
+DP 58:02:02 N 013:58:04 E
+DP 57:54:54 N 013:52:54 E
+DP 58:01:00 N 013:15:29 E
+DP 58:14:38 N 013:45:22 E
+*
+* R204B ÅLLEBERG EXTENDED
+AC R
+AN R204B ÅLLEBERG EXTENDED
+AL 910m MSL
+AH FL195
+DP 58:01:00 N 013:15:29 E
+DP 57:54:54 N 013:52:54 E
+DP 57:48:16 N 013:48:00 E
+DP 57:46:02 N 013:11:57 E
+DP 58:01:00 N 013:15:29 E
+*
+* R210 HEDLANDA
+AC R
+AN R210 HEDLANDA
+AL FL95
+AH FL195
+V X=62:26:03 N 013:32:24 E
+DC 22
+*
+********************************************************************************
+*                                                                              *
+* Temporary Restricted Areas for soaring                                       *
+*                                                                              *
+********************************************************************************
+*
+* Hemavan
+AC W
+AN Hemavan
+AL FL95
+AH FL280
+DP 66:05:38 N 014:58:03 E
+DP 66:01:46 N 015:28:25 E
+DP 66:00:01 N 015:53:41 E
+DP 65:28:08 N 015:54:15 E
+DP 65:28:08 N 014:37:29 E
+DP 65:45:04 N 014:45:22 E
+DP 65:49:41 N 014:45:01 E
+DP 66:04:52 N 014:40:25 E
+DP 66:05:38 N 014:58:03 E
+*
+* Ottsjö
+AC W
+AN Ottsjö
+AL 1520m MSL
+AH FL280
+DP 63:44:53 N 012:44:05 E
+DP 63:44:46 N 013:15:20 E
+DP 63:35:52 N 013:50:57 E
+DP 63:10:00 N 013:20:51 E
+DP 63:02:24 N 013:48:40 E
+DP 62:49:15 N 013:23:02 E
+DP 63:03:30 N 012:19:04 E
+DP 63:16:11 N 012:07:12 E
+DP 63:44:53 N 012:44:05 E
+*
+* Pirttivuopio
+AC W
+AN Pirttivuopio
+AL 1520m MSL
+AH FL280
+DP 68:03:00 N 019:22:00 E
+DP 67:37:00 N 019:22:00 E
+DP 67:37:00 N 018:17:00 E
+DP 68:03:00 N 018:17:00 E
+DP 68:03:00 N 019:22:00 E
+*
+*
+* End of data
+*
