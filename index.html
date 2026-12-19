@@ -606,6 +606,17 @@ body.pOn #sheet{transform:translateY(105%)!important;transition:transform .35s v
 .kb .bs{background:var(--soft)}
 .kb .ret{background:var(--grad);color:#fff}
 .kb .ret.off2{opacity:.4}
+html.desk #md.find{max-width:760px;height:min(820px,92dvh);max-height:92dvh}
+html.desk #md.find .kb,html.desk #md.find .qt{display:none}
+html.desk #md.find .mb{padding-bottom:12px}
+.fq input{flex:1;min-width:0;background:none;border:0;outline:0;font:700 24px var(--num);letter-spacing:.04em;color:var(--strong);height:100%;user-select:text;-webkit-user-select:text}
+.fq input::placeholder{color:var(--mute);font-weight:600;font-size:18px;letter-spacing:0}
+.fq .kh{flex:none;font-size:12px;color:var(--mute);white-space:nowrap;padding-right:8px}
+.fq .kh kbd{font:600 11px var(--num);background:var(--card);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 5px;margin:0 1px}
+.fq .fn{font:600 13px Barlow,sans-serif;color:var(--mute);white-space:nowrap;padding-right:6px}
+html.desk .fres button:hover{background:var(--soft2)}
+.fres li.sel>button{background:color-mix(in srgb,#3d7bff 16%,transparent);box-shadow:inset 3px 0 0 #3d7bff}
+html.desk .fres button{min-height:48px}
 #md.find .mh .done{min-height:40px;padding:0 16px;border-radius:999px;background:var(--grad);color:#fff;font-weight:700}
 .kr{display:grid;gap:5px}
 .kb button{height:46px;border-radius:9px;background:var(--soft2);color:var(--strong);font:700 19px var(--num);display:grid;place-items:center;transition:opacity .15s,background .15s}
@@ -657,6 +668,15 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 const toast=(t,act)=>{const e=$('toast');e.innerHTML='<span>'+esc(t)+'</span>'+(act?`<button type="button">${esc(act[0])}</button>`:'');e.hidden=false;
   if(act)e.querySelector('button').onclick=()=>{e.hidden=true;act[1]()};clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,act?4000:2600)};
 const mobile=()=>!matchMedia('(min-width:900px)').matches;
+const deskUI=()=>matchMedia('(hover:hover) and (pointer:fine) and (min-width:700px)').matches;
+document.documentElement.classList.toggle('desk',deskUI());
+matchMedia('(hover:hover) and (pointer:fine) and (min-width:700px)').addEventListener?.('change',()=>document.documentElement.classList.toggle('desk',deskUI()));
+/* teksten voor muis i.p.v. vinger */
+const DWR=[[/Lang drukken/g,'Rechtsklikken'],[/lang drukken/g,'rechtsklikken'],[/één tik\b/g,'één klik'],[/\bTikken\b/g,'Klikken'],[/\btikken\b/g,'klikken'],[/\bTik\b/g,'Klik'],[/\btik\b/g,'klik'],[/\btik letters\b/g,'typ om te zoeken']];
+const dw=t=>{if(!deskUI()||!t)return t;for(const[a,b]of DWR)t=t.replace(a,b);return t};
+const dwNode=n=>{if(!deskUI())return;const tw=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let x;while(x=tw.nextNode()){if(/[Tt]ik|[Ll]ang drukken/.test(x.nodeValue)){const v=dw(x.nodeValue);if(v!==x.nodeValue)x.nodeValue=v}}};
+new MutationObserver(ms=>{if(!deskUI())return;for(const m of ms)for(const n of m.addedNodes){if(n.nodeType===3){if(/[Tt]ik|[Ll]ang drukken/.test(n.nodeValue))n.nodeValue=dw(n.nodeValue)}else if(n.nodeType===1&&!n.closest?.('.leaflet-pane'))dwNode(n)}}).observe(document.body,{childList:true,subtree:true});
+addEventListener('DOMContentLoaded',()=>dwNode(document.body));setTimeout(()=>dwNode(document.body),0);
 const ICON={
   plus:'<path d="M12 5v14M5 12h14"/>',list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',save:'<path d="M5 3h11l3 3v15H5Z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/>',
   out:'<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v4h16v-4"/>',layers:'<path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 13 10 5 10-5"/>',air:'<path d="M3 12c4-6 14-6 18 0-4 6-14 6-18 0Z"/><circle cx="12" cy="12" r="3"/>',
@@ -664,7 +684,7 @@ const ICON={
 const ico=k=>`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
 
 /* ================= automatisch bijwerken ================= */
-const APP_VERSION='1.0.24';
+const APP_VERSION='1.0.25';
 async function checkUpdate(){
   try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
     if(v&&v!==APP_VERSION&&ov.hidden&&!drag){LS.set('ts.updated',v);location.replace(location.pathname+'?v='+encodeURIComponent(v))}}catch(e){}
@@ -1279,15 +1299,15 @@ function findDlg(mode='add'){
   const refNow=()=>{const P=task.pts;if(P.length)return isClosed()?P[P.length-2]:P[P.length-1];const c=map.getCenter();return{lat:c.lat,lon:c.lng,name:'kaartmidden'}};let ref=refNow();
   buildSearchIdx();
   const ccs=[...new Set(wps.map(w=>(w.country||'').toUpperCase()).filter(Boolean))].sort((a,b)=>ccName(a).localeCompare(ccName(b)));
-  const rows=['1234567890','QWERTYUIOP','ASDFGHJKL','ZXCVBNM'];
-  openModal(mode==='map'?'Zoeken op de kaart':'Punten toevoegen',`${mode==='add'?'<div class="fsum" id="fSum"></div><div class="tstrip" id="fStrip"></div>':''}<div class="fq"><b id="fQ"></b></div>
+  const rows=['1234567890','QWERTYUIOP','ASDFGHJKL','ZXCVBNM'],dk=deskUI();let sel=0;
+  openModal(mode==='map'?'Zoeken op de kaart':'Punten toevoegen',`${mode==='add'?'<div class="fsum" id="fSum"></div><div class="tstrip" id="fStrip"></div>':''}<div class="fq">${dk?`<input id="fIn" type="search" placeholder="Zoek op naam of code" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><span class="fn" id="fN"></span><span class="kh"><kbd>↑</kbd><kbd>↓</kbd> kiezen <kbd>Enter</kbd> ${mode==='map'?'tonen':'toevoegen'} <kbd>Esc</kbd> ${mode==='map'?'sluiten':'klaar'}</span>`:'<b id="fQ"></b>'}</div>
    <div class="fch" id="fType">${FTYPES.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('')}<span class="sep"></span><button data-s="near">Dichtbij</button><button data-s="az">A–Z</button><button data-r="1">Recent</button>${ccs.length>1?`<span class="sep"></span><button data-c="">Alle landen</button>${ccs.map(c=>`<button data-c="${esc(c)}">${esc(ccName(c))}</button>`).join('')}`:''}</div>
    <ul class="fres" id="fRes"></ul>
    <div class="qt" id="fQt"></div>
    <div class="kb" id="fKb">${rows.slice(0,3).map(r=>`<div class="kr" style="grid-template-columns:repeat(${r.length},1fr)">${[...r].map(ch=>`<button data-k="${ch}">${ch}</button>`).join('')}</div>`).join('')}
     <div class="kr" style="grid-template-columns:repeat(7,1fr) 1.6fr">${[...rows[3]].map(ch=>`<button data-k="${ch}">${ch}</button>`).join('')}<button class="bs" id="fDel" aria-label="Wissen"><svg viewBox="0 0 24 24"><path d="M21 5H9l-6 7 6 7h12Z"/><path d="m12 9 6 6M18 9l-6 6"/></svg></button></div>
     <div class="kr" style="grid-template-columns:1fr 1fr 3fr 1fr 1.8fr"><button data-k="-">-</button><button data-k=".">.</button><button data-k=" " class="wide">spatie</button><button data-k="/">/</button><button class="ret wide" id="fGo">${mode==='map'?'Toon':'Kies'}</button></div></div>`,()=>{
-    $('md').classList.add('find');
+    $('md').classList.add('find');if(dk)setTimeout(()=>$('fIn').focus(),60);
     if(mode==='add'){const d=document.createElement('button');d.className='done';d.textContent='Klaar';d.onclick=()=>{closeModal();if(task.pts.length)fit(true)};$('mxb').before(d);$('mxb').hidden=true}
     const render=()=>{
       ref=refNow();const q=fState.q,tf=FTYPES.find(t=>t[0]===fState.type)[2];
@@ -1299,7 +1319,7 @@ function findDlg(mode='add'){
       const next=new Set();for(const w of hits){for(const x of w._s)if(x.startsWith(q)&&x.length>q.length)next.add(x[q.length]);if(w._c.startsWith(q)&&w._c.length>q.length)next.add(w._c[q.length])}
       $('fKb').querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('off',!next.has(b.dataset.k)));
       $('fDel').classList.toggle('off',!q);
-      $('fQ').innerHTML=esc(q)+'<i></i>'+(q?` <span>${hits.length} treffer${hits.length===1?'':'s'}</span>`:` <span>${fState.recent?'recent gekozen':'tik letters'}</span>`);
+      if(dk){$('fN').textContent=q?hits.length+' treffer'+(hits.length===1?'':'s'):(fState.recent?'recent gekozen':'');if($('fIn').value&&!q)$('fIn').value=''}else $('fQ').innerHTML=esc(q)+'<i></i>'+(q?` <span>${hits.length} treffer${hits.length===1?'':'s'}</span>`:` <span>${fState.recent?'recent gekozen':'tik letters'}</span>`);
       let list=hits.map(w=>[dist(ref,w),w]);
       const pre=w=>q&&(w._n.startsWith(q)||w._c.startsWith(q))?0:1;
       if(fState.recent){}else if(fState.sort==='az')list.sort((a,b)=>pre(a[1])-pre(b[1])||a[1]._n.localeCompare(b[1]._n));else list.sort((a,b)=>pre(a[1])-pre(b[1])||a[0]-b[0]);
@@ -1310,7 +1330,7 @@ function findDlg(mode='add'){
       $('fRes').innerHTML=list.length?list.map(([d,w],k)=>{const at=q?w._n.indexOf(w._s.find(x=>x.startsWith(q))||'\u0000'):-1,hl=at>=0&&w._n.length===w.name.length?`${esc(w.name.slice(0,at))}<em>${esc(w.name.slice(at,at+q.length))}</em>${esc(w.name.slice(at+q.length))}`:esc(w.name);
         return`<li><button data-i="${k}"><span class="fi">${svgFor(w)[1]}</span><span class="nm"><b>${hl}</b><small>${esc(STYLE[w.style]||'Punt')}${w.code?' · '+esc(w.code):''}${w.country?' · '+esc(w.country):''}</small></span><span class="dk2">${km1(d)} km<small>${String(Math.round(brg(ref,w))).padStart(3,'0')}°</small></span></button></li>`}).join('')
         :`<li class="empty2">${fState.recent?'Nog geen recente punten':'Niets gevonden'}</li>`;
-      $('fRes')._list=list;
+      $('fRes')._list=list;sel=0;mark();
       $('fType').querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',!fState.recent&&b.dataset.t===fState.type));
       $('fType').querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',!fState.recent&&b.dataset.s===fState.sort));
       $('fType').querySelector('[data-r]').setAttribute('aria-pressed',fState.recent);
@@ -1318,6 +1338,7 @@ function findDlg(mode='add'){
       LS.set('ts.find',{type:fState.type,sort:fState.sort,cc:fState.cc});
     };
     let lastAdd=-1;
+    const mark=(scroll)=>{const li=$('fRes').querySelectorAll('li');li.forEach((x,i)=>x.classList.toggle('sel',dk&&i===sel));if(scroll&&li[sel])li[sel].scrollIntoView({block:'nearest'})};
     const shape=P=>{if(P.length<2)return'<svg viewBox="0 0 46 34"></svg>';const k=Math.cos(rad(P[0].lat)),xs=P.map(p=>p.lon*k),ys=P.map(p=>-p.lat),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),sc=Math.min(40/Math.max(1e-6,x1-x0),28/Math.max(1e-6,y1-y0)),ox=(46-(x1-x0)*sc)/2,oy=(34-(y1-y0)*sc)/2;
       const pt=P.map(p=>[((p.lon*k-x0)*sc+ox).toFixed(1),((-p.lat-y0)*sc+oy).toFixed(1)]);
       return`<svg viewBox="0 0 46 34"><polyline points="${pt.map(q=>q.join(',')).join(' ')}" fill="none" stroke="#2a5bff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>${pt.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="${i===0?3.2:2.4}" fill="${i===0?'#3d7bff':'#2200bd'}" stroke="#fff" stroke-width="1"/>`).join('')}</svg>`};
@@ -1342,6 +1363,17 @@ function findDlg(mode='add'){
       fState.q='';render()};
     $('fRes').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;pick($('fRes')._list[+b.dataset.i][1])};
     $('fRes').addEventListener('contextmenu',e=>{const b=e.target.closest('[data-i]');if(!b)return;e.preventDefault();const w=$('fRes')._list[+b.dataset.i][1];closeModal();wpDetail(w)});
+    if(dk){const inp=$('fIn');
+      inp.addEventListener('input',()=>{fState.q=norm(inp.value).replace(/^ +/,'');render()});
+      inp.addEventListener('keydown',e=>{const l=$('fRes')._list||[];
+        if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(l.length-1,sel+1);mark(1)}
+        else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,sel-1);mark(1)}
+        else if(e.key==='Enter'){e.preventDefault();if(l[sel]){pick(l[sel][1]);inp.value='';inp.focus()}}
+        else if(e.key==='Escape'){e.preventDefault();if(inp.value){inp.value='';fState.q='';render()}else{closeModal();if(mode==='add'&&task.pts.length)fit(true)}}
+        e.stopPropagation()});
+      $('fRes').addEventListener('mousemove',e=>{const b=e.target.closest('[data-i]');if(b&&+b.dataset.i!==sel){sel=+b.dataset.i;mark()}});
+      $('fRes').addEventListener('click',()=>{inp.value='';setTimeout(()=>inp.focus(),0)});
+      $('fType').addEventListener('click',()=>{inp.value='';setTimeout(()=>inp.focus(),0)})}
     render();
   });
 }
@@ -1364,8 +1396,11 @@ let meM=null;
 $('bLoc').onclick=()=>map.locate({setView:true,maxZoom:10,enableHighAccuracy:true});
 map.on('locationfound',e=>{if(meM)map.removeLayer(meM);meM=L.marker(e.latlng,{interactive:false,icon:L.divIcon({className:'me',iconSize:[18,18]})}).addTo(map)});
 map.on('locationerror',()=>toast('Locatie niet beschikbaar'));
-addEventListener('keydown',e=>{if($('md').classList.contains('find')&&!ov.hidden){const k=e.key.toUpperCase();if(k==='BACKSPACE'){$('fDel').click();e.preventDefault();return}if(k==='ENTER'){$('fGo').click();return}const b=[...document.querySelectorAll('#fKb [data-k]')].find(x=>x.dataset.k===(k===' '?' ':k));if(b&&!b.classList.contains('off')){b.click();e.preventDefault()}return}
-  if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();undo()}if(e.key==='Escape'){if(!ov.hidden)closeModal();else if(!$('apan').hidden)closeA();else if(prof)closeProf()}});
+addEventListener('keydown',e=>{if($('md').classList.contains('find')&&!ov.hidden){if($('fIn')){if(e.key==='Escape'){closeModal();return}if(document.activeElement!==$('fIn')&&e.key.length===1&&!e.ctrlKey&&!e.metaKey)$('fIn').focus();return}const k=e.key.toUpperCase();if(k==='BACKSPACE'){$('fDel').click();e.preventDefault();return}if(k==='ENTER'){$('fGo').click();return}const b=[...document.querySelectorAll('#fKb [data-k]')].find(x=>x.dataset.k===(k===' '?' ':k));if(b&&!b.classList.contains('off')){b.click();e.preventDefault()}return}
+  const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if(!typing&&ov.hidden&&!e.ctrlKey&&!e.metaKey&&!e.altKey){if(e.key==='/'||e.key==='f'||e.key==='F'){e.preventDefault();findDlg('map');return}if(e.key==='a'||e.key==='A'||e.key==='+'){e.preventDefault();findDlg('add');return}}
+  if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();findDlg('add');return}
+  if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!typing){e.preventDefault();undo()}if(e.key==='Escape'){if(!ov.hidden)closeModal();else if(!$('apan').hidden)closeA();else if(prof)closeProf()}});
 function saveTask(){if(task.pts.length<2)return toast('Taak heeft minstens 2 punten nodig');const all=LS.get('ts.tasks',[]);const i=all.findIndex(t=>t.id===task.id);const rec={id:task.id,name:task.name,saved:Date.now(),task};if(i>=0)all[i]=rec;else all.unshift(rec);LS.set('ts.tasks',all);toast('Taak opgeslagen')}
 $('bSave').onclick=saveTask;
 /* snelknoppen */
