@@ -112,7 +112,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .rb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #brand{width:46px;height:46px;border-radius:14px;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 20px rgba(0,0,0,.22)}
 #brand svg{width:30px;height:20px}
-#tname{flex:1;height:46px;border:0;padding:0 14px;font-weight:600;font-size:17px;border-radius:14px;color:var(--glass-ink)}
+#tname{flex:1;height:46px;border:0;padding:0 12px;font-weight:600;font-size:16px;border-radius:14px;color:var(--glass-ink)}
 #tname::placeholder{color:#9aa4ae}
 #fabs{position:fixed;z-index:1050;right:10px;top:calc(var(--top) + 64px);display:grid;gap:6px;animation:fadeUp .5s .3s var(--out) both}
 #fabs .rb{background:var(--glass);color:var(--glass-ink);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 18px rgba(0,0,0,.25)}
@@ -122,6 +122,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 <div id="top">
   <button id="brand" aria-label="Menu" title="Menu"><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M1 9h32M15 9l2-6 2 6M15 9l1 8h2l1-8M12 17h10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <input id="tname" class="glass" aria-label="Taaknaam" value="Nieuwe taak" enterkeyhint="done">
+  <button class="rb glass" id="bFind" aria-label="Zoeken op de kaart" title="Zoeken"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
   <button class="rb glass" id="bLayers" aria-label="Kaartlagen" title="Kaartlagen"><svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 13 10 5 10-5"/></svg></button>
   <button class="rb glass" id="bMenu" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div>
@@ -259,7 +260,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 </style>
     <div class="sec srch">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-      <input id="q" type="search" placeholder="Zoek vliegveld of keerpunt" aria-label="Zoek vliegveld of keerpunt" enterkeyhint="search" autocomplete="off">
+      <input id="q" type="search" placeholder="Zoek vliegveld of keerpunt" aria-label="Zoek vliegveld of keerpunt" readonly inputmode="none" autocomplete="off">
       <ul id="res"></ul>
     </div>
 
@@ -552,6 +553,38 @@ body.pOn #sheet{transform:translateY(105%)!important;transition:transform .35s v
 #md .drop{border:2px dashed var(--off);border-radius:16px}
 #md .tl li{border-bottom-color:var(--line)}
 #md a{color:var(--accink)}
+#md.find{max-height:96dvh;height:96dvh}
+#md.find .mb{display:flex;flex-direction:column;padding:4px 12px calc(8px + var(--bot));overflow:hidden;flex:1}
+.fq{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:14px;padding:0 6px 0 14px;height:52px;flex:none}
+.fq b{flex:1;font:700 26px var(--num);letter-spacing:.06em;color:var(--strong);white-space:nowrap;overflow:hidden}
+.fq b i{display:inline-block;width:2px;height:24px;background:#3d7bff;vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.fq b span{color:var(--mute);font-weight:600;font-size:16px;letter-spacing:0}
+.fq .pbtn{width:44px;height:44px}
+.fch{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 2px;flex:none;scrollbar-width:none}
+.fch::-webkit-scrollbar{display:none}
+.fch button{flex:none;min-height:34px;padding:0 12px;border-radius:999px;background:var(--soft);font-weight:600;font-size:13.5px;color:var(--ink);white-space:nowrap}
+.fch button[aria-pressed=true]{background:var(--grad);color:#fff}
+.fch .sep{flex:none;width:1px;background:var(--line);margin:4px 2px}
+.fres{list-style:none;margin:8px 0 0;padding:0;overflow:auto;flex:1;min-height:80px;background:var(--soft);border-radius:14px}
+.fres li+li{border-top:1px solid var(--line)}
+.fres button{width:100%;display:flex;align-items:center;gap:12px;padding:8px 12px;text-align:left;min-height:54px;border-radius:0}
+.fres .fi{width:28px;height:28px;flex:none;display:grid;place-items:center}
+.fres .nm{flex:1;min-width:0}
+.fres .nm b{display:block;font-weight:600;font-size:16px;color:var(--strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fres .nm b em{font-style:normal;color:#3d7bff}
+.fres .nm small{display:block;color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fres .dk2{text-align:right;font:700 16px var(--num);color:var(--strong);white-space:nowrap}
+.fres .dk2 small{display:block;font:600 12px var(--num);color:var(--mute)}
+.fres .empty2{padding:16px;color:var(--mute);text-align:center}
+.kb{display:grid;gap:6px;margin-top:8px;flex:none;user-select:none}
+.kr{display:grid;gap:5px}
+.kb button{height:46px;border-radius:9px;background:var(--soft2);color:var(--strong);font:700 19px var(--num);display:grid;place-items:center;transition:opacity .15s,background .15s}
+.kb button.off{opacity:.18;pointer-events:none}
+.kb button:active{background:#3d7bff;color:#fff;transform:none}
+.kb .wide{font:600 14px Barlow,sans-serif}
+.kb .go{background:var(--grad);color:#fff}
+.kb .go.off{opacity:.3}
 #md .gt{margin:18px 4px 7px;font-size:13px;font-weight:600;color:var(--mute)}
 #md .mb>.gt:first-child{margin-top:4px}
 #md .grp{background:var(--soft);border-radius:16px;overflow:hidden}
@@ -602,7 +635,7 @@ const ICON={
 const ico=k=>`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
 
 /* ================= automatisch bijwerken ================= */
-const APP_VERSION='1.0.20';
+const APP_VERSION='1.0.21';
 async function checkUpdate(){
   try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
     if(v&&v!==APP_VERSION&&ov.hidden&&!drag){LS.set('ts.updated',v);location.replace(location.pathname+'?v='+encodeURIComponent(v))}}catch(e){}
@@ -1180,7 +1213,8 @@ sh.addEventListener('pointerup',e=>{if(!drag)return;const dy=e.clientY-drag.y,v=
 sh.addEventListener('pointercancel',()=>{if(drag){setSheet(sIdx);drag=null}});
 sh.addEventListener('keydown',e=>{if(e.target!==sh)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(sIdx===2?0:sIdx+1)}});
 sh.tabIndex=0;sh.setAttribute('role','button');sh.setAttribute('aria-label','Taakpaneel openen of sluiten');
-$('q').addEventListener('focus',()=>{if(mobile()&&sIdx<2)setSheet(2)});
+$('q').addEventListener('click',()=>findDlg('add'));$('q').addEventListener('focus',e=>{e.target.blur();findDlg('add')});
+$('bFind').onclick=()=>findDlg('map');
 addEventListener('resize',()=>{map.invalidateSize();setSheet(sIdx,false)});
 
 /* ================= zoeken ================= */
@@ -1190,6 +1224,63 @@ $('q').addEventListener('input',()=>{const q=$('q').value.trim().toLowerCase();
   $('res').innerHTML=hits.length?hits.map(w=>`<li><button data-id="${esc(w.id)}"><span class="ri">${svgFor(w)[1]}</span><span><b>${esc(w.name)}</b><small>${esc(STYLE[w.style]||'')} · ${Math.round(w.elev||0)} m${w.code?' · '+esc(w.code):''}</small></span></button></li>`).join(''):'<li class="lab" style="padding:10px 4px">Niets gevonden</li>'});
 $('res').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=wps.find(x=>x.id===b.dataset.id);if(!w)return;
   $('q').value='';$('res').innerHTML='';$('q').blur();addPoint(w);map.flyTo([w.lat,w.lon],Math.max(map.getZoom(),9));if(mobile())setSheet(0)});
+
+/* ================= zoekscherm in LX9000-stijl ================= */
+const norm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9 .\-\/']/g,' ').replace(/\s+/g,' ').trim();
+const FTYPES=[['all','Alles',()=>true],['af','Vliegvelden',w=>w.style===2||w.style===5],['gl','Zweefvliegvelden',w=>w.style===4],['out','Buitenlanding',w=>w.style===3],['tp','Keerpunten',w=>!isAF(w.style)&&!isOut(w.style)]];
+let fState=Object.assign({q:'',type:'all',sort:'near',cc:'',recent:false},LS.get('ts.find',{}));fState.q='';
+const pushRecent=w=>{const r=LS.get('ts.recent',[]).filter(x=>!(x.n===w.name&&Math.abs(x.la-w.lat)<1e-4));r.unshift({n:w.name,la:w.lat,lo:w.lon});LS.set('ts.recent',r.slice(0,25))};
+function findDlg(mode='add'){
+  map.closePopup();
+  const ref=(()=>{const P=task.pts;if(P.length)return isClosed()?P[P.length-2]:P[P.length-1];const c=map.getCenter();return{lat:c.lat,lon:c.lng,name:'kaartmidden'}})();
+  for(const w of wps)if(w._n===undefined){w._n=norm(w.name);w._c=norm(w.code);const sx=[w._n];for(let i=1;i<w._n.length;i++)if(/[ \-\/.]/.test(w._n[i-1])&&w._n[i]!==' ')sx.push(w._n.slice(i));w._s=sx}
+  const ccs=[...new Set(wps.map(w=>(w.country||'').toUpperCase()).filter(Boolean))].sort((a,b)=>ccName(a).localeCompare(ccName(b)));
+  const rows=['1234567890','QWERTYUIOP','ASDFGHJKL','ZXCVBNM'];
+  openModal(mode==='map'?'Zoeken op de kaart':'Punt toevoegen',`<div class="fq"><b id="fQ"></b><button class="pbtn" id="fDel" aria-label="Wissen"><svg viewBox="0 0 24 24"><path d="M21 5H9l-6 7 6 7h12Z"/><path d="m12 9 6 6M18 9l-6 6"/></svg></button></div>
+   <div class="fch" id="fType">${FTYPES.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('')}<span class="sep"></span><button data-s="near">Dichtbij</button><button data-s="az">A–Z</button><button data-r="1">Recent</button>${ccs.length>1?`<span class="sep"></span><button data-c="">Alle landen</button>${ccs.map(c=>`<button data-c="${esc(c)}">${esc(ccName(c))}</button>`).join('')}`:''}</div>
+   <ul class="fres" id="fRes"></ul>
+   <div class="kb" id="fKb">${rows.map(r=>`<div class="kr" style="grid-template-columns:repeat(${r.length},1fr)">${[...r].map(ch=>`<button data-k="${ch}">${ch}</button>`).join('')}</div>`).join('')}
+    <div class="kr" style="grid-template-columns:1fr 1fr 3fr 1fr 1.6fr"><button data-k="-">-</button><button data-k=".">.</button><button data-k=" " class="wide">spatie</button><button data-k="/">/</button><button class="go wide" id="fGo">${mode==='map'?'Toon':'Kies'}</button></div></div>`,()=>{
+    $('md').classList.add('find');
+    const render=()=>{
+      const q=fState.q,tf=FTYPES.find(t=>t[0]===fState.type)[2];
+      let base;
+      if(fState.recent){base=LS.get('ts.recent',[]).map(r=>wps.find(w=>w.name===r.n&&Math.abs(w.lat-r.la)<1e-3)).filter(Boolean)}
+      else base=wps.filter(w=>tf(w)&&(!fState.cc||(w.country||'').toUpperCase()===fState.cc));
+      const hits=q?base.filter(w=>w._c.startsWith(q)||w._s.some(x=>x.startsWith(q))):base;
+      /* alleen tekens die nog treffers geven */
+      const next=new Set();for(const w of hits){for(const x of w._s)if(x.startsWith(q)&&x.length>q.length)next.add(x[q.length]);if(w._c.startsWith(q)&&w._c.length>q.length)next.add(w._c[q.length])}
+      $('fKb').querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('off',!next.has(b.dataset.k)));
+      $('fDel').style.visibility=q?'visible':'hidden';
+      $('fQ').innerHTML=esc(q)+'<i></i>'+(q?` <span>${hits.length} treffer${hits.length===1?'':'s'}</span>`:` <span>${fState.recent?'recent gekozen':'tik letters'}</span>`);
+      let list=hits.map(w=>[dist(ref,w),w]);
+      const pre=w=>q&&(w._n.startsWith(q)||w._c.startsWith(q))?0:1;
+      if(fState.recent){}else if(fState.sort==='az')list.sort((a,b)=>pre(a[1])-pre(b[1])||a[1]._n.localeCompare(b[1]._n));else list.sort((a,b)=>pre(a[1])-pre(b[1])||a[0]-b[0]);
+      list=list.slice(0,60);
+      $('fGo').classList.toggle('off',hits.length!==1);
+      $('fRes').innerHTML=list.length?list.map(([d,w],k)=>{const at=q?w._n.indexOf(w._s.find(x=>x.startsWith(q))||'\u0000'):-1,hl=at>=0&&w._n.length===w.name.length?`${esc(w.name.slice(0,at))}<em>${esc(w.name.slice(at,at+q.length))}</em>${esc(w.name.slice(at+q.length))}`:esc(w.name);
+        return`<li><button data-i="${k}"><span class="fi">${svgFor(w)[1]}</span><span class="nm"><b>${hl}</b><small>${esc(STYLE[w.style]||'Punt')}${w.code?' · '+esc(w.code):''}${w.country?' · '+esc(w.country):''}</small></span><span class="dk2">${km1(d)} km<small>${String(Math.round(brg(ref,w))).padStart(3,'0')}°</small></span></button></li>`}).join('')
+        :`<li class="empty2">${fState.recent?'Nog geen recente punten':'Niets gevonden'}</li>`;
+      $('fRes')._list=list;
+      $('fType').querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',!fState.recent&&b.dataset.t===fState.type));
+      $('fType').querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',!fState.recent&&b.dataset.s===fState.sort));
+      $('fType').querySelector('[data-r]').setAttribute('aria-pressed',fState.recent);
+      $('fType').querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',!fState.recent&&b.dataset.c===fState.cc));
+      LS.set('ts.find',{type:fState.type,sort:fState.sort,cc:fState.cc});
+    };
+    const pick=w=>{pushRecent(w);closeModal();if(mode==='map'){map.flyTo([w.lat,w.lon],Math.max(map.getZoom(),11),{duration:.6});setTimeout(()=>wpDetail(w),350);return}addPoint(w);map.flyTo([w.lat,w.lon],Math.max(map.getZoom(),9),{duration:.5});if(mobile())setSheet(0)};
+    $('fKb').onclick=e=>{const b=e.target.closest('[data-k]');if(b){if(!fState.q&&b.dataset.k===' ')return;fState.q+=b.dataset.k;render();return}
+      if(e.target.closest('#fGo')){const l=$('fRes')._list;if(l&&l.length===1)pick(l[0][1])}};
+    $('fDel').onclick=()=>{fState.q=fState.q.slice(0,-1);render()};
+    let lp;$('fDel').addEventListener('pointerdown',()=>{lp=setTimeout(()=>{fState.q='';render()},500)});$('fDel').addEventListener('pointerup',()=>clearTimeout(lp));
+    $('fType').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+      if(b.dataset.t){fState.type=b.dataset.t;fState.recent=false}else if(b.dataset.s){fState.sort=b.dataset.s;fState.recent=false}else if(b.dataset.r){fState.recent=!fState.recent}else if(b.dataset.c!==undefined){fState.cc=b.dataset.c;fState.recent=false}
+      fState.q='';render()};
+    $('fRes').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;pick($('fRes')._list[+b.dataset.i][1])};
+    $('fRes').addEventListener('contextmenu',e=>{const b=e.target.closest('[data-i]');if(!b)return;e.preventDefault();const w=$('fRes')._list[+b.dataset.i][1];closeModal();wpDetail(w)});
+    render();
+  });
+}
 
 /* ================= bediening ================= */
 for(const k of['RT','AAT','FAI'])$('t'+k).onclick=()=>{if(task.type===k)return;snap();task.type=k;task.pts.forEach(p=>p.role=null);update()};
@@ -1209,7 +1300,8 @@ let meM=null;
 $('bLoc').onclick=()=>map.locate({setView:true,maxZoom:10,enableHighAccuracy:true});
 map.on('locationfound',e=>{if(meM)map.removeLayer(meM);meM=L.marker(e.latlng,{interactive:false,icon:L.divIcon({className:'me',iconSize:[18,18]})}).addTo(map)});
 map.on('locationerror',()=>toast('Locatie niet beschikbaar'));
-addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();undo()}if(e.key==='Escape'){if(!ov.hidden)closeModal();else if(!$('apan').hidden)closeA();else if(prof)closeProf()}});
+addEventListener('keydown',e=>{if($('md').classList.contains('find')&&!ov.hidden){const k=e.key.toUpperCase();if(k==='BACKSPACE'){$('fDel').click();e.preventDefault();return}if(k==='ENTER'){$('fGo').click();return}const b=[...document.querySelectorAll('#fKb [data-k]')].find(x=>x.dataset.k===(k===' '?' ':k));if(b&&!b.classList.contains('off')){b.click();e.preventDefault()}return}
+  if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();undo()}if(e.key==='Escape'){if(!ov.hidden)closeModal();else if(!$('apan').hidden)closeA();else if(prof)closeProf()}});
 function saveTask(){if(task.pts.length<2)return toast('Taak heeft minstens 2 punten nodig');const all=LS.get('ts.tasks',[]);const i=all.findIndex(t=>t.id===task.id);const rec={id:task.id,name:task.name,saved:Date.now(),task};if(i>=0)all[i]=rec;else all.unshift(rec);LS.set('ts.tasks',all);toast('Taak opgeslagen')}
 $('bSave').onclick=saveTask;
 /* snelknoppen */
@@ -1440,7 +1532,7 @@ let genCache=[];
 /* ================= modale panelen ================= */
 const ov=$('ov'),mb=$('mb');let lastFocus=null;
 function openModal(title,html,after){
-  map.closePopup();closeA();lastFocus=document.activeElement;$('mt').textContent=title;mb.onclick=null;mb.innerHTML=html;mb.scrollTop=0;ov.hidden=false;
+  map.closePopup();closeA();$('md').classList.remove('find');lastFocus=document.activeElement;$('mt').textContent=title;mb.onclick=null;mb.innerHTML=html;mb.scrollTop=0;ov.hidden=false;
   requestAnimationFrame(()=>ov.classList.add('on'));after&&after();
 }
 function closeModal(){if(ov.hidden)return;ov.classList.remove('on');setTimeout(()=>{ov.hidden=true;mb.innerHTML=''},200);try{lastFocus?.focus?.({preventScroll:true})}catch(_){}}
