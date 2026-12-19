@@ -151,7 +151,7 @@ input,select{font-size:16px}
 .chip.t{color:var(--mute);font-weight:500;overflow:hidden;text-overflow:ellipsis;display:block}
 .chip.warn{color:var(--bad);font-weight:600;flex:none}
 .chip.warn::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--bad)}
-.qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:10px}
+.qa{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:10px}
 .qa button{display:grid;justify-items:center;gap:4px;font-weight:600;font-size:11.5px;white-space:nowrap;color:var(--mute);padding:2px 0;line-height:1.1}
 .qa .qi{width:42px;height:42px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--ink);transition:background .25s,box-shadow .25s,transform .3s var(--spring)}
 .qa svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -175,6 +175,7 @@ input,select{font-size:16px}
     <div class="qa">
       <button id="qAdd" aria-pressed="true"><span class="qi"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="10"/></svg></span>Snel toevoegen</button>
       <button id="qGen"><span class="qi"><svg viewBox="0 0 24 24"><path d="M4 20 12 4l8 16Z"/><path d="M12 10v4M12 17h.01"/></svg></span>Generator</button>
+      <button id="qProf"><span class="qi"><svg viewBox="0 0 24 24"><path d="M3 19h18"/><path d="m3 16 5-7 4 4 3-4 6 7"/></svg></span>Doorsnede</button>
       <button id="qShare"><span class="qi"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg></span>Delen</button>
       <button id="qExp"><span class="qi"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v4h16v-4"/></svg></span>Exporteren</button>
     </div>
@@ -316,6 +317,39 @@ input,select{font-size:16px}
     <p class="note">Met <b>Snel toevoegen</b> zet één tik een punt in de taak; tik de start nog eens aan om te sluiten. Lang drukken op een punt toont de info, lang drukken op de kaart geeft een vrij punt. Versleep taakpunten; dicht bij een vliegveld springen ze erop. Tik op de taaklijn om een punt in te voegen.</p>
     <p class="note" id="srcNote"></p>
   </div>
+</section>
+
+<!-- ============ doorsnede ============ -->
+<style>
+#prof{position:fixed;z-index:1250;left:0;right:0;bottom:0;background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.3),inset 0 1px 0 var(--hair);padding:10px 14px calc(14px + var(--bot));animation:fadeUp .4s var(--spring) both}
+body.pOn #sheet{transform:translateY(105%)!important;transition:transform .35s var(--out)}
+@media(min-width:900px){#prof{left:414px;right:12px;bottom:12px;border-radius:20px}body.pOn #sheet{transform:none!important}}
+.ph{display:flex;align-items:center;gap:8px}
+.ph .pt1{flex:1;min-width:0}
+.ph b{display:block;font-size:17px;font-weight:600;color:var(--strong)}
+#pInfo{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.pbtn{width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--ink);flex:none}
+.pbtn.on{background:var(--grad);color:#fff}
+.pbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+#pChart{position:relative;margin-top:8px;height:190px;border-radius:12px;background:var(--soft);overflow:hidden}
+#pSvg{position:absolute;inset:0;width:100%;height:100%}
+#pSvg text{font-family:Barlow,sans-serif}
+#pR{width:100%;margin:12px 0 4px;accent-color:#3d7bff;height:28px}
+.pas{display:flex;gap:6px;flex-wrap:wrap;min-height:28px}
+.pas span{font-size:13px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--ink);display:inline-flex;gap:6px;align-items:center;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pas span i{width:9px;height:9px;border-radius:2px;flex:none}
+.pas .none{color:var(--mute);font-weight:500;background:none;padding-left:2px}
+.glider{background:none;border:0}
+.glider .gi{width:100%;height:100%;transition:transform .2s linear;filter:drop-shadow(0 2px 3px #0008)}
+.glider svg{width:100%;height:100%}
+</style>
+<section id="prof" hidden aria-label="Doorsnede">
+  <div class="ph"><div class="pt1"><b>Doorsnede</b><span id="pInfo">Laden…</span></div>
+    <button class="pbtn" id="pPlay" aria-label="Afspelen"><svg viewBox="0 0 24 24"><path d="M7 5v14l12-7Z" fill="currentColor"/></svg></button>
+    <button class="pbtn" id="pX" aria-label="Doorsnede sluiten"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div id="pChart"><svg id="pSvg" aria-hidden="true"></svg></div>
+  <input type="range" id="pR" min="0" max="100" step="0.1" value="0" aria-label="Positie op de route">
+  <div class="pas" id="pAs"></div>
 </section>
 
 <!-- ============ modale panelen ============ -->
@@ -463,11 +497,11 @@ const mobile=()=>!matchMedia('(min-width:900px)').matches;
 const ICON={
   plus:'<path d="M12 5v14M5 12h14"/>',list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',save:'<path d="M5 3h11l3 3v15H5Z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/>',
   out:'<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v4h16v-4"/>',layers:'<path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 13 10 5 10-5"/>',air:'<path d="M3 12c4-6 14-6 18 0-4 6-14 6-18 0Z"/><circle cx="12" cy="12" r="3"/>',
-  file:'<path d="M6 3h8l5 5v13H6Z"/><path d="M14 3v5h5"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>',up:'<path d="m6 15 6-6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>'};
+  file:'<path d="M6 3h8l5 5v13H6Z"/><path d="M14 3v5h5"/>',prof:'<path d="M3 19h18"/><path d="m3 16 5-7 4 4 3-4 6 7"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>',up:'<path d="m6 15 6-6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>'};
 const ico=k=>`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
 
 /* ================= automatisch bijwerken ================= */
-const APP_VERSION='2026.12.19-12';
+const APP_VERSION='2026.12.19-13';
 async function checkUpdate(){
   try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
     if(v&&v!==APP_VERSION&&ov.hidden&&!drag){LS.set('ts.updated',v);location.replace(location.pathname+'?v='+encodeURIComponent(v))}}catch(e){}
@@ -773,7 +807,7 @@ function parseOpenAir(txt){
     const cmd=l.slice(0,2).toUpperCase(),arg=l.slice(2).trim();
     if(cmd==='AC'){push();cur={cls:arg,name:'',lo:'',hi:'',pts:[]};dir=1}
     else if(!cur)continue;
-    else if(cmd==='AN')cur.name=arg;
+    else if(cmd==='AN')cur.name=arg.replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
     else if(cmd==='AL')cur.lo=arg;
     else if(cmd==='AH')cur.hi=arg;
     else if(cmd[0]==='V'){const m=/^\s*([XD])\s*=\s*(.+)$/i.exec(l.slice(1));if(!m)continue;
@@ -931,6 +965,7 @@ function update(){
   normalize();
   const opt=optimize('min'),mx=task.type==='AAT'?optimize('max'):opt;
   const hint=drawTask(opt);renderPanel(opt,mx,hint);LS.set('ts.cur',task);
+  if(typeof prof!=='undefined'&&prof){if(task.pts.length<2)closeProf();else openProf()}
 }
 
 /* ================= schuifpaneel ================= */
@@ -977,7 +1012,7 @@ let meM=null;
 $('bLoc').onclick=()=>map.locate({setView:true,maxZoom:10,enableHighAccuracy:true});
 map.on('locationfound',e=>{if(meM)map.removeLayer(meM);meM=L.marker(e.latlng,{interactive:false,icon:L.divIcon({className:'me',iconSize:[18,18]})}).addTo(map)});
 map.on('locationerror',()=>toast('Locatie niet beschikbaar'));
-addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();undo()}if(e.key==='Escape')closeModal()});
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();undo()}if(e.key==='Escape'){if(!ov.hidden)closeModal();else if(prof)closeProf()}});
 function saveTask(){if(task.pts.length<2)return toast('Taak heeft minstens 2 punten nodig');const all=LS.get('ts.tasks',[]);const i=all.findIndex(t=>t.id===task.id);const rec={id:task.id,name:task.name,saved:Date.now(),task};if(i>=0)all[i]=rec;else all.unshift(rec);LS.set('ts.tasks',all);toast('Taak opgeslagen')}
 $('bSave').onclick=saveTask;
 /* snelknoppen */
@@ -988,6 +1023,101 @@ $('qGen').onclick=()=>genDlg();
 $('qShare').onclick=shareTask;
 $('wDir').value=wind.d;$('wSpd').value=wind.s;
 for(const id of['wDir','wSpd'])$(id).addEventListener('input',()=>{wind={d:((+$('wDir').value||0)%360+360)%360,s:Math.max(0,+$('wSpd').value||0)};LS.set('ts.wind',wind);update()});
+
+/* ---------- doorsnede ---------- */
+const FT=.3048;
+function altM(str,ter){
+  const u=String(str||'').toUpperCase().replace(/\s+/g,' ').trim();
+  if(!u||/^(GND|SFC|SURFACE)$/.test(u)||u==='0')return ter;
+  if(/UNL/.test(u))return 99999;
+  let m=/FL\s*(\d+)/.exec(u);if(m)return +m[1]*100*FT;
+  m=/(\d+(?:\.\d+)?)\s*(FT|F\b|M\b(?!SL))?/.exec(u);if(!m)return ter;
+  let v=+m[1]*(m[2]&&m[2][0]==='M'?1:FT);
+  if(/AGL|GND|SFC|ASFC/.test(u))v+=ter;
+  return v;
+}
+let prof=null,glM=null,playing=0;
+function routeSamples(){
+  const P=task.pts,legs=[];let tot=0;
+  for(let i=1;i<P.length;i++){const d=dist(P[i-1],P[i]);legs.push({a:P[i-1],b:P[i],d,c:brg(P[i-1],P[i]),s:tot});tot+=d}
+  const N=Math.min(400,Math.max(60,Math.round(tot/1))),out=[];
+  for(let k=0;k<=N;k++){const d=tot*k/N;let L=legs.find(l=>d<=l.s+l.d+1e-9)||legs[legs.length-1];const q=dest(L.a,L.c,Math.min(L.d,d-L.s));out.push({d,lat:q.lat,lon:q.lon,leg:legs.indexOf(L)+1,c:L.c,ter:0})}
+  return{legs,tot,smp:out};
+}
+const terCache=new Map();
+async function terrain(smp){
+  const key=smp.map(p=>p.lat.toFixed(3)+','+p.lon.toFixed(3)).join(';');if(terCache.has(key))return terCache.get(key);
+  const res=[];
+  for(let i=0;i<smp.length;i+=100){const ch=smp.slice(i,i+100);
+    const r=await fetch(`https://api.open-meteo.com/v1/elevation?latitude=${ch.map(p=>p.lat.toFixed(4)).join(',')}&longitude=${ch.map(p=>p.lon.toFixed(4)).join(',')}`);
+    if(!r.ok)throw new Error('elev');const j=await r.json();res.push(...j.elevation)}
+  terCache.set(key,res);return res;
+}
+async function openProf(){
+  if(task.pts.length<2)return toast('Maak eerst een taak');
+  document.body.classList.add('pOn');$('prof').hidden=false;map.closePopup();
+  prof=routeSamples();$('pR').max=prof.tot.toFixed(1);$('pR').value=0;
+  prof.smp.forEach(p=>{p.air=airAt(p)});
+  drawProf();setCursor(0);
+  try{const t=await terrain(prof.smp);if(!prof)return;prof.smp.forEach((p,i)=>p.ter=t[i]||0);prof.terOk=true}catch(e){if(prof)prof.terOk=false}
+  if(prof){drawProf();setCursor(+$('pR').value)}
+}
+function closeProf(){stopPlay();document.body.classList.remove('pOn');$('prof').hidden=true;prof=null;if(glM){map.removeLayer(glM);glM=null}setSheet(0,false)}
+function drawProf(){
+  const svg=$('pSvg'),W=svg.clientWidth||340,H=svg.clientHeight||190,pl=34,pr=8,pt=8,pb=18;
+  const S=prof.smp,tot=prof.tot||1,terMax=Math.max(0,...S.map(p=>p.ter));
+  const yMax=Math.max(2500,Math.ceil((terMax+1200)/500)*500);
+  const X=d=>pl+(W-pl-pr)*d/tot,Y=a=>pt+(H-pt-pb)*(1-Math.max(0,Math.min(a,yMax))/yMax);
+  prof.X=X;prof.Y=Y;prof.yMax=yMax;
+  let g='';
+  for(let a=500;a<=yMax;a+=500){const y=Y(a);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`;if(a%1000===0)g+=`<text x="${pl-4}" y="${y+4}" text-anchor="end" font-size="10" fill="var(--mute)">${a/1000}k</text>`}
+  /* luchtruim als banden langs de route */
+  const runs=new Map();
+  S.forEach((p,i)=>{for(const a of p.air){let r=runs.get(a);if(!r||r.last!==i-1){r={a,segs:[...(r?r.segs:[]),[i,i]],last:i};runs.set(a,r)}else{r.segs[r.segs.length-1][1]=i;r.last=i}}});
+  const order=[...runs.values()].sort((x,y)=>altM(y.a.lo,0)-altM(x.a.lo,0));
+  let air='',lab='';
+  for(const r of order){const a=r.a,c=acol(a.cls);
+    for(const [i0,i1] of r.segs){
+      const idx=[];for(let i=i0;i<=i1;i++)idx.push(i);
+      const half=tot/(S.length-1)/2,xs=i=>X(Math.max(0,Math.min(tot,S[i].d+(i===i0?-half:i===i1?half:0))));
+      const top=idx.map(i=>`${xs(i).toFixed(1)},${Y(altM(a.hi,S[i].ter)).toFixed(1)}`),bot=idx.slice().reverse().map(i=>`${xs(i).toFixed(1)},${Y(altM(a.lo,S[i].ter)).toFixed(1)}`);
+      air+=`<polygon points="${top.concat(bot).join(' ')}" fill="${c}" fill-opacity=".18" stroke="${c}" stroke-width="1.3"${/^[RPQ]$/i.test(a.cls)?' stroke-dasharray="4 3"':''}/>`;
+      const w=xs(i1)-xs(i0),lo=Y(altM(a.lo,S[i0].ter)),hi=Y(altM(a.hi,S[i0].ter));
+      if(w>54&&lo-hi>14)lab+=`<text x="${((xs(i0)+xs(i1))/2).toFixed(1)}" y="${(Math.max(hi,pt)+Math.min(lo,H-pb))/2+4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${c}">${esc((a.cls+' '+(a.name||'')).slice(0,Math.floor(w/6)))}</text>`;
+    }}
+  /* terrein */
+  const ter=`<path d="M${X(0)},${Y(0)} ${S.map(p=>`L${X(p.d).toFixed(1)},${Y(p.ter).toFixed(1)}`).join(' ')} L${X(tot)},${Y(0)}Z" fill="var(--mute)" fill-opacity=".28" stroke="var(--mute)" stroke-opacity=".6" stroke-width="1"/>`;
+  /* benen */
+  let legs='';prof.legs.forEach((l,i)=>{if(i>0){const x=X(l.s);legs+=`<line x1="${x}" x2="${x}" y1="${pt}" y2="${H-pb}" stroke="var(--ink)" stroke-opacity=".35" stroke-dasharray="3 3"/>`}
+    legs+=`<text x="${X(l.s+l.d/2)}" y="${H-5}" text-anchor="middle" font-size="10" fill="var(--mute)">been ${i+1}</text>`});
+  svg.innerHTML=g+air+ter+lab+legs+`<g id="pCur"><line y1="${pt}" y2="${H-pb}" stroke="#3d7bff" stroke-width="2"/><circle r="4" fill="#3d7bff" stroke="#fff" stroke-width="1.5"/></g>`;
+}
+function posAt(d){const L=prof.legs.find(l=>d<=l.s+l.d+1e-9)||prof.legs[prof.legs.length-1];const q=dest(L.a,L.c,Math.max(0,Math.min(L.d,d-L.s)));return{q,L,leg:prof.legs.indexOf(L)+1}}
+const GLIDER='<svg viewBox="0 0 48 48"><path d="M23 5.5c0-1.4 2-1.4 2 0l.6 33h-3.2Z" fill="#2200bd" stroke="#fff" stroke-width="1.2"/><path d="M2.5 19.5 24 18l21.5 1.5v2.4L24 21 2.5 21.9Z" fill="#2200bd" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><path d="M17.5 38.2h13v2.2h-13Z" fill="#2200bd" stroke="#fff" stroke-width="1.1"/></svg>';
+function setCursor(d){
+  if(!prof)return;const {q,L:Lg,leg}=posAt(d);
+  const i=Math.round(d/prof.tot*(prof.smp.length-1)),p=prof.smp[Math.max(0,Math.min(prof.smp.length-1,i))];
+  const cur=$('pCur');if(cur){const x=prof.X(d);cur.setAttribute('transform',`translate(${x.toFixed(1)},0)`);cur.querySelector('circle').setAttribute('cy',prof.Y(p.ter))}
+  $('pInfo').textContent=`${km1(d)} km van ${km1(prof.tot)} · been ${leg}${prof.terOk?` · terrein ${Math.round(p.ter)} m`:prof.terOk===false?' · terrein niet beschikbaar':''}`;
+  const seen=new Set(),here=airAt(q).filter(a=>{const k=a.cls+a.name+a.lo+a.hi;if(seen.has(k))return false;seen.add(k);return true});
+  $('pAs').innerHTML=here.length?here.slice(0,6).map(a=>`<span title="${esc(a.name)}"><i style="background:${acol(a.cls)}"></i>${esc(a.cls)} ${esc(a.name||'')} · ${esc(a.lo)}–${esc(a.hi)}</span>`).join(''):'<span class="none">Geen luchtruim boven dit punt</span>';
+  const ll=[q.lat,q.lon];
+  if(!glM)glM=L.marker(ll,{interactive:false,keyboard:false,zIndexOffset:2000,icon:L.divIcon({className:'glider',html:`<div class="gi">${GLIDER}</div>`,iconSize:[46,46]})}).addTo(map);
+  else glM.setLatLng(ll);
+  const gi=glM.getElement()?.querySelector('.gi');if(gi)gi.style.transform=`rotate(${Lg.c.toFixed(0)}deg)`;
+  const h=$('prof').offsetHeight||330;
+  map.panInside(ll,{paddingTopLeft:[30,90],paddingBottomRight:[30,h+30],animate:!playing});
+}
+function stopPlay(){if(playing){cancelAnimationFrame(playing);playing=0}$('pPlay').classList.remove('on');$('pPlay').innerHTML='<svg viewBox="0 0 24 24"><path d="M7 5v14l12-7Z" fill="currentColor"/></svg>'}
+$('pPlay').onclick=()=>{if(!prof)return;if(playing)return stopPlay();
+  let d=+$('pR').value;if(d>=prof.tot-.1)d=0;const v=prof.tot/14;let t0=performance.now();
+  $('pPlay').classList.add('on');$('pPlay').innerHTML='<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>';
+  const step=t=>{d+=v*(t-t0)/1000;t0=t;if(d>=prof.tot){d=prof.tot;$('pR').value=d;setCursor(d);return stopPlay()}$('pR').value=d;setCursor(d);playing=requestAnimationFrame(step)};playing=requestAnimationFrame(step)};
+$('pR').addEventListener('input',e=>{stopPlay();setCursor(+e.target.value)});
+$('pX').onclick=closeProf;
+$('qProf').onclick=openProf;
+$('pChart').addEventListener('pointerdown',e=>{if(!prof)return;const r=$('pChart').getBoundingClientRect(),W=r.width,pl=34,pr=8;const f=Math.max(0,Math.min(1,(e.clientX-r.left-pl)/(W-pl-pr)));stopPlay();$('pR').value=(f*prof.tot).toFixed(1);setCursor(f*prof.tot)});
+addEventListener('resize',()=>{if(prof){drawProf();setCursor(+$('pR').value)}});
 
 /* ---------- deellink ---------- */
 const b64u={enc:s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),dec:s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))))};
@@ -1071,7 +1201,7 @@ function menu(){
   const nT=LS.get('ts.tasks',[]).length;
   openModal('Menu',`
    <p class="gt">Taak</p><div class="grp">${rowB('new','plus','Nieuwe taak')}${rowB('tasks','list','Opgeslagen taken',nT?String(nT):'')}${rowB('save','save','Taak opslaan')}${rowB('exp','out','Exporteren')}</div>
-   <p class="gt">Kaart</p><div class="grp">${rowB('lay','layers','Kaartlagen')}${rowB('air','air','Luchtruim')}${rowB('files','file','Keerpunten en data')}</div>
+   <p class="gt">Kaart</p><div class="grp">${rowB('prof','prof','Doorsnede')}${rowB('lay','layers','Kaartlagen')}${rowB('air','air','Luchtruim')}${rowB('files','file','Keerpunten en data')}</div>
    <p class="gt">Weergave</p><div class="seg2 seg3" id="mMode" role="group" aria-label="Weergave">${[['light','Licht'],['dark','Donker'],['auto','Automatisch']].map(([k,l])=>`<button data-mode="${k}" aria-pressed="${mode===k}">${l}</button>`).join('')}</div>
    <div class="grp" style="margin-top:18px">${rowB('about','info','Over deze app')}</div>
    <p class="ver">Versie ${APP_VERSION}</p>`,()=>{
@@ -1079,6 +1209,7 @@ function menu(){
     mb.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;
       if(m==='new'){snap();task=newTask();update();closeModal();toast('Nieuwe taak',['Ongedaan',undo])}
       else if(m==='save'){closeModal();saveTask()}
+      else if(m==='prof'){closeModal();openProf()}
       else({tasks:tasksDlg,exp:exportDlg,lay:layersDlg,air:airDlg,files:filesDlg,about:aboutDlg})[m]()}});
 }
 $('bMenu').onclick=menu;$('brand').onclick=menu;
