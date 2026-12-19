@@ -600,12 +600,15 @@ const ICON={
 const ico=k=>`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
 
 /* ================= automatisch bijwerken ================= */
-const APP_VERSION='2026.12.20-1';
+const APP_VERSION='2026.12.20-2';
 async function checkUpdate(){
   try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
     if(v&&v!==APP_VERSION&&ov.hidden&&!drag){LS.set('ts.updated',v);location.replace(location.pathname+'?v='+encodeURIComponent(v))}}catch(e){}
 }
 setInterval(checkUpdate,120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
+
+/* ================= cache voor snelle start ================= */
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
 /* ================= weergave ================= */
 let mode=LS.get('ts.mode','auto');const mq=matchMedia('(prefers-color-scheme: dark)');
@@ -616,7 +619,7 @@ applyMode();try{mq.addEventListener('change',applyMode)}catch(e){}
 /* ================= laadscherm ================= */
 const spT0=Date.now();
 function sp(msg,pct){$('spMsg').textContent=msg;if(pct!=null)$('spBar').style.width=Math.max(4,Math.min(100,pct))+'%'}
-function spDone(){const w=Math.max(0,1400-(Date.now()-spT0));setTimeout(()=>{sp('Klaar voor de start',100);setTimeout(()=>{$('splash').classList.add('done');setTimeout(()=>$('splash').hidden=true,600)},350)},w)}
+function spDone(){const w=Math.max(0,500-(Date.now()-spT0));setTimeout(()=>{sp('Klaar voor de start',100);setTimeout(()=>{$('splash').classList.add('done');setTimeout(()=>$('splash').hidden=true,600)},350)},w)}
 
 /* ================= voorbeeld-keerpunten (reserve, bij benadering) ================= */
 const SAMPLE=[
@@ -717,7 +720,7 @@ const FAICOL=['#22ff00','#ff4600','#0064ff'];
 /* ================= kaart ================= */
 const map=L.map('map',{zoomControl:false,attributionControl:true,tapTolerance:18,tapHold:true}).setView([52.15,5.6],8);
 L.control.scale({imperial:false,position:'bottomright'}).addTo(map);
-const cv=L.canvas({padding:.3});
+const cv=L.canvas({padding:.2,tolerance:6});
 map.createPane('airPane').style.zIndex=350;
 map.createPane('faiPane').style.zIndex=380;
 map.createPane('secPane').style.zIndex=390;
@@ -730,7 +733,7 @@ const BASES={
 };
 const BASEN={light:['Wit','linear-gradient(135deg,#ffffff,#eef0f2 60%,#dfe6ec)'],dark:['Nacht','linear-gradient(135deg,#0e1116,#1b2230 55%,#2b3548)'],topo:['Topo','linear-gradient(135deg,#dfe8c9,#b9cf9a 50%,#e9dcc0)'],osm:['Straten','linear-gradient(135deg,#f2efe9,#fff 40%,#aad3df)'],sat:['Luchtfoto','linear-gradient(135deg,#3d5a2a,#6b7f45 50%,#2d4a5a)']};
 let base,baseK=LS.get('ts.base4','light');
-function setBase(k){if(!BASES[k])k='light';if(base)map.removeLayer(base);base=L.tileLayer(...BASES[k]).addTo(map);baseK=k;LS.set('ts.base4',k);map.getContainer().classList.toggle('dk',k==='dark'||k==='sat')}
+function setBase(k){if(!BASES[k])k='light';if(base)map.removeLayer(base);base=L.tileLayer(BASES[k][0],{...BASES[k][1],keepBuffer:4,updateWhenZooming:false,updateWhenIdle:false}).addTo(map);baseK=k;LS.set('ts.base4',k);map.getContainer().classList.toggle('dk',k==='dark'||k==='sat')}
 setBase(baseK);
 
 const airLayer=L.layerGroup(),wpLayer=L.layerGroup().addTo(map),lblLayer=L.layerGroup().addTo(map);
@@ -773,17 +776,25 @@ function bindWp(m,w){
   m.on('contextmenu',e=>{L.DomEvent.stop(e);wpInfo(w)});
   if(!mobile())m.bindTooltip(esc(w.name),{direction:'right'});
 }
-function drawWps(){
-  wpLayer.clearLayers();
-  const b=map.getBounds().pad(.25),z=map.getZoom(),cap=mobile()?350:700;
-  const vis=wps.filter(w=>(isAF(w.style)||isOut(w.style)?lay.af:(lay.tp&&z>=9))&&b.contains([w.lat,w.lon]));
-  vis.sort((x,y)=>(isAF(y.style)?2:isOut(y.style)?1:0)-(isAF(x.style)?2:isOut(x.style)?1:0));
-  const nI=z<8?0:cap;
-  for(const w of vis.slice(nI,nI+3000))bindWp(L.circleMarker([w.lat,w.lon],{renderer:cv,bubblingMouseEvents:false,radius:isAF(w.style)?4:3,weight:1.2,color:'#fff',fillColor:isAF(w.style)?'#e2001a':isOut(w.style)?'#16a300':'#1a73e8',fillOpacity:1}).addTo(wpLayer),w);
-  for(const w of vis.slice(0,nI))bindWp(L.marker([w.lat,w.lon],{icon:wpIcon(w),riseOnHover:true,zIndexOffset:isAF(w.style)?200:0}).addTo(wpLayer),w);
-  lblLayer.clearLayers();
-  if(z>=11)for(const w of vis.slice(0,200))L.marker([w.lat,w.lon],{interactive:false,keyboard:false,icon:L.divIcon({className:'wlbl',html:esc(w.name),iconSize:null})}).addTo(lblLayer);
+let mkI=new Map(),mkD=new Map(),mkL=new Map(),mkSrc=null,shownI=new Set(),shownD=new Set(),shownL=new Set();
+function syncSet(layer,shown,next,cache,make){
+  for(const id of shown)if(!next.has(id)){layer.removeLayer(cache.get(id));shown.delete(id)}
+  for(const [id,w] of next)if(!shown.has(id)){let m=cache.get(id);if(!m){m=make(w);cache.set(id,m)}layer.addLayer(m);shown.add(id)}
 }
+function drawWpsNow(){
+  if(mkSrc!==wps){mkSrc=wps;wpLayer.clearLayers();lblLayer.clearLayers();mkI=new Map();mkD=new Map();mkL=new Map();shownI.clear();shownD.clear();shownL.clear()}
+  const b=map.getBounds().pad(.15),z=map.getZoom(),cap=mobile()?260:600,S=b.getSouth(),N=b.getNorth(),W=b.getWest(),E=b.getEast();
+  const vis=[];for(const w of wps){if(w.lat<S||w.lat>N||w.lon<W||w.lon>E)continue;if(isAF(w.style)||isOut(w.style)?lay.af:(lay.tp&&z>=9))vis.push(w)}
+  vis.sort((x,y)=>(isAF(y.style)?2:isOut(y.style)?1:0)-(isAF(x.style)?2:isOut(x.style)?1:0));
+  const nI=z<8?0:cap,I=new Map(),D=new Map(),Lb=new Map();
+  for(const w of vis.slice(0,nI))I.set(w.id,w);
+  for(const w of vis.slice(nI,nI+2500))D.set(w.id,w);
+  if(z>=11)for(const w of vis.slice(0,160))Lb.set(w.id,w);
+  syncSet(wpLayer,shownD,D,mkD,w=>{const m=L.circleMarker([w.lat,w.lon],{renderer:cv,bubblingMouseEvents:false,radius:isAF(w.style)?4:3,weight:1.2,color:'#fff',fillColor:isAF(w.style)?'#e2001a':isOut(w.style)?'#16a300':'#1a73e8',fillOpacity:1});bindWp(m,w);return m});
+  syncSet(wpLayer,shownI,I,mkI,w=>{const m=L.marker([w.lat,w.lon],{icon:wpIcon(w),riseOnHover:true,zIndexOffset:isAF(w.style)?200:0});bindWp(m,w);return m});
+  syncSet(lblLayer,shownL,Lb,mkL,w=>L.marker([w.lat,w.lon],{interactive:false,keyboard:false,icon:L.divIcon({className:'wlbl',html:esc(w.name),iconSize:null})}));
+}
+let wpRaf=0;function drawWps(){cancelAnimationFrame(wpRaf);wpRaf=requestAnimationFrame(drawWpsNow)}
 map.on('moveend',drawWps);
 
 /* ---------- taak tekenen ---------- */
@@ -998,7 +1009,7 @@ function buildAir(){
   airLayer.clearLayers();
   if(airKey)airLayer.addLayer(L.tileLayer('https://api.tiles.openaip.net/api/data/openaip/{z}/{x}/{y}.png?apiKey='+encodeURIComponent(airKey),{minZoom:4,maxZoom:14,pane:'airPane',attribution:'Luchtruim © openAIP'}));
   for(const a of air){const c=acol(a.cls),cl=String(a.cls).toUpperCase(),danger=/^[RP]$/.test(cl),minor=/^(Q|GSEC|W|E|F|G)$/.test(cl);
-    L.polygon(a.pts.map(LL),{renderer:cv,pane:'airPane',color:c,weight:minor?.8:1.3,opacity:minor?.4:.75,dashArray:(danger||cl==='Q')?'5 4':null,fillColor:c,fillOpacity:danger?.04:0,interactive:false}).addTo(airLayer)}
+    L.polygon(a.pts.map(LL),{renderer:cv,smoothFactor:1.6,pane:'airPane',color:c,weight:minor?.8:1.3,opacity:minor?.4:.75,dashArray:(danger||cl==='Q')?'5 4':null,fillColor:c,fillOpacity:danger?.04:0,interactive:false}).addTo(airLayer)}
 }
 function applyLayers(){
   lay.air&&(air.length||airKey)?map.addLayer(airLayer):map.removeLayer(airLayer);
@@ -1059,7 +1070,10 @@ function sunTimes(lat,lon,date){
   const w=deg(Math.acos(cw)),f=j=>new Date((j-2440587.5)*864e5).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
   return{rise:f(Jt-w/360),set:f(Jt+w/360)};
 }
+let raKey='',raVal=[];
 function routeAir(){
+  const P=task.pts,key=air.length+'|'+P.map(p=>p.lat.toFixed(4)+','+p.lon.toFixed(4)).join(';');if(key===raKey)return raVal;raKey=key;raVal=routeAirCalc();return raVal}
+function routeAirCalc(){
   const P=task.pts,found=new Map();if(P.length<2||!air.length)return[];
   for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],d=dist(a,b),c=brg(a,b),steps=Math.max(1,Math.ceil(d/1.5));
     for(let s=0;s<=steps;s++){const q=dest(a,c,d*s/steps);for(const x of airAt(q))if(!found.has(x))found.set(x,i)}}
