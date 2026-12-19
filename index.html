@@ -635,7 +635,7 @@ const ICON={
 const ico=k=>`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
 
 /* ================= automatisch bijwerken ================= */
-const APP_VERSION='1.0.21';
+const APP_VERSION='1.0.22';
 async function checkUpdate(){
   try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
     if(v&&v!==APP_VERSION&&ov.hidden&&!drag){LS.set('ts.updated',v);location.replace(location.pathname+'?v='+encodeURIComponent(v))}}catch(e){}
@@ -656,7 +656,18 @@ applyMode();try{mq.addEventListener('change',applyMode)}catch(e){}
 /* ================= laadscherm ================= */
 const spT0=Date.now();
 function sp(msg,pct){$('spMsg').textContent=msg;if(pct!=null)$('spBar').style.width=Math.max(4,Math.min(100,pct))+'%'}
-function spDone(){const w=Math.max(0,500-(Date.now()-spT0));setTimeout(()=>{sp('Klaar voor de start',100);setTimeout(()=>{$('splash').classList.add('done');setTimeout(()=>$('splash').hidden=true,600)},350)},w)}
+function prefetchTiles(maxN=48){
+  return new Promise(res=>{try{
+    const [url,o]=BASES[baseK],sub=(o.subdomains||'abc'),b=map.getBounds(),z0=map.getZoom(),jobs=[];
+    for(const z of[z0,z0+1]){if(z>(o.maxZoom||18))continue;const t=p=>{const n=2**z,x=Math.floor((p.lng+180)/360*n),la=rad(p.lat),y=Math.floor((1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n);return[x,y]};
+      const [x0,y0]=t(b.getNorthWest()),[x1,y1]=t(b.getSouthEast());for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++)jobs.push({x,y,z})}
+    const list=jobs.slice(0,maxN);let left=list.length;if(!left)return res();
+    const done=()=>{if(--left<=0)res()};setTimeout(res,1800);
+    for(const j of list){const im=new Image();im.onload=im.onerror=done;im.src=url.replace('{s}',sub[(j.x+j.y)%sub.length]).replace('{z}',j.z).replace('{x}',j.x).replace('{y}',j.y).replace('{r}',devicePixelRatio>1?'@2x':'')}
+  }catch(e){res()}});
+}
+const idle=()=>new Promise(r=>(window.requestIdleCallback||setTimeout)(()=>r(),{timeout:120}));
+function spDone(){const w=Math.max(0,2600-(Date.now()-spT0));setTimeout(()=>{sp('Klaar voor de start',100);setTimeout(()=>{$('splash').classList.add('done');setTimeout(()=>$('splash').hidden=true,600)},350)},w)}
 
 /* ================= voorbeeld-keerpunten (reserve, bij benadering) ================= */
 const SAMPLE=[
@@ -1041,7 +1052,9 @@ function parseOpenAir(txt){
 }
 function inPoly(q,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const a=pts[i],b=pts[j];
   if((a.lat>q.lat)!==(b.lat>q.lat)&&q.lon<(b.lon-a.lon)*(q.lat-a.lat)/(b.lat-a.lat)+a.lon)c=!c}return c}
-function airAt(q){return air.filter(a=>a.bb[0]<=q.lat&&q.lat<=a.bb[2]&&a.bb[1]<=q.lon&&q.lon<=a.bb[3]&&inPoly(q,a.pts))}
+let airGrid=null,airGridSrc=null;const GC=.25;
+function buildAirGrid(){airGrid=new Map();airGridSrc=air;for(const a of air){for(let y=Math.floor(a.bb[0]/GC);y<=Math.floor(a.bb[2]/GC);y++)for(let x=Math.floor(a.bb[1]/GC);x<=Math.floor(a.bb[3]/GC);x++){const k=y*100000+x;let l=airGrid.get(k);if(!l)airGrid.set(k,l=[]);l.push(a)}}}
+function airAt(q){if(airGridSrc!==air)buildAirGrid();const l=airGrid.get(Math.floor(q.lat/GC)*100000+Math.floor(q.lon/GC));if(!l)return[];return l.filter(a=>a.bb[0]<=q.lat&&q.lat<=a.bb[2]&&a.bb[1]<=q.lon&&q.lon<=a.bb[3]&&inPoly(q,a.pts))}
 function buildAir(){
   airLayer.clearLayers();
   if(airKey)airLayer.addLayer(L.tileLayer('https://api.tiles.openaip.net/api/data/openaip/{z}/{x}/{y}.png?apiKey='+encodeURIComponent(airKey),{minZoom:4,maxZoom:14,pane:'airPane',attribution:'Luchtruim © openAIP'}));
@@ -1227,13 +1240,14 @@ $('res').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 
 /* ================= zoekscherm in LX9000-stijl ================= */
 const norm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9 .\-\/']/g,' ').replace(/\s+/g,' ').trim();
+function buildSearchIdx(){for(const w of wps)if(w._n===undefined){w._n=norm(w.name);w._c=norm(w.code);const sx=[w._n];for(let i=1;i<w._n.length;i++)if(/[ \-\/.]/.test(w._n[i-1])&&w._n[i]!==' ')sx.push(w._n.slice(i));w._s=sx}}
 const FTYPES=[['all','Alles',()=>true],['af','Vliegvelden',w=>w.style===2||w.style===5],['gl','Zweefvliegvelden',w=>w.style===4],['out','Buitenlanding',w=>w.style===3],['tp','Keerpunten',w=>!isAF(w.style)&&!isOut(w.style)]];
 let fState=Object.assign({q:'',type:'all',sort:'near',cc:'',recent:false},LS.get('ts.find',{}));fState.q='';
 const pushRecent=w=>{const r=LS.get('ts.recent',[]).filter(x=>!(x.n===w.name&&Math.abs(x.la-w.lat)<1e-4));r.unshift({n:w.name,la:w.lat,lo:w.lon});LS.set('ts.recent',r.slice(0,25))};
 function findDlg(mode='add'){
   map.closePopup();
   const ref=(()=>{const P=task.pts;if(P.length)return isClosed()?P[P.length-2]:P[P.length-1];const c=map.getCenter();return{lat:c.lat,lon:c.lng,name:'kaartmidden'}})();
-  for(const w of wps)if(w._n===undefined){w._n=norm(w.name);w._c=norm(w.code);const sx=[w._n];for(let i=1;i<w._n.length;i++)if(/[ \-\/.]/.test(w._n[i-1])&&w._n[i]!==' ')sx.push(w._n.slice(i));w._s=sx}
+  buildSearchIdx();
   const ccs=[...new Set(wps.map(w=>(w.country||'').toUpperCase()).filter(Boolean))].sort((a,b)=>ccName(a).localeCompare(ccName(b)));
   const rows=['1234567890','QWERTYUIOP','ASDFGHJKL','ZXCVBNM'];
   openModal(mode==='map'?'Zoeken op de kaart':'Punt toevoegen',`<div class="fq"><b id="fQ"></b><button class="pbtn" id="fDel" aria-label="Wissen"><svg viewBox="0 0 24 24"><path d="M21 5H9l-6 7 6 7h12Z"/><path d="m12 9 6 6M18 9l-6 6"/></svg></button></div>
@@ -1724,7 +1738,14 @@ function start(d){
   else{const f=n=>SAMPLE.find(w=>w.name===n);[f('Terlet'),f('Zwolle'),f('Enschede'),f('Terlet')].forEach(w=>task.pts.push(toPt(w)));task.name='Voorbeeld: Terlet driehoek'}
   const at=LS.get('ts.airtxt',null);if(at)loadAirText(at,'',true);
   update();setSheet(0,false);fit(false);
-  loadData().then(()=>{sp('Kaart tekenen…',96);setSheet(0,false);spDone();setTimeout(checkUpdate,4000)}).catch(()=>spDone());
+  loadData().then(async()=>{
+    sp('Zoekindex opbouwen…',82);await idle();buildSearchIdx();
+    sp('Luchtruim-index opbouwen…',86);await idle();buildAirGrid();routeAir();
+    sp('Taak en afstanden berekenen…',89);await idle();update();
+    sp('Kaarttegels voorladen…',92);await prefetchTiles();
+    sp('Lettertypen en iconen…',97);try{await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,600))])}catch(e){}
+    for(const w of wps.slice(0,400))wpIcon(w);
+    setSheet(0,false);spDone();setTimeout(checkUpdate,4000)}).catch(()=>spDone());
 }
 window.claude?.hot?.snapshot?.(()=>({task}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
