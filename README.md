@@ -27,3 +27,6 @@ Let op: de meegeleverde voorbeeld-keerpunten hebben posities bij benadering. Geb
 De workflow `.github/workflows/update-data.yml` ververst deze bestanden elke maandag. Je kunt hem ook handmatig starten onder Actions → Data bijwerken → Run workflow.
 
 Alleen bedoeld voor planning, niet voor navigatie. Controleer altijd de actuele AIP en NOTAMs.
+
+## Automatisch bijwerken
+De app vergelijkt `APP_VERSION` in `index.html` met `version.json`. Verhoog bij elke wijziging beide naar dezelfde waarde; geopende apps laden de nieuwe versie dan vanzelf.

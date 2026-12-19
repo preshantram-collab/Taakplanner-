@@ -420,6 +420,22 @@ input,select{font-size:16px}
 #md .drop{border:2px dashed var(--off);border-radius:16px}
 #md .tl li{border-bottom-color:var(--line)}
 #md a{color:var(--accink)}
+#md .gt{margin:18px 4px 7px;font-size:13px;font-weight:600;color:var(--mute)}
+#md .mb>.gt:first-child{margin-top:4px}
+#md .grp{background:var(--soft);border-radius:16px;overflow:hidden}
+#md .grp>*+*{border-top:1px solid var(--line)}
+#md .ri{width:100%;min-height:52px;display:flex;align-items:center;gap:12px;padding:0 12px 0 12px;text-align:left;font-size:16px;font-weight:500;color:var(--ink);border-radius:0}
+#md .ri:active{background:var(--soft2);transform:none}
+#md .ri .ic{width:30px;height:30px;border-radius:8px;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none}
+#md .ri .ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#md .ri .lb{flex:1}
+#md .ri .rt{color:var(--mute);font-size:15px}
+#md .chev{width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none;opacity:.7}
+#md .grp .tg{padding:0 12px 0 14px;border-bottom:0;min-height:52px;font-weight:500}
+#md .bases button{font-size:12.5px;padding:5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#md .ver{text-align:center;color:var(--mute);font-size:12.5px;margin:16px 0 0}
+#ov.on #md .grp,#ov.on #md .gt,#ov.on #md .seg3{animation:fadeUp .35s var(--out) both}
+
 </style>
 <div id="ov" hidden><div id="md" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mh"><h2 id="mt"></h2><button class="mx" id="mxb" aria-label="Sluiten"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="mb" id="mb"></div></div></div>
 <div id="toast" hidden></div>
@@ -449,6 +465,14 @@ const ICON={
   out:'<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v4h16v-4"/>',layers:'<path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 13 10 5 10-5"/>',air:'<path d="M3 12c4-6 14-6 18 0-4 6-14 6-18 0Z"/><circle cx="12" cy="12" r="3"/>',
   file:'<path d="M6 3h8l5 5v13H6Z"/><path d="M14 3v5h5"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>',up:'<path d="m6 15 6-6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>'};
 const ico=k=>`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
+
+/* ================= automatisch bijwerken ================= */
+const APP_VERSION='2026.12.19-12';
+async function checkUpdate(){
+  try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
+    if(v&&v!==APP_VERSION&&ov.hidden&&!drag){LS.set('ts.updated',v);location.replace(location.pathname+'?v='+encodeURIComponent(v))}}catch(e){}
+}
+setInterval(checkUpdate,120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 
 /* ================= weergave ================= */
 let mode=LS.get('ts.mode','auto');const mq=matchMedia('(prefers-color-scheme: dark)');
@@ -1024,7 +1048,7 @@ let genCache=[];
 /* ================= modale panelen ================= */
 const ov=$('ov'),mb=$('mb');let lastFocus=null;
 function openModal(title,html,after){
-  map.closePopup();lastFocus=document.activeElement;$('mt').textContent=title;mb.innerHTML=html;mb.scrollTop=0;ov.hidden=false;
+  map.closePopup();lastFocus=document.activeElement;$('mt').textContent=title;mb.onclick=null;mb.innerHTML=html;mb.scrollTop=0;ov.hidden=false;
   requestAnimationFrame(()=>ov.classList.add('on'));after&&after();
 }
 function closeModal(){if(ov.hidden)return;ov.classList.remove('on');setTimeout(()=>{ov.hidden=true;mb.innerHTML=''},200);try{lastFocus?.focus?.({preventScroll:true})}catch(_){}}
@@ -1041,13 +1065,19 @@ function dropZone(el,onFile){const fin=el.querySelector('input[type=file]');fin.
 const fileText=async f=>decode(await f.arrayBuffer());
 
 /* ---------- menu ---------- */
+const CHEV='<svg class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>';
+const rowB=(k,ic,l,rt='')=>`<button class="ri" data-m="${k}"><span class="ic">${ico(ic)}</span><span class="lb">${l}</span>${rt?`<span class="rt">${rt}</span>`:''}${CHEV}</button>`;
 function menu(){
-  const items=[['new','plus','Nieuwe taak','Begin met een lege kaart'],['tasks','list','Opgeslagen taken',`${LS.get('ts.tasks',[]).length} taken in deze browser`],['save','save','Taak opslaan',''],['exp','out','Exporteren','XCSoar .tsk, SeeYou .cup, deelcode'],
-    ['lay','layers','Kaartlagen','Kaart, luchtruim, vliegvelden'],['air','air','Luchtruim','OpenAir-bestand of openAIP'],['files','file','Keerpunten en data','Nederland, Duitsland of eigen .cup'],['about','info','Over deze app','']];
-  openModal('Menu',`<div class="seg2 seg3" id="mMode" role="group" aria-label="Weergave">${[['light','Licht'],['dark','Donker'],['auto','Automatisch']].map(([k,l])=>`<button data-mode="${k}" aria-pressed="${mode===k}">${l}</button>`).join('')}</div><ul class="ml">${items.map((i,k)=>`<li style="--i:${k}"><button data-m="${i[0]}"><span class="ic">${ico(i[1])}</span><span>${i[2]}${i[3]?`<small>${i[3]}</small>`:''}</span></button></li>`).join('')}</ul>`,()=>{
+  const nT=LS.get('ts.tasks',[]).length;
+  openModal('Menu',`
+   <p class="gt">Taak</p><div class="grp">${rowB('new','plus','Nieuwe taak')}${rowB('tasks','list','Opgeslagen taken',nT?String(nT):'')}${rowB('save','save','Taak opslaan')}${rowB('exp','out','Exporteren')}</div>
+   <p class="gt">Kaart</p><div class="grp">${rowB('lay','layers','Kaartlagen')}${rowB('air','air','Luchtruim')}${rowB('files','file','Keerpunten en data')}</div>
+   <p class="gt">Weergave</p><div class="seg2 seg3" id="mMode" role="group" aria-label="Weergave">${[['light','Licht'],['dark','Donker'],['auto','Automatisch']].map(([k,l])=>`<button data-mode="${k}" aria-pressed="${mode===k}">${l}</button>`).join('')}</div>
+   <div class="grp" style="margin-top:18px">${rowB('about','info','Over deze app')}</div>
+   <p class="ver">Versie ${APP_VERSION}</p>`,()=>{
     $('mMode').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;mode=b.dataset.mode;LS.set('ts.mode',mode);applyMode();$('mMode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
-    mb.querySelector('.ml').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;
-      if(m==='new'){snap();task=newTask();update();closeModal();toast('Nieuwe taak · Ongedaan zet de vorige terug')}
+    mb.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;
+      if(m==='new'){snap();task=newTask();update();closeModal();toast('Nieuwe taak',['Ongedaan',undo])}
       else if(m==='save'){closeModal();saveTask()}
       else({tasks:tasksDlg,exp:exportDlg,lay:layersDlg,air:airDlg,files:filesDlg,about:aboutDlg})[m]()}});
 }
@@ -1056,9 +1086,9 @@ $('bMenu').onclick=menu;$('brand').onclick=menu;
 /* ---------- lagen ---------- */
 function layersDlg(){
   const tg=(k,t)=>`<label class="tg"><span>${t}</span><input type="checkbox" data-l="${k}"${lay[k]?' checked':''}></label>`;
-  openModal('Kaartlagen',`<div class="bases">${Object.keys(BASES).map(k=>`<button data-b="${k}" aria-pressed="${k===baseK}"><i style="background:${BASEN[k][1]}"></i>${BASEN[k][0]}</button>`).join('')}</div>
-    <h3>Op de kaart</h3>${tg('air','Luchtruim')}${tg('af','Vliegvelden en buitenlandingsvelden')}${tg('tp','Keerpunten (vanaf zoomniveau 9)')}${tg('task','Taak en FAI-sectoren')}
-    <div class="row"><button class="btn" id="toAir">Luchtruim instellen</button></div>`,()=>{
+  openModal('Kaartlagen',`<p class="gt">Kaart</p><div class="bases">${Object.keys(BASES).map(k=>`<button data-b="${k}" aria-pressed="${k===baseK}"><i style="background:${BASEN[k][1]}"></i>${BASEN[k][0]}</button>`).join('')}</div>
+    <p class="gt">Op de kaart</p><div class="grp">${tg('air','Luchtruim')}${tg('af','Vliegvelden')}${tg('tp','Keerpunten')}${tg('task','Taak en FAI')}</div>
+    <div class="grp" style="margin-top:18px"><button class="ri" id="toAir"><span class="ic">${ico('air')}</span><span class="lb">Luchtruim instellen</span>${CHEV}</button></div>`,()=>{
     mb.querySelector('.bases').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;setBase(b.dataset.b);mb.querySelectorAll('[data-b]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.b===baseK))};
     mb.querySelectorAll('[data-l]').forEach(c=>c.onchange=()=>{lay[c.dataset.l]=c.checked;applyLayers();if(c.dataset.l==='air'&&c.checked&&!air.length&&!airKey)toast('Nog geen luchtruim geladen')});
     $('toAir').onclick=airDlg});
@@ -1136,8 +1166,8 @@ async function readCUP(file){const res=parseCUP(await fileText(file));if(!res.le
   wps=res;wpSrc=file.name;if(!LS.set('ts.wps',wps))toast('Bestand te groot om te bewaren');LS.set('ts.wpsrc',wpSrc);
   map.fitBounds(L.latLngBounds(wps.map(w=>[w.lat,w.lon])),{padding:[30,30]});drawWps();update();closeModal();toast(res.length+' punten geladen')}
 function filesDlg(){
-  openModal('Keerpunten en data',`<h3 style="margin-top:4px">Meegeleverd</h3>
-   ${Object.keys(SETN).map(k=>`<label class="tg"><span>${SETN[k]}</span><input type="checkbox" data-set="${k}"${sets[k]?' checked':''}></label>`).join('')}
+  openModal('Keerpunten en data',`<p class="gt">Meegeleverd</p>
+   <div class="grp">${Object.keys(SETN).map(k=>`<label class="tg"><span>${SETN[k]}</span><input type="checkbox" data-set="${k}"${sets[k]?' checked':''}></label>`).join('')}</div>
    <div class="row"><button class="btn pri" id="rst">Toepassen</button></div>
    <p class="lab">Nu: ${esc(wpSrc)} (${wps.length} punten), ${baseAir.length} luchtruimen. Bron: XCSoar data-repository, DFS (CC BY 4.0) en SoaringWeb. Alleen voor planning, niet voor navigatie.</p>
    <h3>Eigen bestand (SeeYou .cup)</h3>
@@ -1151,7 +1181,7 @@ function loadAirText(t,name,quiet){userAir=parseOpenAir(t);air=[...baseAir,...us
   if(!userAir.length)return toast('Geen luchtruim gevonden in '+name);
   LS.set('ts.airname',name);if(!LS.set('ts.airtxt',t))toast('Bestand te groot om te bewaren; alleen nu zichtbaar');lay.air=true;applyLayers();toast(userAir.length+' luchtruimen geladen')}
 function airDlg(){
-  openModal('Luchtruim',`<label class="tg"><span>Luchtruim tonen</span><input type="checkbox" id="airOn"${lay.air?' checked':''}></label>
+  openModal('Luchtruim',`<div class="grp"><label class="tg"><span>Luchtruim tonen</span><input type="checkbox" id="airOn"${lay.air?' checked':''}></label></div>
    <p class="lab">${baseAir.length} luchtruimen meegeleverd (NL/DE)${userAir.length?` · eigen bestand: ${esc(LS.get('ts.airname','bestand'))} (${userAir.length})`:''}. Tik op de kaart in een luchtruim voor naam, klasse en hoogtes.</p>
    <h3>Eigen OpenAir-bestand</h3>
    <div class="drop" id="drop2"><p>Kies of sleep een OpenAir-bestand (.txt)</p><input type="file" accept=".txt,.air,.openair,text/plain"></div>
@@ -1182,13 +1212,15 @@ function fit(anim){if(!task.pts.length)return;const b=L.latLngBounds(task.pts.ma
 function start(d){
   sp('Taak laden…',6);
   let saved=d?.task||LS.get('ts.cur',null),shared=false;
-  try{const c=new URLSearchParams(location.search).get('t');if(c){saved=codeTask(c);shared=true;history.replaceState(null,'',location.pathname)}}catch(e){toast('Deellink kon niet worden gelezen')}
+  try{const q=new URLSearchParams(location.search);if(q.get('v')&&!q.get('t'))history.replaceState(null,'',location.pathname);
+    const upd=LS.get('ts.updated',null);if(upd){LS.set('ts.updated',null);setTimeout(()=>toast('Bijgewerkt naar versie '+upd),1900)}
+    const c=q.get('t');if(c){saved=codeTask(c);shared=true;history.replaceState(null,'',location.pathname)}}catch(e){toast('Deellink kon niet worden gelezen')}
   if(shared)setTimeout(()=>toast('Gedeelde taak geopend: '+task.name),1800);
   if(saved&&Array.isArray(saved.pts))task={...newTask(),...saved};
   else{const f=n=>SAMPLE.find(w=>w.name===n);[f('Terlet'),f('Zwolle'),f('Enschede'),f('Terlet')].forEach(w=>task.pts.push(toPt(w)));task.name='Voorbeeld: Terlet driehoek'}
   const at=LS.get('ts.airtxt',null);if(at)loadAirText(at,'',true);
   update();setSheet(0,false);fit(false);
-  loadData().then(()=>{sp('Kaart tekenen…',96);setSheet(0,false);spDone()}).catch(()=>spDone());
+  loadData().then(()=>{sp('Kaart tekenen…',96);setSheet(0,false);spDone();setTimeout(checkUpdate,4000)}).catch(()=>spDone());
 }
 window.claude?.hot?.snapshot?.(()=>({task}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
