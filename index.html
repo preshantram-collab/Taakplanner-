@@ -85,8 +85,11 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .wpi{background:none;border:0;display:grid!important;place-items:center}
 .wpi svg{display:block;filter:drop-shadow(0 1px 1.5px #0007)}
 .tpn{background:none;border:0}
+.tpn .tpl{position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);white-space:nowrap;background:#fff;color:#0b1450;font:800 13px/1 var(--num);padding:5px 8px;border-radius:7px;box-shadow:0 0 0 1.5px #2200bd,0 3px 10px #0005;pointer-events:none}
+html[data-mode=dark] .tpn .tpl{background:#0f1730;color:#fff;box-shadow:0 0 0 1.5px #3d7bff,0 3px 10px #0008}
+.tpn>span{position:relative;z-index:1}
 .tpn>span{width:100%;height:100%;background:linear-gradient(135deg,#2a5bff,#2200bd);color:#fff;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;font:700 16px/1 var(--num);box-shadow:0 0 0 1.5px #2200bd,0 3px 8px #0006}
-.tpn.drop>span{animation:drop .55s var(--spring) both,pulse 1.1s .4s ease-out}
+.tpn.tdrop>span{animation:drop .55s var(--spring) both,pulse 1.1s .4s ease-out}
 .legl{background:#fff;color:#0b0d10;border:0;border-radius:6px;padding:1px 6px;font:700 13px var(--num);white-space:nowrap;width:auto!important;height:auto!important;box-shadow:0 2px 5px #0003}
 .fail{background:none;border:0;width:auto!important;height:auto!important}
 .fail>span{display:block;background:#fff;color:var(--fai);border:0;border-radius:8px;padding:2px 9px;font:700 16px var(--num);white-space:nowrap;box-shadow:0 3px 10px #0003;animation:popIn .45s var(--spring) both}
@@ -811,7 +814,7 @@ const ICON={
 const ico=k=>`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
 
 /* ================= automatisch bijwerken ================= */
-const APP_VERSION='1.0.37';
+const APP_VERSION='1.0.38';
 async function checkUpdate(){
   try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
     if(v&&v!==APP_VERSION&&ov.hidden&&!drag){LS.set('ts.updated',v);location.replace(location.pathname+'?v='+encodeURIComponent(v))}}catch(e){}
@@ -1012,7 +1015,8 @@ function syncSet(layer,shown,next,cache,make){
 function drawWpsNow(){
   if(mkSrc!==wps){mkSrc=wps;wpLayer.clearLayers();lblLayer.clearLayers();mkI=new Map();mkD=new Map();mkL=new Map();shownI.clear();shownD.clear();shownL.clear()}
   const b=map.getBounds().pad(.15),z=map.getZoom(),cap=mobile()?260:600,S=b.getSouth(),N=b.getNorth(),W=b.getWest(),E=b.getEast();
-  const vis=[];for(const w of wps){if(w.lat<S||w.lat>N||w.lon<W||w.lon>E)continue;if(isAF(w.style)||isOut(w.style)?lay.af:(lay.tp&&z>=9))vis.push(w)}
+  const tk=new Set(task.pts.map(p=>p.lat.toFixed(4)+','+p.lon.toFixed(4)));
+  const vis=[];for(const w of wps){if(tk.has(w.lat.toFixed(4)+','+w.lon.toFixed(4)))continue;if(w.lat<S||w.lat>N||w.lon<W||w.lon>E)continue;if(isAF(w.style)||isOut(w.style)?lay.af:(lay.tp&&z>=9))vis.push(w)}
   vis.sort((x,y)=>(isAF(y.style)?2:isOut(y.style)?1:0)-(isAF(x.style)?2:isOut(x.style)?1:0));
   const nI=z<8?0:cap,I=new Map(),D=new Map(),Lb=new Map();
   for(const w of vis.slice(0,nI))I.set(w.id,w);
@@ -1095,7 +1099,7 @@ function drawTask(opt){
     L.polyline(P.map(LL),{color:'#2200bd',weight:4,opacity:1}).addTo(taskLayer).on('click',e=>{L.DomEvent.stopPropagation(e);insertOnLeg(e.latlng)});
     if($('optL').checked&&opt)L.polyline(opt.pos.map(LL),{color:'#2200bd',weight:2,dashArray:'6 6',opacity:.85,interactive:false}).addTo(taskLayer);
     for(let i=1;i<n;i++){const a=P[i-1],b=P[i],d=dist(a,b);if(d<.2)continue;
-      L.marker([(a.lat+b.lat)/2,(a.lon+b.lon)/2],{interactive:false,keyboard:false,icon:L.divIcon({className:'legl',html:km(d)+' km',iconSize:null})}).addTo(taskLayer)}
+      L.marker([(a.lat+b.lat)/2,(a.lon+b.lon)/2],{interactive:false,keyboard:false,zIndexOffset:15000,icon:L.divIcon({className:'legl',html:km(d)+' km',iconSize:null})}).addTo(taskLayer)}
   }
   const f=findFAI();let hint=null;
   drawFAI.f=f;if(f)drawFAI(f.v,false,f.T,true,faiOpt(f,opt));
@@ -1108,7 +1112,7 @@ function drawTask(opt){
     if(closed&&i===n-1)return;
     if(dragM&&i===dragI)return;
     const lbl=i===0?(closed?'S/F':'S'):p.role==='finish'?'F':i,sz=closed&&i===0?40:34;
-    const m=L.marker(LL(p),{draggable:true,autoPan:true,icon:L.divIcon({className:'tpn'+(i===justAdded||(closed&&i===0&&justAdded===n-1)?' drop':''),html:`<span>${lbl}</span>`,iconSize:[sz,sz]}),zIndexOffset:1000}).addTo(taskLayer);
+    const m=L.marker(LL(p),{draggable:true,autoPan:true,icon:L.divIcon({className:'tpn'+(i===justAdded||(closed&&i===0&&justAdded===n-1)?' tdrop':''),html:`<span>${lbl}</span><b class="tpl">${esc(p.name)}</b>`,iconSize:[sz,sz]}),zIndexOffset:20000}).addTo(taskLayer);
     m.on('click',e=>{L.DomEvent.stopPropagation(e);if(quick&&i===0&&n>=2&&!closed)return closeTask();tpPopup(i)});
     m.on('contextmenu',e=>{L.DomEvent.stop(e);tpPopup(i)});
     let orig=null;
@@ -1534,6 +1538,7 @@ function update(){
   normalize();
   const opt=optimize('min'),mx=task.type==='AAT'?optimize('max'):opt;
   const hint=drawTask(opt);renderPanel(opt,mx,hint);LS.set('ts.cur',task);
+  try{drawWps()}catch(e){}
   if(typeof prof!=='undefined'&&prof){if(task.pts.length<2)closeProf();else openProf()}
 }
 
