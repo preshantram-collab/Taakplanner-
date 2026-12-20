@@ -7,6 +7,7 @@ self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=='GET')return;
   const isData=u.origin===location.origin&&/\/data\//.test(u.pathname);
+  if(/notams\.json$/.test(u.pathname))return; /* NOTAM's altijd vers van het netwerk */
   const isLib=/cdnjs\.cloudflare\.com|fonts\.(googleapis|gstatic)\.com/.test(u.host);
   if(!(isData||isLib))return;
   e.respondWith(caches.open(C).then(async c=>{

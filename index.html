@@ -727,6 +727,10 @@ label.btn{cursor:pointer}
 }
 @media(min-width:900px){#prof:not(.mini) #pChart{height:min(440px,46dvh)}#prof.mini #pChart{height:230px}}
 @media(max-width:899px){#prof:not(.mini) #pChart{height:min(340px,40dvh)}#prof.mini #pChart{height:185px}}
+.nbox{margin-top:12px;background:color-mix(in srgb,#f97316 9%,var(--soft));border-radius:14px;padding:10px 12px;border-left:4px solid #f97316}
+.nbox .nst{font-weight:800;color:var(--mute);font-size:13px}.nbox.on .nst{color:#f97316}
+.ntext{white-space:pre-wrap;font:600 13px/1.45 ui-monospace,Menlo,monospace;background:var(--card);border-radius:10px;padding:10px;margin:8px 0 4px;color:var(--strong);max-height:220px;overflow:auto}
+.nwin{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.nwin button{min-height:38px;border-radius:10px;background:var(--soft);font-weight:700;color:var(--mute)}.nwin button[aria-pressed=true]{background:var(--grad);color:#fff}
 #md.find .mh .done{min-height:40px;padding:0 16px;border-radius:999px;background:var(--grad);color:#fff;font-weight:700}
 .kr{display:grid;gap:5px}
 .kb button{height:46px;border-radius:9px;background:var(--soft2);color:var(--strong);font:700 19px var(--num);display:grid;place-items:center;transition:opacity .15s,background .15s}
@@ -797,7 +801,7 @@ const ICON={
 const ico=k=>`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
 
 /* ================= automatisch bijwerken ================= */
-const APP_VERSION='1.0.31';
+const APP_VERSION='1.0.32';
 async function checkUpdate(){
   try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
     if(v&&v!==APP_VERSION&&ov.hidden&&!drag){LS.set('ts.updated',v);location.replace(location.pathname+'?v='+encodeURIComponent(v))}}catch(e){}
@@ -950,7 +954,7 @@ setBase(baseK);
 
 const airLayer=L.layerGroup(),wpLayer=L.layerGroup().addTo(map),lblLayer=L.layerGroup().addTo(map);
 const faiLayer=L.layerGroup().addTo(map),zoneLayer=L.layerGroup().addTo(map),taskLayer=L.layerGroup().addTo(map);
-let lay=Object.assign({air:true,af:true,tp:true,task:true},LS.get('ts.lay',{}));
+let lay=Object.assign({air:true,af:true,tp:true,task:true,notam:true,nwin:'today'},LS.get('ts.lay',{}));
 
 /* ---------- waypoint-iconen ---------- */
 const icache={};
@@ -1165,7 +1169,7 @@ function insertOnLeg(ll){
 let aPin=null,aHl=null,aHits=[],aQ=null;
 function closeA(){aBackFn=null;$('aBack').hidden=true;$('apan').hidden=true;document.body.classList.remove('aOn');if(aPin){map.removeLayer(aPin);aPin=null}if(aHl){map.removeLayer(aHl);aHl=null}}
 function aHighlight(a){if(aHl){map.removeLayer(aHl);aHl=null}if(!a)return;aHl=L.polygon(a.pts.map(LL),{color:acol(a.cls),weight:4,opacity:1,fillColor:acol(a.cls),fillOpacity:.14,interactive:false}).addTo(map)}
-const ABBR=c=>{c=String(c).toUpperCase();return c==='A'||c==='B'||c==='C'||c==='D'||c==='E'||c==='F'||c==='G'?c:c.slice(0,4)};
+const ABBR=c=>{c=String(c).toUpperCase();if(c==='NOTAM')return'NTM';return c==='A'||c==='B'||c==='C'||c==='D'||c==='E'||c==='F'||c==='G'?c:c.slice(0,4)};
 function limTxt(str,ter){
   const u=String(str||'').toUpperCase().replace(/\s+/g,' ').trim();
   if(!u||/^(GND|SFC|SURFACE|0)$/.test(u))return'Grond';
@@ -1242,7 +1246,10 @@ function airDetail(a,back){
     <div class="dgrid"><div><span>Frequentie</span><b>${esc(a.freq||'–')}</b></div><div><span>Oppervlak</span><b>${Math.round(areaKm2(a)).toLocaleString('nl-NL')}<small>km²</small></b></div><div><span>Op route</span><b>${legs.length?'been '+legs.join(', '):'nee'}</b></div></div>
     ${a.station?`<p class="dd">Station: ${esc(a.station)}</p>`:''}
     <div class="dshape">${shapeSVG(a).replace('<svg ','<svg preserveAspectRatio="xMidYMid meet" ')}</div>
-    <p class="dd m">Bron: OpenAir-gegevens. Controleer altijd de actuele AIP en NOTAMs.</p></div>`;
+    ${a.notam?`<div class="nbox ${notamActive(a.notam)?'on':''}"><div class="nst">${notamActive(a.notam)?'● Nu actief':'○ Nog niet actief'}</div>
+      <div class="dgrid" style="margin-top:6px"><div><span>Vanaf</span><b>${esc(fmtNT(a.notam.B))}</b></div><div><span>Tot</span><b>${esc(fmtNT(a.notam.C))}${a.notam.est?' (EST)':''}</b></div><div><span>Straal</span><b>${a.notam.r} NM</b></div></div>
+      ${a.notam.D?`<p class="dd"><b>Tijden:</b> ${esc(a.notam.D)}</p>`:''}<pre class="ntext">${esc(a.notam.E)}</pre><p class="dd m">${esc(a.notam.loc)} · ${esc(a.notam.q)} · ${esc(a.notam.id)}</p></div>`:''}
+    <p class="dd m">${a.notam?'Bron: FAA NOTAM Search (ICAO-NOTAM), elk half uur bijgewerkt'+(notamMeta?.generated?' · laatst '+esc(new Date(notamMeta.generated).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})):'')+'. Controleer altijd de officiële briefing.':'Bron: OpenAir-gegevens. Controleer altijd de actuele AIP en NOTAMs.'}</p></div>`;
   aHighlight(a);
   const show=()=>{const h=$('apan').offsetHeight||300,o=mobile()?{paddingTopLeft:[30,90],paddingBottomRight:[30,h+20]}:{paddingTopLeft:[470,80],paddingBottomRight:[80,40]};map.flyToBounds([[a.bb[0],a.bb[1]],[a.bb[2],a.bb[3]]],{...o,maxZoom:12,duration:.5})};
   setActs([['map','Toon op kaart','pri big',show]]);
@@ -1253,7 +1260,7 @@ map.on('contextmenu',e=>posPopup(e,true));
 
 /* ================= luchtruim ================= */
 let air=[],baseAir=[],userAir=[],airKey=LS.get('ts.aipkey','');
-const AC={R:'#e2001a',P:'#e2001a',Q:'#e2001a',CTR:'#e2001a',A:'#1f4fd1',B:'#1f4fd1',C:'#1f4fd1',D:'#1f4fd1',E:'#2b8a3e',F:'#2b8a3e',G:'#7a8a99',TMZ:'#7b3fd0',RMZ:'#7b3fd0',W:'#d97706',GP:'#d97706',GSEC:'#16a300'};
+const AC={NOTAM:'#f97316',R:'#e2001a',P:'#e2001a',Q:'#e2001a',CTR:'#e2001a',A:'#1f4fd1',B:'#1f4fd1',C:'#1f4fd1',D:'#1f4fd1',E:'#2b8a3e',F:'#2b8a3e',G:'#7a8a99',TMZ:'#7b3fd0',RMZ:'#7b3fd0',W:'#d97706',GP:'#d97706',GSEC:'#16a300'};
 const acol=c=>AC[String(c).toUpperCase()]||'#d97706';
 function oaCoord(s){
   const m=/(\d+):(\d+(?:\.\d+)?)(?::(\d+(?:\.\d+)?))?\s*([NS])[\s,]*(\d+):(\d+(?:\.\d+)?)(?::(\d+(?:\.\d+)?))?\s*([EW])/i.exec(s);
@@ -1293,10 +1300,29 @@ function inPoly(q,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++
 let airGrid=null,airGridSrc=null;const GC=.25;
 function buildAirGrid(){airGrid=new Map();airGridSrc=air;for(const a of air){for(let y=Math.floor(a.bb[0]/GC);y<=Math.floor(a.bb[2]/GC);y++)for(let x=Math.floor(a.bb[1]/GC);x<=Math.floor(a.bb[3]/GC);x++){const k=y*100000+x;let l=airGrid.get(k);if(!l)airGrid.set(k,l=[]);l.push(a)}}}
 function airAt(q){if(airGridSrc!==air)buildAirGrid();const l=airGrid.get(Math.floor(q.lat/GC)*100000+Math.floor(q.lon/GC));if(!l)return[];return l.filter(a=>a.bb[0]<=q.lat&&q.lat<=a.bb[2]&&a.bb[1]<=q.lon&&q.lon<=a.bb[3]&&inPoly(q,a.pts))}
+/* ---------- NOTAM's (data/notams.json, elk half uur ververst door GitHub Actions) ---------- */
+let notamRaw=[],notamAir=[],notamMeta=null;
+const nt=s=>s==='PERM'?Infinity:s?Date.parse(s):NaN;
+function notamActive(n,t=Date.now()){const b=nt(n.B),c=nt(n.C);return(!(b>t))&&(!(c<t))}
+function notamWinEnd(){const t=new Date();if(lay.nwin==='now')return Date.now();if(lay.nwin==='3d')return Date.now()+3*864e5;t.setHours(23,59,59,999);return+t}
+function notamVis(){if(!lay.notam)return[];const now=Date.now(),end=notamWinEnd();return notamAir.filter(a=>{const b=nt(a.notam.B),c=nt(a.notam.C);return!(b>end)&&!(c<now)})}
+const NQ={RR:'Beperkt gebied',RD:'Gevarengebied',RP:'Verboden gebied',RT:'Tijdelijk beperkt gebied',RA:'Luchtruimreservering',RM:'Militair gebied',WP:'Parachutespringen',WG:'Zweefvliegen',WL:'Ballon / lichter dan lucht',WU:'Drones (UAS)',WA:'Luchtvertoning',WB:'Kunstvliegen',WM:'Raketten / schieten',WE:'Oefening',WF:'Bijtanken in de lucht',WH:'Helikopteroperaties',WJ:'Banner- of sleepvlucht',WV:'Formatievlucht',WW:'Grote militaire activiteit',WZ:'Modelvliegen',WT:'Grote vliegbeweging',AT:'TMA',AC:'CTR',AE:'Luchtweg',AH:'Bovengrens gewijzigd',AL:'Ondergrens gewijzigd'};
+const nqTxt=q=>NQ[String(q||'').slice(1,3)]||'NOTAM';
+function notamToAir(n){const pts=[];const r=Math.max(.3,n.r)*1.852;for(let k=0;k<48;k++)pts.push(dest({lat:n.lat,lon:n.lon},k*7.5,r));
+  const la=pts.map(p=>p.lat),lo=pts.map(p=>p.lon);
+  const lo2=n.F&&!/^0+$/.test(n.F)?n.F:(n.lo?('FL'+String(Math.round(n.lo/100)).padStart(3,'0')):'GND'),hi2=n.G||('FL'+String(Math.round(n.hi/100)).padStart(3,'0'));
+  return{cls:'NOTAM',name:`${n.id} ${nqTxt(n.q)}`,type:nqTxt(n.q),lo:lo2,hi:hi2,pts,bb:[Math.min(...la),Math.min(...lo),Math.max(...la),Math.max(...lo)],notam:n}}
+async function loadNotams(quiet){try{const r=await fetch('data/notams.json?'+Math.floor(Date.now()/6e5),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
+    notamMeta=j;notamRaw=j.items||[];notamAir=notamRaw.map(notamToAir);
+    air=[...baseAir,...userAir,...notamVis()];buildAir();airGridSrc=null;applyLayers();if(task.pts.length)update();
+    if(!quiet&&notamVis().length)setTimeout(()=>toast(`${notamVis().length} NOTAM-gebieden geladen`),2600)}catch(e){notamMeta=null}}
+setInterval(()=>{if(document.visibilityState==='visible')loadNotams(true)},15*60e3);
+const fmtNT=s=>{if(s==='PERM')return'permanent';const d=new Date(s);if(isNaN(d))return'–';return d.toLocaleString('nl-NL',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
 function buildAir(){
   airLayer.clearLayers();
   if(airKey)airLayer.addLayer(L.tileLayer('https://api.tiles.openaip.net/api/data/openaip/{z}/{x}/{y}.png?apiKey='+encodeURIComponent(airKey),{minZoom:4,maxZoom:14,pane:'airPane',attribution:'Luchtruim © openAIP'}));
-  for(const a of air){const c=acol(a.cls),cl=String(a.cls).toUpperCase(),danger=/^[RP]$/.test(cl),minor=/^(Q|GSEC|W|E|F|G)$/.test(cl);
+  for(const a of air){if(a.notam){const on=notamActive(a.notam);L.polygon(a.pts.map(LL),{renderer:cv,pane:'airPane',color:'#f97316',weight:on?2.2:1.4,opacity:on?.95:.6,dashArray:'7 5',fillColor:'#f97316',fillOpacity:on?.12:.05,interactive:false}).addTo(airLayer);continue}
+    const c=acol(a.cls),cl=String(a.cls).toUpperCase(),danger=/^[RP]$/.test(cl),minor=/^(Q|GSEC|W|E|F|G)$/.test(cl);
     L.polygon(a.pts.map(LL),{renderer:cv,smoothFactor:1.6,pane:'airPane',color:c,weight:minor?.8:1.3,opacity:minor?.4:.75,dashArray:(danger||cl==='Q')?'5 4':null,fillColor:c,fillOpacity:danger?.04:0,interactive:false}).addTo(airLayer)}
 }
 function applyLayers(){
@@ -1336,7 +1362,7 @@ async function loadData(){
     else{wps=SAMPLE;wpSrc=SAMPLE_SRC}}
   baseAir=[];let p=58;const sta=36/Math.max(1,af.length),usedFiles=new Set();
   for(const f of af){if(usedFiles.has(f.file))continue;usedFiles.add(f.file);const t=await getText(f.file,f.label,p,p+sta);if(t)baseAir.push(...parseOpenAir(t));p+=sta}
-  air=[...baseAir,...userAir];buildAir();applyLayers();update();
+  air=[...baseAir,...userAir,...notamVis()];buildAir();applyLayers();update();
 }
 
 /* cijfers laten oplopen */
@@ -1901,7 +1927,7 @@ function scanDlg(){
       let busy=false;const tick=async()=>{if(!alive)return;if(!busy&&v.readyState>=2){busy=true;try{const r=await dec(v);if(r&&got(r))return}catch(_){}busy=false}raf=requestAnimationFrame(tick)};tick()}
     catch(e){$('scMsg').textContent='Camera niet beschikbaar. Kies een foto of screenshot van de QR-code.';$('scV').hidden=true}});
 }
-window.__tp={shareTask,qrPNG,decoderFor,taskLink:()=>taskLink(task),scanDlg};
+window.__tp={shareTask,qrPNG,decoderFor,taskLink:()=>taskLink(task),scanDlg,nAir:()=>air.filter(a=>a.notam).length,airDetail:i=>airDetail(air.filter(a=>a.notam)[i])};
 /* ---------- taakgenerator ---------- */
 let gen=Object.assign({T:300,type:'fai',head:null,rot:'cw',start:null},LS.get('ts.gen',{}));
 function genRun(S,T,type,head,rot){
@@ -1990,10 +2016,13 @@ $('bMenu').onclick=menu;$('brand').onclick=menu;
 function layersDlg(){
   const tg=(k,t)=>`<label class="tg"><span>${t}</span><input type="checkbox" data-l="${k}"${lay[k]?' checked':''}></label>`;
   openModal('Kaartlagen',`<p class="gt">Kaart</p><div class="bases">${Object.keys(BASES).map(k=>`<button data-b="${k}" aria-pressed="${k===baseK}"><i style="background:${BASEN[k][1]}"></i>${BASEN[k][0]}</button>`).join('')}</div>
-    <p class="gt">Op de kaart</p><div class="grp">${tg('air','Luchtruim')}${tg('af','Vliegvelden')}${tg('tp','Keerpunten')}${tg('task','Taak en FAI')}</div>
+    <p class="gt">Op de kaart</p><div class="grp">${tg('air','Luchtruim')}${tg('af','Vliegvelden')}${tg('tp','Keerpunten')}${tg('task','Taak en FAI')}${tg('notam','NOTAM-gebieden')}</div>
+    <p class="gt">NOTAM's tonen</p><div class="nwin" id="nWin">${[['now','Nu actief'],['today','Vandaag'],['3d','3 dagen']].map(([k,t])=>`<button data-w="${k}" aria-pressed="${lay.nwin===k}">${t}</button>`).join('')}</div>
+    <p class="dd m" style="margin:6px 2px 0;font-size:12.5px;color:var(--mute)">${notamMeta?`${notamRaw.length} luchtruim-NOTAM's · bijgewerkt ${esc(new Date(notamMeta.generated).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}`:'Nog geen NOTAM-gegevens beschikbaar'}</p>
     <div class="grp" style="margin-top:18px"><button class="ri" id="toAir"><span class="ic">${ico('air')}</span><span class="lb">Luchtruim instellen</span>${CHEV}</button></div>`,()=>{
     mb.querySelector('.bases').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;setBase(b.dataset.b);mb.querySelectorAll('[data-b]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.b===baseK))};
-    mb.querySelectorAll('[data-l]').forEach(c=>c.onchange=()=>{lay[c.dataset.l]=c.checked;applyLayers();if(c.dataset.l==='air'&&c.checked&&!air.length&&!airKey)toast('Nog geen luchtruim geladen')});
+    $('nWin').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;lay.nwin=b.dataset.w;LS.set('ts.lay',lay);$('nWin').querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',x===b));air=[...baseAir,...userAir,...notamVis()];buildAir();applyLayers();update()};
+    mb.querySelectorAll('[data-l]').forEach(c=>c.onchange=()=>{lay[c.dataset.l]=c.checked;if(c.dataset.l==='notam'){LS.set('ts.lay',lay);air=[...baseAir,...userAir,...notamVis()];buildAir();update()}applyLayers();if(c.dataset.l==='air'&&c.checked&&!air.length&&!airKey)toast('Nog geen luchtruim geladen')});
     $('toAir').onclick=airDlg});
 }
 $('bLayers').onclick=layersDlg;
@@ -2100,7 +2129,7 @@ async function filesDlg(){
 }
 
 /* ---------- luchtruim ---------- */
-function loadAirText(t,name,quiet){userAir=parseOpenAir(t);air=[...baseAir,...userAir];buildAir();if(quiet)return;
+function loadAirText(t,name,quiet){userAir=parseOpenAir(t);air=[...baseAir,...userAir,...notamVis()];buildAir();if(quiet)return;
   if(!userAir.length)return toast('Geen luchtruim gevonden in '+name);
   LS.set('ts.airname',name);if(!LS.set('ts.airtxt',t))toast('Bestand te groot om te bewaren; alleen nu zichtbaar');lay.air=true;applyLayers();toast(userAir.length+' luchtruimen geladen')}
 function airDlg(){
@@ -2144,6 +2173,7 @@ function start(d){
   const at=LS.get('ts.airtxt',null);if(at)loadAirText(at,'',true);
   update();setSheet(0,false);fit(false);
   loadData().then(async()=>{
+    sp('NOTAM\'s ophalen…',80);await loadNotams();
     sp('Zoekindex opbouwen…',82);await idle();buildSearchIdx();
     sp('Luchtruim-index opbouwen…',86);await idle();buildAirGrid();routeAir();
     sp('Taak en afstanden berekenen…',89);await idle();update();
