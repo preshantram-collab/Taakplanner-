@@ -743,6 +743,25 @@ label.btn{cursor:pointer}
 .nbox .nst{font-weight:800;color:var(--mute);font-size:13px}.nbox.on .nst{color:#f97316}
 .ntext{white-space:pre-wrap;font:600 13px/1.45 ui-monospace,Menlo,monospace;background:var(--card);border-radius:10px;padding:10px;margin:8px 0 4px;color:var(--strong);max-height:220px;overflow:auto}
 .nwin{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.nwin button{min-height:38px;border-radius:10px;background:var(--soft);font-weight:700;color:var(--mute)}.nwin button[aria-pressed=true]{background:var(--grad);color:#fff}
+.pmore{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--mute);flex:none}
+.pmore svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--out)}
+.pmore.on svg{transform:rotate(180deg)}.pmore.on{color:#3d7bff}
+.ped{grid-column:1/-1;margin-top:10px;display:grid;gap:14px;animation:fadeUp .25s var(--out) both}
+.pt:has(.ped){align-items:start}.pt:has(.ped) .no{margin-top:6px}.pt:has(.ped) .grip{margin-top:0}
+.ped{padding:0 2px 4px 30px}
+.ezt{display:grid;grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:5px}
+.ezt button{display:grid;justify-items:center;gap:3px;padding:7px 4px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--mute);font-size:11.5px;font-weight:700}
+.ezt button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ezt button[aria-pressed=true]{color:#3d7bff;box-shadow:inset 0 0 0 2px #3d7bff;background:color-mix(in srgb,#3d7bff 8%,var(--card))}
+.eg2{display:grid;grid-template-columns:1fr 1fr;gap:14px 8px}
+.ef{position:relative;display:block}
+.ef span{position:absolute;left:10px;top:-7px;padding:0 4px;background:var(--rowa);font-size:11.5px;font-weight:600;color:var(--mute);line-height:14px;border-radius:4px}
+.pt:nth-child(even) .ef span{background:var(--rowb)}
+.ef input,.ef select{width:100%;height:42px;border-radius:10px;border:1.5px solid var(--line);background:transparent;padding:6px 12px 0;font:700 15px var(--num);color:var(--strong)}
+.ef input:focus,.ef select:focus{outline:0;border-color:#3d7bff}
+.ef input[type=text]{font-family:Barlow,sans-serif}
+.esep{height:1px;background:var(--line);margin:2px 0}
+.ehint{margin:-4px 2px 0;font-size:12px;color:var(--mute)}
 #md.find .mh .done{min-height:40px;padding:0 16px;border-radius:999px;background:var(--grad);color:#fff;font-weight:700}
 .kr{display:grid;gap:5px}
 .kb button{height:46px;border-radius:9px;background:var(--soft2);color:var(--strong);font:700 19px var(--num);display:grid;place-items:center;transition:opacity .15s,background .15s}
@@ -813,7 +832,7 @@ const ICON={
 const ico=k=>`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
 
 /* ================= automatisch bijwerken ================= */
-const APP_VERSION='1.0.40';
+const APP_VERSION='1.0.41';
 async function checkUpdate(){
   try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
     if(v&&v!==APP_VERSION&&ov.hidden&&!drag){LS.set('ts.updated',v);location.replace(location.pathname+'?v='+encodeURIComponent(v))}}catch(e){}
@@ -861,17 +880,17 @@ const isAF=s=>s===2||s===4||s===5,isOut=s=>s===3;
 const STYLE={1:'Keerpunt',2:'Vliegveld (gras)',3:'Buitenlandingsveld',4:'Zweefvliegveld',5:'Vliegveld (verhard)',6:'Bergpas',7:'Bergtop',8:'Zendmast',9:'VOR',10:'NDB',11:'Koeltoren',12:'Dam',13:'Tunnel',14:'Brug',15:'Centrale',16:'Kasteel',17:'Kruising'};
 
 /* ================= taakmodel ================= */
-const ZT={line:'Startlijn',fline:'Finishlijn',cyl:'Cilinder',fai:'FAI-sector',keyhole:'DAeC keyhole',bgafixed:'BGA fixed course',faistart:'FAI-startsector',faifinish:'FAI-finishsector'};
+const ZT={sector:'Zelfgekozen',line:'Startlijn',fline:'Finishlijn',cyl:'Cilinder',fai:'FAI-sector',keyhole:'DAeC keyhole',bgafixed:'BGA fixed course',faistart:'FAI-startsector',faifinish:'FAI-finishsector'};
 const TT={RT:'Racing task',AAT:'AAT',FAI:'FAI badge/records'};
 const newTask=()=>({id:'t'+Date.now().toString(36),name:'Nieuwe taak',type:'RT',aat:180,pts:[]});
 let task=newTask(),hist=[],justAdded=-1,lastN=0;
 const roleOf=(i,n)=>i===0?'start':(i===n-1&&n>1?'finish':'tp');
 function allowed(r){
   if(task.type==='FAI')return r==='start'?['line','faistart']:r==='finish'?['fline','faifinish']:['fai','cyl'];
-  if(task.type==='AAT')return r==='start'?['line','cyl']:r==='finish'?['fline','cyl']:['cyl'];
-  return r==='start'?['line','cyl','faistart']:r==='finish'?['fline','cyl','faifinish']:['cyl','fai','keyhole','bgafixed'];
+  if(task.type==='AAT')return r==='start'?['line','cyl','sector']:r==='finish'?['fline','cyl','sector']:['cyl','sector'];
+  return r==='start'?['line','cyl','faistart','sector']:r==='finish'?['fline','cyl','faifinish','sector']:['cyl','fai','keyhole','bgafixed','sector'];
 }
-const defR=(t,r)=>({line:task.type==='FAI'?.5:5,fline:.5,cyl:r==='start'?5:r==='finish'?3:(task.type==='AAT'?20:.5),fai:10,keyhole:10,bgafixed:20,faistart:1,faifinish:1})[t];
+const defR=(t,r)=>({sector:10,line:task.type==='FAI'?.5:5,fline:.5,cyl:r==='start'?5:r==='finish'?3:(task.type==='AAT'?20:.5),fai:10,keyhole:10,bgafixed:20,faistart:1,faifinish:1})[t];
 const defZone=r=>{const t=task.type==='FAI'?(r==='start'?'line':r==='finish'?'fline':'fai'):(r==='start'?'line':r==='finish'?'cyl':'cyl');return{t,r:defR(t,r)}};
 function normalize(){const n=task.pts.length;task.pts.forEach((p,i)=>{const r=roleOf(i,n);if(p.role!==r||!p.z||!allowed(r).includes(p.z.t)){p.z=defZone(r);p.role=r}})}
 const snap=()=>{hist.push(JSON.stringify(task));if(hist.length>80)hist.shift()};
@@ -891,15 +910,24 @@ function addPoint(w,at,quiet){
 function closeTask(){const P=task.pts;if(P.length<2)return toast('Voeg eerst start en een keerpunt toe');if(isClosed())return toast('Taak is al gesloten');addPoint(P[0])}
 
 /* ================= afstand ================= */
-const rOpt=p=>p.z.t==='cyl'?p.z.r:(p.z.t==='keyhole'||p.z.t==='bgafixed')?.5:0;
+/* zelfgekozen sector (SeeYou-stijl): r=R1 km, a1=halve hoek, r2=R2 km, a2=halve hoek 2, dir=sym|next|prev|start|fixed, fb=vaste koers */
+const SDIR={sym:'Symmetrisch',next:'Naar volgend punt',prev:'Naar vorig punt',start:'Naar startpunt',fixed:'Vaste koers'};
+function secMid(i){const P=task.pts,p=P[i],z=p.z,prev=P[i-1],next=P[i+1];
+  switch(z.dir||'sym'){case'fixed':return +z.fb||0;case'next':return next?brg(p,next)+180:prev?brg(prev,p):0;case'prev':return prev?brg(p,prev)+180:next?brg(p,next)+180:0;case'start':return i>0?brg(p,P[0])+180:next?brg(p,next)+180:0;
+    default:if(prev&&next){const b1=rad(brg(p,prev)),b2=rad(brg(p,next));return deg(Math.atan2(Math.sin(b1)+Math.sin(b2),Math.cos(b1)+Math.cos(b2)))+180}return next?brg(p,next)+180:prev?brg(prev,p):0}}
+function secRing(c,mid,half,r){const o=[];if(half>=179.9){for(let a=0;a<360;a+=4)o.push(dest(c,a,r));return o}for(let a=mid-half;a<=mid+half+.01;a+=Math.max(1,half/30))o.push(dest(c,a,r));o.push({lat:c.lat,lon:c.lon});return o}
+function secCands(i){const p=task.pts[i],z=p.z,m=secMid(i),out=[...secRing(p,m,z.a1??45,z.r)];if((z.r2||0)>0)out.push(...secRing(p,m,z.a2??180,z.r2));
+  const a1=z.a1??45;if(a1<179.9)for(const a of[m-a1,m+a1])for(let k=1;k<10;k++)out.push(dest(p,a,z.r*k/10));return out}
+const rOpt=p=>p.z.t==='sector'?0:p.z.t==='cyl'?p.z.r:(p.z.t==='keyhole'||p.z.t==='bgafixed')?.5:0;
 function optimize(mode){
   const P=task.pts,n=P.length,pos=P.map(p=>({lat:p.lat,lon:p.lon}));
   if(n<2)return{d:0,pos};
-  const idx=P.map((p,i)=>i).filter(i=>rOpt(P[i])>0&&(mode==='min'||(task.type==='AAT'&&P[i].role==='tp')));
+  const idx=P.map((p,i)=>i).filter(i=>(rOpt(P[i])>0||P[i].z.t==='sector')&&(mode==='min'||(task.type==='AAT'&&P[i].role==='tp')));
   const better=mode==='min'?(a,b)=>a<b:(a,b)=>a>b;
   for(let pass=0;pass<6;pass++)for(const i of idx){
     const c=P[i],r=rOpt(c),cost=q=>(i>0?dist(pos[i-1],q):0)+(i<n-1?dist(q,pos[i+1]):0);
     let best=pos[i],bv=mode==='min'?Infinity:-Infinity,ba=0;
+    if(c.z.t==='sector'){for(const q of secCands(i)){const v=cost(q);if(better(v,bv)){bv=v;best=q}}pos[i]=best;continue}
     for(let a=0;a<360;a+=5){const q=dest(c,a,r),v=cost(q);if(better(v,bv)){bv=v;best=q;ba=a}}
     for(let a=ba-5;a<=ba+5;a+=.25){const q=dest(c,a,r),v=cost(q);if(better(v,bv)){bv=v;best=q}}
     pos[i]=best;
@@ -1085,6 +1113,7 @@ function drawTask(opt){
   P.forEach((p,i)=>{
     const prev=P[i-1],next=P[i+1],z=p.z;
     if(z.t==='cyl')L.circle(LL(p),{...SEC,radius:z.r*1000}).addTo(zoneLayer);
+    else if(z.t==='sector'){const m=secMid(i);L.polygon(secRing(p,m,z.a1??45,z.r).map(LL),SEC).addTo(zoneLayer);if((z.r2||0)>0)L.polygon(secRing(p,m,z.a2??180,z.r2).map(LL),SEC).addTo(zoneLayer)}
     else if(z.t==='line'||z.t==='fline'){const ref=z.t==='line'?(next&&brg(p,next)):(prev&&brg(prev,p));if(ref==null)return;
       L.polyline([LL(dest(p,ref+90,z.r)),LL(dest(p,ref-90,z.r))],{...SEC,weight:5}).addTo(zoneLayer)}
     else if(z.t==='faistart'){if(next)L.polygon(sectorPoly(p,brg(p,next)+180,45,z.r),SEC).addTo(zoneLayer)}
@@ -1423,6 +1452,23 @@ function routeAirCalc(){
 
 /* ================= paneel ================= */
 const roleTxt={start:'Start',tp:'Keerpunt',finish:'Finish'};
+const openEd=new Set();
+const ZICO={cyl:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>',fai:'<path d="M12 12 4 5a11 11 0 0 1 16 0Z"/>',line:'<path d="M4 20 20 4"/>',fline:'<path d="M4 20 20 4"/>',sector:'<path d="M12 12 5 5a10 10 0 0 1 14 0Z"/><circle cx="12" cy="12" r="3.5"/>',keyhole:'<path d="M12 12 5 4a10 10 0 0 1 14 0Z"/><circle cx="12" cy="13" r="3"/>',bgafixed:'<path d="M12 12 5 4a10 10 0 0 1 14 0Z"/><circle cx="12" cy="13" r="2"/>',faistart:'<path d="M12 12 4 5a11 11 0 0 1 16 0Z"/>',faifinish:'<path d="M12 12 4 5a11 11 0 0 1 16 0Z"/>'};
+const ZSH={cyl:'Cilinder',fai:'FAI',line:'Lijn',fline:'Lijn',sector:'Zelfgekozen',keyhole:'Keyhole',bgafixed:'BGA',faistart:'FAI',faifinish:'FAI'};
+function edHTML(p,i){const z=p.z,f=(k,l,v,st,ex='')=>`<label class="ef"><span>${l}</span><input type="number" inputmode="decimal" step="${st}" data-i="${i}" data-e="${k}" value="${v}"${ex}></label>`;
+  const types=allowed(p.role);
+  let zf='';
+  if(z.t==='sector')zf=`<div class="eg2">${f('a1','Hoek 1 (°)',Math.round(z.a1??45),1,' min="1" max="180"')}${f('r1','Radius (m)',Math.round(z.r*1000),50,' min="50"')}${f('a2','Hoek 2 (°)',Math.round(z.a2??180),1,' min="0" max="180"')}${f('r2','Radius 2 (m)',Math.round((z.r2||0)*1000),50,' min="0"')}</div>
+    <label class="ef"><span>Richting</span><select data-i="${i}" data-e="dir">${Object.entries(SDIR).map(([k,v])=>`<option value="${k}"${(z.dir||'sym')===k?' selected':''}>${v}</option>`).join('')}</select></label>${(z.dir==='fixed')?f('fb','Vaste koers (°)',Math.round(z.fb||0),1,' min="0" max="359"'):''}`;
+  else if(z.t==='cyl')zf=`<div class="eg2">${f('r1','Radius (m)',Math.round(z.r*1000),50,' min="50"')}</div>`;
+  else if(z.t==='line'||z.t==='fline')zf=`<div class="eg2">${f('len','Lijnlengte (m)',Math.round(z.r*2000),100,' min="100"')}</div>`;
+  else if(z.t==='fai'||z.t==='faistart'||z.t==='faifinish')zf=`<div class="eg2">${f('r1','Radius (m)',Math.round(z.r*1000),100,' min="100"')}</div>`;
+  else zf=`<p class="ehint">${esc(ZT[z.t])}: vaste maten (${z.t==='keyhole'?'10 km sector + 500 m cilinder':'20 km sector + 500 m cilinder'}).</p>`;
+  return`<div class="ped"><div class="ezt">${types.map(t=>`<button data-i="${i}" data-zt="${t}" aria-pressed="${z.t===t}"><svg viewBox="0 0 24 24">${ZICO[t]||''}</svg><span>${ZSH[t]||ZT[t]}</span></button>`).join('')}</div>${zf}
+    <div class="esep"></div><label class="ef"><span>Naam</span><input type="text" data-i="${i}" data-e="name" value="${esc(p.name)}"></label>
+    <div class="eg2">${f('lat','Breedtegraad',(+p.lat).toFixed(5),.00001)}${f('lon','Lengtegraad',(+p.lon).toFixed(5),.00001)}</div>
+    <p class="ehint">${fmtLL({lat:p.lat,lon:p.lon})}${p.code?' · code '+esc(p.code):''}</p>
+    <div class="eg2">${f('elev','Terreinhoogte (m)',Math.round(p.elev||0),1)}${f('maxAlt','Max. hoogte (m)',p.maxAlt??'',10,' placeholder="–"')}</div></div>`}
 function renderPanel(opt,mx,hint){
   const P=task.pts,n=P.length,closed=isClosed();
   if(document.activeElement!==$('tname'))$('tname').value=task.name;
@@ -1436,9 +1482,9 @@ function renderPanel(opt,mx,hint){
     const opts=allowed(p.role).map(t=>`<option value="${t}"${t===p.z.t?' selected':''}>${ZT[t]}</option>`).join('');
     const fixed={keyhole:'10 km + 0,5 km',bgafixed:'20 km + 0,5 km'}[p.z.t];
     return `<li class="pt${n>lastN&&i===n-1&&lastN>0?' new':''}" data-row="${i}"><span class="grip" title="Sleep om te verplaatsen" aria-label="Verplaats ${esc(p.name)}"><svg viewBox="0 0 14 20"><circle cx="4" cy="4" r="1.7"/><circle cx="10" cy="4" r="1.7"/><circle cx="4" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="4" cy="16" r="1.7"/><circle cx="10" cy="16" r="1.7"/></svg></span><span class="no">${lbl}</span><div><div class="pm" data-go="${i}"><b>${esc(p.name)}</b><small>${roleTxt[p.role]}${leg}</small></div>
-      <div class="zr"><select data-i="${i}" data-k="t" aria-label="Zone van ${esc(p.name)}">${opts}</select>${fixed?`<span class="u">${fixed}</span>`:`<input type="number" min="0.1" step="0.1" inputmode="decimal" data-i="${i}" data-k="r" value="${p.z.r}" aria-label="${(p.z.t==='line'||p.z.t==='fline')?'Halve lijnlengte':'Straal'} in km"><span class="u">km</span>`}</div></div>
+      <div class="zr"><select data-i="${i}" data-k="t" aria-label="Zone van ${esc(p.name)}">${opts}</select>${fixed?`<span class="u">${fixed}</span>`:`<input type="number" min="0.1" step="0.1" inputmode="decimal" data-i="${i}" data-k="r" value="${p.z.r}" aria-label="${(p.z.t==='line'||p.z.t==='fline')?'Halve lijnlengte':'Straal'} in km"><span class="u">km</span>`}<button class="pmore${openEd.has(i)?' on':''}" data-i="${i}" data-a="more" aria-label="Details van ${esc(p.name)}" title="Meer instellingen"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div></div>
       <span class="pacts"><button class="pte" data-i="${i}" data-a="edit" aria-label="Wijzig ${esc(p.name)}" title="Ander punt kiezen"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/></svg></button>
-      <button class="ptx" data-i="${i}" data-a="del" aria-label="Verwijder ${esc(p.name)}" title="Verwijderen"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></span></li>`}).join('')
+      <button class="ptx" data-i="${i}" data-a="del" aria-label="Verwijder ${esc(p.name)}" title="Verwijderen"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></span>${openEd.has(i)?edHTML(p,i):''}</li>`}).join('')
     :'<li class="empty">Typ hieronder een vliegveld als start, of tik er een aan op de kaart. Daarna voeg je keerpunten toe; kies de start nog eens om de taak te sluiten.</li>';
   $('pIn').placeholder=!n?'Startpunt toevoegen…':n===1?'Volgend punt toevoegen…':closed?'Keerpunt toevoegen…':'Punt toevoegen…';if(!$('pIn').value)$('pHint').textContent=closed&&n?'vóór finish':n>1?'wordt finish':'';
   lastN=n;const nom=nominal(),spd=+$('spd').value||90;
@@ -1487,6 +1533,16 @@ let asAll=false;
 $('asList').addEventListener('click',e=>{if(e.target.closest('[data-more]')){asAll=!asAll;update();return}const b=e.target.closest('[data-as]');if(!b)return;const a=routeAirCache[+b.dataset.as];
   map.flyToBounds([[a.bb[0],a.bb[1]],[a.bb[2],a.bb[3]]],{padding:[40,40],maxZoom:12,duration:.6});if(mobile())setSheet(0);
   const pl=L.polygon(a.pts.map(LL),{color:'#fff',weight:5,opacity:.9,fill:false,interactive:false}).addTo(map);setTimeout(()=>map.removeLayer(pl),2500)});
+const edApply=(t,final)=>{const i=+t.dataset.i,p=task.pts[i],k=t.dataset.e;if(!p)return;const v=k==='name'||k==='dir'?t.value:parseFloat(String(t.value).replace(',','.'));
+  if(k!=='name'&&k!=='dir'&&k!=='maxAlt'&&!isFinite(v))return;if(!t._snap){snap();t._snap=1}
+  const cl=isClosed(),n=task.pts.length,twin=cl&&(i===0||i===n-1)?task.pts[i===0?n-1:0]:null;
+  if(k==='r1')p.z.r=Math.max(.05,v/1000);else if(k==='r2')p.z.r2=Math.max(0,v/1000);else if(k==='a1')p.z.a1=Math.min(180,Math.max(1,v));else if(k==='a2')p.z.a2=Math.min(180,Math.max(0,v));
+  else if(k==='len')p.z.r=Math.max(.05,v/2000);else if(k==='fb')p.z.fb=((v%360)+360)%360;else if(k==='dir')p.z.dir=v;
+  else if(k==='name'){p.name=v;if(twin)twin.name=v}else if(k==='lat'||k==='lon'){p[k]=v;p.free=true;if(twin)twin[k]=v}else if(k==='elev'){p.elev=v;if(twin)twin.elev=v}else if(k==='maxAlt'){p.maxAlt=isFinite(v)?v:null}
+  normalize();const o=optimize('min');drawTask(o);$('dOpt').textContent=km(o.d)+' km';LS.set('ts.cur',task);
+  clearTimeout(t._u);t._u=setTimeout(()=>{t._snap=0;const a=document.activeElement===t,sel=`[data-i="${i}"][data-e="${k}"]`;update();if(a){const nn=$('plist').querySelector(sel);if(nn){nn.focus();try{const L2=nn.value.length;nn.setSelectionRange(L2,L2)}catch(_){}}}},final?0:800)};
+$('plist').addEventListener('input',e=>{if(e.target.dataset.e)edApply(e.target,false)});
+$('plist').addEventListener('change',e=>{if(e.target.dataset.e&&e.target.tagName==='SELECT')edApply(e.target,true)});
 $('plist').addEventListener('input',e=>{const t=e.target;if(t.dataset.k!=='r')return;const v=parseFloat(String(t.value).replace(',','.'));if(!(v>0))return;const p=task.pts[+t.dataset.i];if(!t._snap){snap();t._snap=1}p.z.r=v;
   normalize();const o=optimize('min'),mx=task.type==='AAT'?optimize('max'):o;drawTask(o);
   $('dOpt').textContent=km(o.d)+' km';LS.set('ts.cur',task);clearTimeout(t._u);t._u=setTimeout(()=>{t._snap=0;const a=document.activeElement===t;update();if(a){const n=$('plist').querySelector(`input[data-i="${t.dataset.i}"][data-k="r"]`);if(n){n.focus();const L2=n.value.length;try{n.setSelectionRange(L2,L2)}catch(_){}}}},700)});
@@ -1496,6 +1552,8 @@ $('plist').addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){const p=task.pts[+g.dataset.go];map.flyTo(LL(p),Math.max(map.getZoom(),10));if(mobile())setSheet(0);return}
   const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,P=task.pts,a=b.dataset.a;
   if(a==='edit'){findDlg('replace',i);return}
+  if(a==='more'){openEd.has(i)?openEd.delete(i):openEd.add(i);update();return}
+  if(b.dataset.zt){const p=P[i];if(p.z.t===b.dataset.zt)return;snap();p.z={t:b.dataset.zt,r:defR(b.dataset.zt,p.role)};if(b.dataset.zt==='sector')Object.assign(p.z,{a1:45,r2:.5,a2:180,dir:'sym'});update();return}
   if(a==='del'){
     if(!b.classList.contains('sure')){$('plist').querySelectorAll('.ptx.sure').forEach(x=>{x.classList.remove('sure');x.innerHTML=x._h});b._h=b.innerHTML;b.classList.add('sure');b.textContent='Zeker?';clearTimeout(b._t);b._t=setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.innerHTML=b._h}},3200);return}
     const nm=P[i].name;snap();P.splice(i,1);update();toast('Verwijderd: '+nm,['Ongedaan',undo])}});
@@ -2071,7 +2129,8 @@ function toCUP(){
   s+=[q(task.name),q(P[0].name),...P.map(p=>q(p.name)),q(P[P.length-1].name)].join(',')+'\r\n';
   s+=task.type==='AAT'?`Options,NoStart=00:00:00,TaskTime=${hm(task.aat/60).padStart(5,'0')}:00,WpDis=True\r\n`:'Options,WpDis=True\r\n';
   P.forEach((p,i)=>{const z=p.z,st=p.role==='start'?2:p.role==='finish'?3:1,R1=Math.round(z.r*1000)+'m';
-    const l={line:`Style=2,R1=${R1},A1=90,Line=1`,fline:`Style=3,R1=${R1},A1=90,Line=1`,cyl:`Style=${st},R1=${R1},A1=180`,fai:`Style=1,R1=${R1},A1=45`,
+    const sd={fixed:0,sym:1,next:2,prev:3,start:4}[z.dir||'sym'];
+    const l={sector:`Style=${sd},R1=${R1},A1=${Math.round(z.a1??45)},R2=${Math.round((z.r2||0)*1000)}m,A2=${Math.round(z.a2??180)}${sd===0?',A12='+Math.round(z.fb||0):''}`,line:`Style=2,R1=${R1},A1=90,Line=1`,fline:`Style=3,R1=${R1},A1=90,Line=1`,cyl:`Style=${st},R1=${R1},A1=180`,fai:`Style=1,R1=${R1},A1=45`,
       keyhole:'Style=1,R1=10000m,A1=45,R2=500m,A2=180',bgafixed:'Style=1,R1=20000m,A1=45,R2=500m,A2=180',faistart:`Style=2,R1=${R1},A1=45`,faifinish:`Style=3,R1=${R1},A1=45`}[z.t];
     s+=`ObsZone=${i},${l}${task.type==='AAT'&&p.role==='tp'?',AAT=1':''}\r\n`});
   return s;
@@ -2079,6 +2138,7 @@ function toCUP(){
 function toTSK(){
   const P=task.pts,x=esc;
   const oz=p=>{const z=p.z,m=Math.round(z.r*1000);return{line:`<ObservationZone type="Line" length="${2*m}"/>`,fline:`<ObservationZone type="Line" length="${2*m}"/>`,cyl:`<ObservationZone type="Cylinder" radius="${m}"/>`,
+    sector:(()=>{const m=Math.round(z.r*1000);if((z.a1??45)>=179.9)return`<ObservationZone type="Cylinder" radius="${m}"/>`;return`<ObservationZone type="CustomKeyhole" radius="${m}" inner_radius="${Math.round((z.r2||0)*1000)}" angle="${Math.round(2*(z.a1??45))}"/>`})(),
     fai:'<ObservationZone type="FAISector"/>',keyhole:'<ObservationZone type="Keyhole"/>',bgafixed:'<ObservationZone type="BGAFixedCourse"/>',faistart:'<ObservationZone type="FAISector"/>',faifinish:'<ObservationZone type="FAISector"/>'}[z.t]};
   const ty=p=>p.role==='start'?'Start':p.role==='finish'?'Finish':(task.type==='AAT'?'Area':'Turn');
   const tt={RT:'RT',AAT:'AAT',FAI:'FAIGeneral'}[task.type];
