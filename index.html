@@ -1312,7 +1312,7 @@ function notamToAir(n){const pts=[];const r=Math.max(.3,n.r)*1.852;for(let k=0;k
   const la=pts.map(p=>p.lat),lo=pts.map(p=>p.lon);
   const lo2=n.F&&!/^0+$/.test(n.F)?n.F:(n.lo?('FL'+String(Math.round(n.lo/100)).padStart(3,'0')):'GND'),hi2=n.G||('FL'+String(Math.round(n.hi/100)).padStart(3,'0'));
   return{cls:'NOTAM',name:`${n.id} ${nqTxt(n.q)}`,type:nqTxt(n.q),lo:lo2,hi:hi2,pts,bb:[Math.min(...la),Math.min(...lo),Math.max(...la),Math.max(...lo)],notam:n}}
-async function loadNotams(quiet){try{const r=await fetch('data/notams.json?'+Math.floor(Date.now()/6e5),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
+async function loadNotams(quiet){try{const r=await fetch((/github\.io$|^localhost$|^127\./.test(location.hostname)?'':'https://preshantram-collab.github.io/taakplanner-/')+'data/notams.json?'+Math.floor(Date.now()/6e5),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
     notamMeta=j;notamRaw=j.items||[];notamAir=notamRaw.map(notamToAir);
     air=[...baseAir,...userAir,...notamVis()];buildAir();airGridSrc=null;applyLayers();if(task.pts.length)update();
     if(!quiet&&notamVis().length)setTimeout(()=>toast(`${notamVis().length} NOTAM-gebieden geladen`),2600)}catch(e){notamMeta=null}}
