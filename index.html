@@ -140,7 +140,6 @@ html{--sw:392px}
 @media(min-width:900px){#top{left:calc(var(--sw) + 26px)}
  .wpi svg,.glider .gi{filter:none!important}
  #ov{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
- #sheet{transform:translateZ(0)!important;contain:layout paint}
  #map{contain:strict}.dsk{display:grid!important}
  #map{left:calc(var(--sw) + 24px)}
  .glass,#fabs .rb{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--glass-solid,var(--card))!important}
@@ -814,7 +813,7 @@ const ICON={
 const ico=k=>`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
 
 /* ================= automatisch bijwerken ================= */
-const APP_VERSION='1.0.38';
+const APP_VERSION='1.0.39';
 async function checkUpdate(){
   try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
     if(v&&v!==APP_VERSION&&ov.hidden&&!drag){LS.set('ts.updated',v);location.replace(location.pathname+'?v='+encodeURIComponent(v))}}catch(e){}
@@ -1118,7 +1117,10 @@ function drawTask(opt){
     let orig=null;
     m.on('dragstart',()=>{dragM=m;dragI=i;orig={...p};map.closePopup()});
     m.on('drag',e=>{const ll=e.target.getLatLng();p.lat=ll.lat;p.lon=ll.lng;if(closed&&i===0){P[n-1].lat=ll.lat;P[n-1].lon=ll.lng}
-      cancelAnimationFrame(dragRaf);dragRaf=requestAnimationFrame(()=>{if(!dragM)return;normalize();const o=optimize('min'),mx=task.type==='AAT'?optimize('max'):o;const h=drawTask(o);renderPanel(o,mx,h)})});
+      cancelAnimationFrame(dragRaf);dragRaf=requestAnimationFrame(()=>{if(!dragM)return;normalize();const o=optimize('min'),mx=task.type==='AAT'?optimize('max'):o;drawTask(o);
+        /* licht bijwerken tijdens slepen: alleen kerngetallen, geen hele lijst */
+        const nom=nominal();$('sDist')._v=nom;$('sDist').innerHTML=km1(nom)+'<small>km</small>';$('dOpt').textContent=km(o.d)+' km';$('dNom').textContent=km(nom)+' km';
+        const row=$('plist').querySelectorAll('.pt')[i];if(row&&i>0){const sm=row.querySelector('.pm small');if(sm)sm.textContent=sm.textContent.replace(/ · .*$/,'')+` · ${km(dist(P[i-1],p))} km · ${String(Math.round(brg(P[i-1],p))).padStart(3,'0')}°`}})});
     m.on('dragend',e=>{cancelAnimationFrame(dragRaf);dragM=null;dragI=-1;if(orig){Object.assign(p,{lat:orig.lat,lon:orig.lon});if(closed&&i===0)Object.assign(P[n-1],{lat:orig.lat,lon:orig.lon})}
       const ll=e.target.getLatLng(),w=snapWp(ll);snap();
       const np=w?toPt(w):{name:'Punt '+(i+1),code:'P'+(i+1),lat:ll.lat,lon:ll.lng,elev:0,style:1,rw:null,free:true};
