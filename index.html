@@ -232,7 +232,7 @@ html{--sw:392px}
 .irow{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;color:var(--mute)}
 .irow input[type=number]{width:96px;height:44px;border:0;border-radius:12px;background:var(--soft);text-align:center;font:700 20px var(--num);color:var(--strong)}
 #plist{list-style:none;margin:0;padding:0;display:grid}
-.pt{position:relative;display:grid;grid-template-columns:22px 30px minmax(0,1fr) 40px;gap:8px;align-items:center;padding:9px 8px 9px 2px;border-radius:14px;background:var(--rowa)}
+.pt{position:relative;display:grid;grid-template-columns:22px 30px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 8px 9px 2px;border-radius:14px;background:var(--rowa)}
 .pt:nth-child(even){background:var(--rowb)}
 .pt+.pt{margin-top:4px}
 .pt::before{display:none}
@@ -245,7 +245,11 @@ html{--sw:392px}
 .ptx svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ptx:hover{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
 .ptx.sure{width:auto;min-width:72px;padding:0 10px;background:var(--bad);color:#fff;font-weight:700;font-size:13px;justify-self:end;animation:popIn .25s var(--spring) both}
-.pt:has(.ptx.sure){grid-template-columns:22px 30px minmax(0,1fr) auto}
+.pacts{display:flex;flex-direction:column;gap:2px;align-items:flex-end}
+.pte{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:var(--mute)}
+.pte svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pte:hover{color:#3d7bff;background:color-mix(in srgb,#3d7bff 12%,transparent)}
+.pm b{cursor:pointer}
 .padd{display:grid;grid-template-columns:22px 30px minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:6px;padding:6px 8px 6px 2px;border-radius:14px;border:1.5px dashed var(--line)}
 .padd:focus-within{border-color:#3d7bff;border-style:solid;background:color-mix(in srgb,#3d7bff 6%,transparent)}
 .padd .gh{grid-column:2;background:transparent;color:#3d7bff;box-shadow:inset 0 0 0 2px #3d7bff;font-size:19px}
@@ -807,7 +811,7 @@ const ICON={
 const ico=k=>`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
 
 /* ================= automatisch bijwerken ================= */
-const APP_VERSION='1.0.33';
+const APP_VERSION='1.0.34';
 async function checkUpdate(){
   try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
     if(v&&v!==APP_VERSION&&ov.hidden&&!drag){LS.set('ts.updated',v);location.replace(location.pathname+'?v='+encodeURIComponent(v))}}catch(e){}
@@ -1417,7 +1421,8 @@ function renderPanel(opt,mx,hint){
     const fixed={keyhole:'10 km + 0,5 km',bgafixed:'20 km + 0,5 km'}[p.z.t];
     return `<li class="pt${n>lastN&&i===n-1&&lastN>0?' new':''}" data-row="${i}"><span class="grip" title="Sleep om te verplaatsen" aria-label="Verplaats ${esc(p.name)}"><svg viewBox="0 0 14 20"><circle cx="4" cy="4" r="1.7"/><circle cx="10" cy="4" r="1.7"/><circle cx="4" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="4" cy="16" r="1.7"/><circle cx="10" cy="16" r="1.7"/></svg></span><span class="no">${lbl}</span><div><div class="pm" data-go="${i}"><b>${esc(p.name)}</b><small>${roleTxt[p.role]}${leg}</small></div>
       <div class="zr"><select data-i="${i}" data-k="t" aria-label="Zone van ${esc(p.name)}">${opts}</select>${fixed?`<span class="u">${fixed}</span>`:`<input type="number" min="0.1" step="0.1" inputmode="decimal" data-i="${i}" data-k="r" value="${p.z.r}" aria-label="${(p.z.t==='line'||p.z.t==='fline')?'Halve lijnlengte':'Straal'} in km"><span class="u">km</span>`}</div></div>
-      <button class="ptx" data-i="${i}" data-a="del" aria-label="Verwijder ${esc(p.name)}" title="Verwijderen"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></li>`}).join('')
+      <span class="pacts"><button class="pte" data-i="${i}" data-a="edit" aria-label="Wijzig ${esc(p.name)}" title="Ander punt kiezen"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/></svg></button>
+      <button class="ptx" data-i="${i}" data-a="del" aria-label="Verwijder ${esc(p.name)}" title="Verwijderen"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></span></li>`}).join('')
     :'<li class="empty">Typ hieronder een vliegveld als start, of tik er een aan op de kaart. Daarna voeg je keerpunten toe; kies de start nog eens om de taak te sluiten.</li>';
   $('pIn').placeholder=!n?'Startpunt toevoegen…':n===1?'Volgend punt toevoegen…':closed?'Keerpunt toevoegen…':'Punt toevoegen…';if(!$('pIn').value)$('pHint').textContent=closed&&n?'vóór finish':n>1?'wordt finish':'';
   lastN=n;const nom=nominal(),spd=+$('spd').value||90;
@@ -1474,6 +1479,7 @@ $('plist').addEventListener('change',e=>{if(e.target.dataset.k==='r'&&e.target._
 $('plist').addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){const p=task.pts[+g.dataset.go];map.flyTo(LL(p),Math.max(map.getZoom(),10));if(mobile())setSheet(0);return}
   const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,P=task.pts,a=b.dataset.a;
+  if(a==='edit'){findDlg('replace',i);return}
   if(a==='del'){
     if(!b.classList.contains('sure')){$('plist').querySelectorAll('.ptx.sure').forEach(x=>{x.classList.remove('sure');x.innerHTML=x._h});b._h=b.innerHTML;b.classList.add('sure');b.textContent='Zeker?';clearTimeout(b._t);b._t=setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.innerHTML=b._h}},3200);return}
     const nm=P[i].name;snap();P.splice(i,1);update();toast('Verwijderd: '+nm,['Ongedaan',undo])}});
@@ -1554,13 +1560,13 @@ function buildSearchIdx(){for(const w of wps)if(w._n===undefined){w._n=norm(w.na
 const FTYPES=[['all','Alles',()=>true],['af','Vliegvelden',w=>w.style===2||w.style===5],['gl','Zweefvliegvelden',w=>w.style===4],['out','Buitenlanding',w=>w.style===3],['tp','Keerpunten',w=>!isAF(w.style)&&!isOut(w.style)]];
 let fState=Object.assign({q:'',type:'all',sort:'near',cc:'',recent:false},LS.get('ts.find',{}));fState.q='';
 const pushRecent=w=>{const r=LS.get('ts.recent',[]).filter(x=>!(x.n===w.name&&Math.abs(x.la-w.lat)<1e-4));r.unshift({n:w.name,la:w.lat,lo:w.lon});LS.set('ts.recent',r.slice(0,25))};
-function findDlg(mode='add'){
+function findDlg(mode='add',ri=-1){
   map.closePopup();
-  const refNow=()=>{const P=task.pts;if(P.length)return isClosed()?P[P.length-2]:P[P.length-1];const c=map.getCenter();return{lat:c.lat,lon:c.lng,name:'kaartmidden'}};let ref=refNow();
+  const refNow=()=>{const P=task.pts;if(mode==='replace'&&P[ri]){const nb=P[ri-1]||P[ri+1]||P[ri];return nb}if(P.length)return isClosed()?P[P.length-2]:P[P.length-1];const c=map.getCenter();return{lat:c.lat,lon:c.lng,name:'kaartmidden'}};let ref=refNow();
   buildSearchIdx();
   const ccs=[...new Set(wps.map(w=>(w.country||'').toUpperCase()).filter(Boolean))].sort((a,b)=>ccName(a).localeCompare(ccName(b)));
   const rows=['1234567890','QWERTYUIOP','ASDFGHJKL','ZXCVBNM'],dk=deskUI();let sel=0;
-  openModal(mode==='map'?'Zoeken op de kaart':'Punten toevoegen',`${mode==='add'?'<div class="fsum" id="fSum"></div><div class="tstrip" id="fStrip"></div>':''}<div class="fq">${dk?`<input id="fIn" type="search" placeholder="Zoek op naam of code" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><span class="fn" id="fN"></span><span class="kh"><kbd>↑</kbd><kbd>↓</kbd> kiezen <kbd>Enter</kbd> ${mode==='map'?'tonen':'toevoegen'} <kbd>Esc</kbd> ${mode==='map'?'sluiten':'klaar'}</span>`:'<b id="fQ"></b>'}</div>
+  openModal(mode==='map'?'Zoeken op de kaart':mode==='replace'?'Vervang '+(task.pts[ri]?.name||'punt'):'Punten toevoegen',`${mode==='add'?'<div class="fsum" id="fSum"></div><div class="tstrip" id="fStrip"></div>':''}<div class="fq">${dk?`<input id="fIn" type="search" placeholder="Zoek op naam of code" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><span class="fn" id="fN"></span><span class="kh"><kbd>↑</kbd><kbd>↓</kbd> kiezen <kbd>Enter</kbd> ${mode==='map'?'tonen':'toevoegen'} <kbd>Esc</kbd> ${mode==='map'?'sluiten':'klaar'}</span>`:'<b id="fQ"></b>'}</div>
    <div class="fch" id="fType">${FTYPES.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('')}<span class="sep"></span><button data-s="near">Dichtbij</button><button data-s="az">A–Z</button><button data-r="1">Recent</button>${ccs.length>1?`<span class="sep"></span><button data-c="">Alle landen</button>${ccs.map(c=>`<button data-c="${esc(c)}">${esc(ccName(c))}</button>`).join('')}`:''}</div>
    <ul class="fres" id="fRes"></ul>
    <div class="qt" id="fQt"></div>
@@ -1609,6 +1615,9 @@ function findDlg(mode='add'){
     const strip=()=>{const P=task.pts;summary();$('fStrip').innerHTML=P.length?P.map((p,i)=>`${i?`<span class="lk">${km(dist(P[i-1],p))} km</span>`:''}<span class="tc${i===lastAdd?' new':''}"><i>${i===0?'S':i===P.length-1&&P.length>1?'F':i}</i>${esc(p.name)}</span>`).join('')+(P.length?'<button class="tu" id="fUndo">Ongedaan</button>':''):'<span class="te">Kies het startpunt</span>';
       const u=$('fUndo');if(u)u.onclick=()=>{undo();lastAdd=-1;render()};const el=$('fStrip');el.scrollLeft=el.scrollWidth};
     const pick=w=>{pushRecent(w);
+      if(mode==='replace'){const P=task.pts,old=P[ri];if(!old){closeModal();return}snap();const np={...toPt(w),z:old.z,role:old.role};
+        const cl=isClosed(),n=P.length;P[ri]=np;if(cl&&(ri===0||ri===n-1)){const o=ri===0?n-1:0;P[o]={...toPt(w),z:P[o].z,role:P[o].role}}
+        update();closeModal();toast(`${old.name} → ${w.name}`,['Ongedaan',undo]);return}
       if(mode==='map'){closeModal();map.flyTo([w.lat,w.lon],Math.max(map.getZoom(),11),{duration:.6});setTimeout(()=>wpDetail(w),350);return}
       const P=task.pts;let ok;if(P.length>=2&&same(P[0],w)&&!isClosed()){ok=addPoint(P[0],null,true)}else ok=addPoint(w,isClosed()?P.length-1:null,true);
       if(!ok){toast('Dit punt staat al als laatste in de taak');return}
