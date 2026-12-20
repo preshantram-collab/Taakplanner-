@@ -797,7 +797,7 @@ const ICON={
 const ico=k=>`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
 
 /* ================= automatisch bijwerken ================= */
-const APP_VERSION='1.0.30';
+const APP_VERSION='1.0.31';
 async function checkUpdate(){
   try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
     if(v&&v!==APP_VERSION&&ov.hidden&&!drag){LS.set('ts.updated',v);location.replace(location.pathname+'?v='+encodeURIComponent(v))}}catch(e){}
@@ -1123,25 +1123,31 @@ function tpPopup(i){
 function faiOpt(f,opt){if(!f||!f.ix||!opt||!opt.pos)return null;const q=f.ix.map(i=>opt.pos[i]);if(q.some(x=>!x))return null;
   const a=dist(q[0],q[1]),b=dist(q[1],q[2]),c=dist(q[2],q[0]),T=a+b+c;if(Math.abs(T-f.T)<.05)return null;return{T,ok:isFAI(a,b,c),pct:Math.min(a,b,c)/T*100}}
 /* welk deel van een cilinder maakt de driehoek ongeldig? (rood gearceerd) */
-function faiBadZones(f){const out=[];if(!f||!f.ix)return out;const P=task.pts,NA=72,NR=10;
-  f.ix.forEach((pi,k)=>{const p=P[pi];if(!p.z||p.z.t!=='cyl'||!(p.z.r>0))return;const o=f.ix.filter((_,j)=>j!==k).map(i=>P[i]);
-    const ok=x=>{const a=dist(x,o[0]),b=dist(o[0],o[1]),c=dist(o[1],x);return isFAI(a,b,c)};
-    let bad=0,tot=0;const polys=[];
-    for(let ai=0;ai<NA;ai++){const b0=ai*360/NA,b1=(ai+1)*360/NA,bm=(b0+b1)/2;let run=null;
-      for(let ri=0;ri<NR;ri++){const r0=p.z.r*ri/NR,r1=p.z.r*(ri+1)/NR,isBad=!ok(dest(p,bm,(r0+r1)/2));tot++;if(isBad)bad++;
-        if(isBad){if(!run)run=[r0,r1];else run[1]=r1}
-        if((!isBad||ri===NR-1)&&run){const pts=[];for(const bb of[b0,(b0+b1)/2,b1])pts.push(dest(p,bb,run[1]));for(const bb of[b1,(b0+b1)/2,b0])pts.push(run[0]>0?dest(p,bb,run[0]):p);polys.push(pts.map(LL));run=null}}}
-    if(bad)out.push({i:pi,name:p.name,frac:bad/tot,polys})});
+function faiBadZones(f){const out=[];if(!f||!f.ix)return out;const P=task.pts,NA=240,NS=28;
+  f.ix.forEach((pi,k)=>{const p=P[pi];if(!p.z||p.z.t!=='cyl'||!(p.z.r>0))return;const o=f.ix.filter((_,j)=>j!==k).map(i=>P[i]),R=p.z.r;
+    const bad=r=>b=>{const x=dest(p,b,r);return!isFAI(dist(x,o[0]),dist(o[0],o[1]),dist(o[1],x))};
+    const isBad=(b,r)=>bad(r)(b);
+    const edge=(b,lo,hi,loBad)=>{for(let it=0;it<14;it++){const m=(lo+hi)/2;if(isBad(b,m)===loBad)lo=m;else hi=m}return(lo+hi)/2};
+    const rays=[];let nb=0;
+    for(let ai=0;ai<NA;ai++){const b=ai*360/NA;let first=-1,last=-1;const v=[];for(let si=0;si<=NS;si++){const r=R*si/NS,x=isBad(b,r);v.push(x);if(x){if(first<0)first=si;last=si}}
+      if(first<0){rays.push(null);continue}nb++;
+      const a=first===0?0:edge(b,R*(first-1)/NS,R*first/NS,false),e=last===NS?R:edge(b,R*last/NS,R*(last+1)/NS,true);rays.push([b,a,e])}
+    if(!nb)return;
+    /* aaneengesloten stukken (rond de 0°-grens doorlopend) */
+    let st=rays.findIndex(r=>!r);const runs=[];if(st<0){runs.push(rays)}else{let cur=[];for(let k2=1;k2<=NA;k2++){const r=rays[(st+k2)%NA];if(r)cur.push(r);else if(cur.length){runs.push(cur);cur=[]}}if(cur.length)runs.push(cur)}
+    const polys=runs.map(run=>{const outer=run.map(([b,,e])=>dest(p,b,e)),inner=run.map(([b,a])=>a>0?dest(p,b,a):p).reverse();return{ring:outer.concat(inner).map(LL),inner:inner.slice().reverse().map(LL)}});
+    out.push({i:pi,name:p.name,frac:nb/NA,polys})});
   return out}
 function drawFAI(v,hint,T,ok,fo){
   const [A,B,C]=v;
   if(!hint||ok)[[A,B,C],[B,C,A],[C,A,B]].forEach(([p,q,r],i)=>{for(const g of faiAreas(p,q,sideOf(p,q,r)))L.polygon(g,{color:FAICOL[i],weight:2,opacity:.7,fillColor:FAICOL[i],fillOpacity:.15,interactive:false,pane:'faiPane'}).addTo(faiLayer)});
   L.polyline([LL(A),LL(B),LL(C),LL(A)],{color:'#3cff00',weight:hint?5:9,opacity:.7,dashArray:hint?'10 8':null,interactive:false,pane:'faiPane'}).addTo(faiLayer);
   const cen=[(A.lat+B.lat+C.lat)/3,(A.lon+B.lon+C.lon)/3];
-  let bz=[];if(!hint&&drawFAI.f){bz=faiBadZones(drawFAI.f);for(const z of bz)for(const g of z.polys)L.polygon(g,{renderer:cv,stroke:true,color:'#e11d48',weight:.6,opacity:.38,fillColor:'#e11d48',fillOpacity:.38,interactive:false,pane:'faiPane'}).addTo(faiLayer)}
-  const warn=bz.length?`<small class="fno">⚠ Niet zeker FAI: ${bz.map(z=>`${Math.round(z.frac*100)}% van cilinder ${esc(z.name)} ligt buiten`).join(' · ')}</small><small class="fsub">rond alleen in het niet-rode deel</small>`:'';
-  if(bz.length&&fo)fo={...fo,neutral:true};
-  L.marker(cen,{interactive:false,keyboard:false,zIndexOffset:5000,icon:L.divIcon({className:'fail'+(hint?' hint':''),html:'<span>'+(hint?(ok?`FAI mogelijk · ${km1(T)} km`:`Geen FAI · ${km1(T)} km`):`FAI-driehoek · ${km1(T)} km`)+warn+(fo?(fo.neutral?`<small class="fsub">kortste route via cilinders ${km1(fo.T)} km</small>`:`<small class="${fo.ok?'fok':'fno'}">${fo.ok?'✓ alle cilinders binnen FAI':'✗ geen FAI'} · kortst ${km1(fo.T)} km${fo.ok?'':' ('+fo.pct.toFixed(1).replace('.',',')+'%)'}</small>`):(!hint?`<small class="fok">✓ alle cilinders binnen FAI</small>`:''))+'</span>',iconSize:null})}).addTo(faiLayer);
+  let bz=[];if(!hint&&drawFAI.f){bz=faiBadZones(drawFAI.f);for(const z of bz)for(const g of z.polys){L.polygon(g.ring,{renderer:cv,stroke:false,fillColor:'#e11d48',fillOpacity:.28,interactive:false,pane:'faiPane'}).addTo(faiLayer);
+    L.polyline(g.inner,{renderer:cv,color:'#e11d48',weight:2.5,opacity:.95,dashArray:'7 5',interactive:false,pane:'faiPane'}).addTo(faiLayer)}}
+  const warn=bz.length?`<small class="fno">⚠ Deel van cilinder ${bz.map(z=>esc(z.name)).join(' en ')} buiten FAI</small><small class="fsub">rond binnen de rode stippellijn</small>`:'';
+  if(fo&&(fo.ok||bz.length))fo=null;
+  L.marker(cen,{interactive:false,keyboard:false,zIndexOffset:5000,icon:L.divIcon({className:'fail'+(hint?' hint':''),html:'<span>'+(hint?(ok?`FAI mogelijk · ${km1(T)} km`:`Geen FAI · ${km1(T)} km`):`FAI-driehoek · ${km1(T)} km`)+warn+(fo?`<small class="fno">✗ via de cilinders geen FAI (${fo.pct.toFixed(1).replace('.',',')}%)</small>`:'')+'</span>',iconSize:null})}).addTo(faiLayer);
 }
 function snapWp(ll){
   const p=map.latLngToContainerPoint(ll);let best=null,bd=mobile()?30:22;
