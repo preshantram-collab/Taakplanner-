@@ -137,11 +137,11 @@ html{--sw:392px}
  #swr:hover::after,body.swd #swr::after{opacity:.9;height:64px;margin-top:-32px;background:#3d7bff}
  body.swd{cursor:ew-resize;user-select:none}
  body.swd #map{pointer-events:none}}
-@media(min-width:900px){#top{left:calc(var(--sw) + 26px)}
+@media(min-width:900px){#top{left:calc(var(--sw) + 12px)}
  .wpi svg,.glider .gi{filter:none!important}
  #ov{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
  #map{contain:strict}.dsk{display:grid!important}
- #map{left:calc(var(--sw) + 24px)}
+ #map{left:var(--sw)}
  .glass,#fabs .rb{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--glass-solid,var(--card))!important}
  .leaflet-popup{z-index:700}
 }
@@ -192,7 +192,7 @@ html{--sw:392px}
 .qa button[aria-pressed=true] .qi{background:var(--grad);color:#fff;box-shadow:0 4px 14px #3d7bff55}
 #sb{flex:1;overflow:auto;overscroll-behavior:contain;padding:4px 16px calc(28px + var(--bot))}
 @media(min-width:900px){
-  #sheet{left:12px;top:12px;bottom:12px;right:auto;width:392px;height:auto;border-radius:22px;transform:none!important;animation:fadeUp .5s .1s var(--out) both}
+  #sheet{left:0;top:0;bottom:0;right:auto;width:392px;height:auto;border-radius:0;transform:none!important;box-shadow:1px 0 0 var(--line),6px 0 24px rgba(0,0,0,.12)!important;animation:none}
   #sh{cursor:default}#sh::before{display:none}
 }
 </style>
@@ -389,7 +389,7 @@ html{--sw:392px}
 <style>
 #apan{position:fixed;z-index:1260;left:0;right:0;bottom:0;max-height:58dvh;display:flex;flex-direction:column;background:var(--body2,var(--soft));border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.25);padding:0 0 calc(10px + var(--bot));animation:fadeUp .35s var(--spring) both;overflow:hidden}
 body.aOn #sheet{transform:translateY(105%)!important;transition:transform .3s var(--out)}
-@media(min-width:900px){#apan{max-height:calc(100dvh - 90px)!important;left:calc(var(--sw) + 36px);right:auto;width:440px;bottom:12px;border-radius:20px}body.aOn #sheet{transform:none!important}}
+@media(min-width:900px){#apan{max-height:calc(100dvh - 90px)!important;left:calc(var(--sw) + 12px);right:auto;width:440px;bottom:12px;border-radius:20px}body.aOn #sheet{transform:none!important}}
 .ah{display:flex;align-items:center;gap:10px;padding:6px 10px 4px 18px;flex:none}
 .ah::before{content:"";position:absolute;left:50%;top:7px;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:var(--handle)}
 .ah>div{flex:1;min-width:0;padding-top:12px}
@@ -475,7 +475,7 @@ body.pOn #fabs{visibility:hidden;pointer-events:none}
 #pCard .cx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 #pCard .btn{min-height:40px;font-size:14px}
 body.pOn #sheet{transform:translateY(105%)!important;transition:transform .35s var(--out)}
-@media(min-width:900px){#prof{left:calc(var(--sw) + 36px);right:12px;bottom:12px;border-radius:20px}body.pOn #sheet{transform:none!important}body.pOn #map{bottom:calc(var(--ph,0px) + 12px)}}
+@media(min-width:900px){#prof{left:calc(var(--sw) + 12px);right:12px;bottom:12px;border-radius:20px}body.pOn #sheet{transform:none!important}body.pOn #map{bottom:calc(var(--ph,0px) + 12px)}}
 .ph{display:flex;align-items:center;gap:8px}
 .ph .pt1{flex:1;min-width:0}
 .ph b{display:block;font-size:17px;font-weight:600;color:var(--strong)}
@@ -718,7 +718,7 @@ label.btn{cursor:pointer}
 #measBar{position:fixed;z-index:1150;left:50%;transform:translateX(-50%);top:calc(var(--top) + 66px);display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;background:var(--card);color:var(--strong);box-shadow:0 10px 30px #0005;font-weight:600;font-size:14px;max-width:calc(100vw - 24px);animation:popIn .3s var(--spring) both}
 #measBar b{font:700 18px var(--num)}#measBar small{color:var(--mute);font-weight:600}
 #measBar button{width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--ink);flex:none}
-@media(min-width:900px){#measBar{left:calc(var(--sw) + 24px + (100vw - var(--sw) - 24px)/2)}}
+@media(min-width:900px){#measBar{left:calc(var(--sw) + (100vw - var(--sw))/2)}}
 #measHit{position:absolute;inset:0;z-index:650;cursor:crosshair;touch-action:none}
 .mlab{background:var(--card);color:var(--strong);border:0;border-radius:8px;padding:3px 8px;font:700 13px var(--num);box-shadow:0 4px 14px #0004;white-space:nowrap}
 .mlab:before{display:none}
@@ -731,7 +731,7 @@ label.btn{cursor:pointer}
  body.pOn.pSide #prof .pexp{display:none}
  body.pOn.pSide #prof #pAs{max-height:30dvh}
  body.pOn.pSide #prof.mini #pAs,body.pOn.pSide #prof.mini #pR{display:block}
- body.pOn.pSide #measBar{left:calc(var(--sw) + 24px + (100vw - var(--sw) - var(--pw,40vw) - 48px)/2)}
+ body.pOn.pSide #measBar{left:calc(var(--sw) + (100vw - var(--sw) - var(--pw,40vw) - 24px)/2)}
  #pwr{display:none}
  body.pOn.pSide #pwr{display:block;position:fixed;z-index:1251;top:40px;bottom:40px;width:14px;right:calc(var(--pw,40vw) + 12px - 7px);cursor:ew-resize;touch-action:none}
  body.pOn.pSide #pwr::after{content:"";position:absolute;left:5px;top:50%;height:44px;margin-top:-22px;width:4px;border-radius:4px;background:var(--mute);opacity:.35}
@@ -813,7 +813,7 @@ const ICON={
 const ico=k=>`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
 
 /* ================= automatisch bijwerken ================= */
-const APP_VERSION='1.0.39';
+const APP_VERSION='1.0.40';
 async function checkUpdate(){
   try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
     if(v&&v!==APP_VERSION&&ov.hidden&&!drag){LS.set('ts.updated',v);location.replace(location.pathname+'?v='+encodeURIComponent(v))}}catch(e){}
