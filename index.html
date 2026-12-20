@@ -811,7 +811,7 @@ const ICON={
 const ico=k=>`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
 
 /* ================= automatisch bijwerken ================= */
-const APP_VERSION='1.0.36';
+const APP_VERSION='1.0.37';
 async function checkUpdate(){
   try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
     if(v&&v!==APP_VERSION&&ov.hidden&&!drag){LS.set('ts.updated',v);location.replace(location.pathname+'?v='+encodeURIComponent(v))}}catch(e){}
@@ -950,6 +950,7 @@ try{new ResizeObserver(()=>{clearTimeout(window.__rz);window.__rz=setTimeout(()=
 map.createPane('airPane').style.zIndex=350;
 map.createPane('faiPane').style.zIndex=380;
 map.createPane('secPane').style.zIndex=390;
+map.createPane('faiTop').style.zIndex=440;map.getPane('faiTop').style.pointerEvents='none';
 const BASES={
   light:['https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'© OpenStreetMap © CARTO'}],
   dark:['https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'© OpenStreetMap © CARTO'}],
@@ -1155,13 +1156,16 @@ function faiBadZones(f){const out=[];if(!f||!f.ix)return out;const P=task.pts,NA
 function drawFAI(v,hint,T,ok,fo){
   const [A,B,C]=v;
   if(!hint||ok)[[A,B,C],[B,C,A],[C,A,B]].forEach(([p,q,r],i)=>{for(const g of faiAreas(p,q,sideOf(p,q,r)))L.polygon(g,{color:FAICOL[i],weight:2,opacity:.7,fillColor:FAICOL[i],fillOpacity:.15,interactive:false,pane:'faiPane'}).addTo(faiLayer)});
-  if(!hint)L.polygon([LL(A),LL(B),LL(C)],{stroke:false,fillColor:'#22c55e',fillOpacity:.13,interactive:false,pane:'faiPane'}).addTo(faiLayer);
+  if(!hint){L.polygon([LL(A),LL(B),LL(C)],{stroke:false,fillColor:'#22c55e',fillOpacity:.28,interactive:false,pane:'faiPane'}).addTo(faiLayer);
+    /* duidelijke omtrek bovenop de taaklijnen */
+    L.polygon([LL(A),LL(B),LL(C)],{fill:false,color:'#ffffff',weight:9,opacity:.9,lineJoin:'round',interactive:false,pane:'faiTop'}).addTo(faiLayer);
+    L.polygon([LL(A),LL(B),LL(C)],{fill:false,color:'#16c60c',weight:5,opacity:1,lineJoin:'round',interactive:false,pane:'faiTop'}).addTo(faiLayer)}
   L.polyline([LL(A),LL(B),LL(C),LL(A)],{color:'#3cff00',weight:hint?5:9,opacity:.7,dashArray:hint?'10 8':null,interactive:false,pane:'faiPane'}).addTo(faiLayer);
   /* zijden die niet over de taaklijn lopen apart markeren (sluitzijde) */
   let fname='';if(!hint&&drawFAI.f&&drawFAI.f.ix){const P=task.pts,ix=drawFAI.f.ix,n=P.length,cl=isClosed(),lab=i=>i===0?(cl?'S/F':'S'):(cl&&i===n-1)?'S/F':i===n-1?'F':String(i);
     fname=ix.map(lab).join('–');
     const flown=(i,j)=>{const a=Math.min(i,j),b=Math.max(i,j);return b-a===1||(cl&&a===0&&b===n-2&&false)};
-    [[ix[0],ix[1]],[ix[1],ix[2]],[ix[2],ix[0]]].forEach(([i,j])=>{const a=Math.min(i,j),b=Math.max(i,j);const direct=b-a===1||(cl&&a===0&&b===n-1);if(!direct)L.polyline([LL(P[i]),LL(P[j])],{color:'#16a34a',weight:3,opacity:.95,dashArray:'2 9',lineCap:'round',interactive:false,pane:'faiPane'}).addTo(faiLayer)})}
+    [[ix[0],ix[1]],[ix[1],ix[2]],[ix[2],ix[0]]].forEach(([i,j])=>{const a=Math.min(i,j),b=Math.max(i,j);const direct=b-a===1||(cl&&a===0&&b===n-1);if(!direct)L.polyline([LL(P[i]),LL(P[j])],{color:'#ffffff',weight:3,opacity:1,dashArray:'2 10',lineCap:'round',interactive:false,pane:'faiTop'}).addTo(faiLayer)})}
   const cen=[(A.lat+B.lat+C.lat)/3,(A.lon+B.lon+C.lon)/3];
   let bz=[];if(!hint&&drawFAI.f){bz=faiBadZones(drawFAI.f);for(const z of bz)for(const g of z.polys){L.polygon(g.ring,{renderer:cv,stroke:false,fillColor:'#e11d48',fillOpacity:.28,interactive:false,pane:'faiPane'}).addTo(faiLayer);
     L.polyline(g.inner,{renderer:cv,color:'#e11d48',weight:2.5,opacity:.95,dashArray:'7 5',interactive:false,pane:'faiPane'}).addTo(faiLayer)}}
