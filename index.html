@@ -85,7 +85,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .fail{background:none;border:0;width:auto!important;height:auto!important}
 .fail>span{display:block;background:#fff;color:var(--fai);border:0;border-radius:8px;padding:2px 9px;font:700 16px var(--num);white-space:nowrap;box-shadow:0 3px 10px #0003;animation:popIn .45s var(--spring) both}
 .fail.hint>span{color:#8a5a00}
-.fail small{display:block;font:700 12px var(--num);text-align:center;margin-top:1px}.fail .fok{color:#15803d}.fail .fno{color:#dc2626}
+.fail small{display:block;font:700 12px var(--num);text-align:center;margin-top:1px}.fail .fok{color:#15803d}.fail .fsub{color:#6b7280;font-weight:600}.fail .fno{color:#dc2626}
 .wlbl{color:#0b0d10;font:600 12px Barlow,sans-serif;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;width:auto!important;height:auto!important;margin-left:14px!important;margin-top:-8px!important}
 .dk .wlbl{color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
 .me{width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px #1a73e855}
@@ -168,7 +168,7 @@ html{--sw:392px}
 .fld b small{font:500 13px Barlow,sans-serif;color:var(--mute);margin-left:3px}
 .f-dist b{font-size:36px;line-height:.95;background:var(--numgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .f-dist b small{-webkit-text-fill-color:var(--mute)}
-#sFaiV.ok{color:var(--fai)}#sFaiV.maybe{color:var(--warn)}#sFaiV.no{color:var(--bad)}
+#sFaiV.ok{color:var(--fai)}#sFaiV.warn{color:var(--warn)}#sFaiV.maybe{color:var(--warn)}#sFaiV.no{color:var(--bad)}
 .sum2{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:nowrap;min-height:20px;padding-left:2px;overflow:hidden;font-size:13px}
 .chip{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .chip.t{color:var(--mute);font-weight:500;overflow:hidden;text-overflow:ellipsis;display:block}
@@ -797,7 +797,7 @@ const ICON={
 const ico=k=>`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
 
 /* ================= automatisch bijwerken ================= */
-const APP_VERSION='1.0.29';
+const APP_VERSION='1.0.30';
 async function checkUpdate(){
   try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
     if(v&&v!==APP_VERSION&&ov.hidden&&!drag){LS.set('ts.updated',v);location.replace(location.pathname+'?v='+encodeURIComponent(v))}}catch(e){}
@@ -1083,7 +1083,7 @@ function drawTask(opt){
       L.marker([(a.lat+b.lat)/2,(a.lon+b.lon)/2],{interactive:false,keyboard:false,icon:L.divIcon({className:'legl',html:km(d)+' km',iconSize:null})}).addTo(taskLayer)}
   }
   const f=findFAI();let hint=null;
-  if(f)drawFAI(f.v,false,f.T,true,faiOpt(f,opt));
+  drawFAI.f=f;if(f)drawFAI(f.v,false,f.T,true,faiOpt(f,opt));
   else if($('faiZ').checked&&task.type!=='AAT'){
     if(n===3&&!same(P[0],P[2])){const a=dist(P[0],P[1]),b=dist(P[1],P[2]),c=dist(P[2],P[0]);hint={T:a+b+c,ok:isFAI(a,b,c)};drawFAI(P,true,hint.T,hint.ok)}
     else if(n===2){for(const s of[1,-1])for(const g of faiAreas(P[0],P[1],s))L.polygon(g,{color:'#22ff00',weight:2,opacity:.8,fillColor:'#22ff00',fillOpacity:.15,interactive:false,pane:'faiPane'}).addTo(faiLayer)}
@@ -1122,12 +1122,26 @@ function tpPopup(i){
 /* FAI na optimalisatie door de cilinders: blijft de driehoek geldig? */
 function faiOpt(f,opt){if(!f||!f.ix||!opt||!opt.pos)return null;const q=f.ix.map(i=>opt.pos[i]);if(q.some(x=>!x))return null;
   const a=dist(q[0],q[1]),b=dist(q[1],q[2]),c=dist(q[2],q[0]),T=a+b+c;if(Math.abs(T-f.T)<.05)return null;return{T,ok:isFAI(a,b,c),pct:Math.min(a,b,c)/T*100}}
+/* welk deel van een cilinder maakt de driehoek ongeldig? (rood gearceerd) */
+function faiBadZones(f){const out=[];if(!f||!f.ix)return out;const P=task.pts,NA=72,NR=10;
+  f.ix.forEach((pi,k)=>{const p=P[pi];if(!p.z||p.z.t!=='cyl'||!(p.z.r>0))return;const o=f.ix.filter((_,j)=>j!==k).map(i=>P[i]);
+    const ok=x=>{const a=dist(x,o[0]),b=dist(o[0],o[1]),c=dist(o[1],x);return isFAI(a,b,c)};
+    let bad=0,tot=0;const polys=[];
+    for(let ai=0;ai<NA;ai++){const b0=ai*360/NA,b1=(ai+1)*360/NA,bm=(b0+b1)/2;let run=null;
+      for(let ri=0;ri<NR;ri++){const r0=p.z.r*ri/NR,r1=p.z.r*(ri+1)/NR,isBad=!ok(dest(p,bm,(r0+r1)/2));tot++;if(isBad)bad++;
+        if(isBad){if(!run)run=[r0,r1];else run[1]=r1}
+        if((!isBad||ri===NR-1)&&run){const pts=[];for(const bb of[b0,(b0+b1)/2,b1])pts.push(dest(p,bb,run[1]));for(const bb of[b1,(b0+b1)/2,b0])pts.push(run[0]>0?dest(p,bb,run[0]):p);polys.push(pts.map(LL));run=null}}}
+    if(bad)out.push({i:pi,name:p.name,frac:bad/tot,polys})});
+  return out}
 function drawFAI(v,hint,T,ok,fo){
   const [A,B,C]=v;
   if(!hint||ok)[[A,B,C],[B,C,A],[C,A,B]].forEach(([p,q,r],i)=>{for(const g of faiAreas(p,q,sideOf(p,q,r)))L.polygon(g,{color:FAICOL[i],weight:2,opacity:.7,fillColor:FAICOL[i],fillOpacity:.15,interactive:false,pane:'faiPane'}).addTo(faiLayer)});
   L.polyline([LL(A),LL(B),LL(C),LL(A)],{color:'#3cff00',weight:hint?5:9,opacity:.7,dashArray:hint?'10 8':null,interactive:false,pane:'faiPane'}).addTo(faiLayer);
   const cen=[(A.lat+B.lat+C.lat)/3,(A.lon+B.lon+C.lon)/3];
-  L.marker(cen,{interactive:false,keyboard:false,icon:L.divIcon({className:'fail'+(hint?' hint':''),html:'<span>'+(hint?(ok?`FAI mogelijk · ${km1(T)} km`:`Geen FAI · ${km1(T)} km`):`FAI-driehoek · ${km1(T)} km`)+(fo?`<small class="${fo.ok?'fok':'fno'}">${fo.ok?'✓':'✗'} met cilinders ${km1(fo.T)} km${fo.ok?' · blijft FAI':' · geen FAI ('+fo.pct.toFixed(1).replace('.',',')+'%)'}</small>`:'')+'</span>',iconSize:null})}).addTo(faiLayer);
+  let bz=[];if(!hint&&drawFAI.f){bz=faiBadZones(drawFAI.f);for(const z of bz)for(const g of z.polys)L.polygon(g,{renderer:cv,stroke:true,color:'#e11d48',weight:.6,opacity:.38,fillColor:'#e11d48',fillOpacity:.38,interactive:false,pane:'faiPane'}).addTo(faiLayer)}
+  const warn=bz.length?`<small class="fno">⚠ Niet zeker FAI: ${bz.map(z=>`${Math.round(z.frac*100)}% van cilinder ${esc(z.name)} ligt buiten`).join(' · ')}</small><small class="fsub">rond alleen in het niet-rode deel</small>`:'';
+  if(bz.length&&fo)fo={...fo,neutral:true};
+  L.marker(cen,{interactive:false,keyboard:false,zIndexOffset:5000,icon:L.divIcon({className:'fail'+(hint?' hint':''),html:'<span>'+(hint?(ok?`FAI mogelijk · ${km1(T)} km`:`Geen FAI · ${km1(T)} km`):`FAI-driehoek · ${km1(T)} km`)+warn+(fo?(fo.neutral?`<small class="fsub">kortste route via cilinders ${km1(fo.T)} km</small>`:`<small class="${fo.ok?'fok':'fno'}">${fo.ok?'✓ alle cilinders binnen FAI':'✗ geen FAI'} · kortst ${km1(fo.T)} km${fo.ok?'':' ('+fo.pct.toFixed(1).replace('.',',')+'%)'}</small>`):(!hint?`<small class="fok">✓ alle cilinders binnen FAI</small>`:''))+'</span>',iconSize:null})}).addTo(faiLayer);
 }
 function snapWp(ll){
   const p=map.latLngToContainerPoint(ll);let best=null,bd=mobile()?30:22;
@@ -1400,10 +1414,10 @@ function renderPanel(opt,mx,hint){
   routeAirCache=ra;
   const f=findFAI();
   let gv=null,gs='no',gT=0;
-  if(f){const [A,B,C]=f.v,a=dist(A,B),b=dist(B,C),c=dist(C,A);gv=Math.min(a,b,c)/f.T;gs='ok';gT=f.T;const fo=faiOpt(f,optimize('min'));if(fo&&!fo.ok){gs='maybe';gv=fo.pct/100}}
+  if(f){const [A,B,C]=f.v,a=dist(A,B),b=dist(B,C),c=dist(C,A);gv=Math.min(a,b,c)/f.T;gs='ok';gT=f.T;const fo=faiOpt(f,optimize('min'));if((fo&&!fo.ok)||faiBadZones(f).length){gs='warn'}}
   else if(n>=3){const a=dist(P[0],P[1]),b=dist(P[1],P[2]),c=dist(P[2],P[0]),T=a+b+c;if(T>1){gv=Math.min(a,b,c)/T;gs=isFAI(a,b,c)?'maybe':'no';gT=T}}
   const fv=$('sFaiV');fv.className=gs;
-  fv.innerHTML=gv==null?'–':gs==='ok'?`${km1(gT)}<small>km</small>`:gs==='maybe'?'Mogelijk':`${(gv*100).toFixed(0)}<small>%</small>`;
+  fv.innerHTML=gv==null?'–':gs==='warn'?`${km1(gT)}<small>km ⚠</small>`:gs==='ok'?`${km1(gT)}<small>km</small>`:gs==='maybe'?'Mogelijk':`${(gv*100).toFixed(0)}<small>%</small>`;
   $('sFai').className='chip '+(f?'ok':hint?(hint.ok?'maybe':'no'):'');
   $('sFai').hidden=true;
   $('sFai').textContent=f?`FAI-driehoek ${km1(f.T)} km`:hint?(hint.ok?`FAI mogelijk ${km1(hint.T)} km`:'Geen FAI-driehoek'):'';
