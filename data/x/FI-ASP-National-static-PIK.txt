@@ -3,7 +3,7 @@
 *
 * VERSION: 2.1
 * WRITTEN_BY: PIK-Ilmatila Version 1.0.0
-* Written at: Sun Dec 20 00:49:55 2026
+* Written at: Mon Dec 21 07:19:09 2026
 * Information: https://pik.fi/ilmatila
 * Complaints and feature requests: tietotekniikka(a-t)pik.fi
 *
@@ -4660,7 +4660,7 @@ DP 62:25:15 N 025:33:31 E
 AC Q
 AN EFD173 RUMMAKKO
 AY Q
-AH 1900ft AMSL
+AH 1500ft AMSL
 AL GND
 DP 62:25:01 N 025:30:28 E
 DP 62:24:16 N 025:34:14 E
